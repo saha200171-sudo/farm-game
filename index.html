@@ -365,7 +365,7 @@ body.overview .hud, body.overview .stick-zone, body.overview .guide, body.overvi
   <div class="recipe" id="recipe" hidden></div>
   <div class="shelf" id="shelf" hidden></div>
   <button class="ghost-btn house-exit" id="reapExit" type="button" hidden>Отдохнуть</button>
-  <button class="ghost-btn house-exit" id="lampBtn" type="button" hidden>Фонарь: вкл</button>
+  <button class="ghost-btn house-exit" id="lampBtn" type="button" hidden>Лампадка: вкл</button>
   <button class="bubble" id="bubble" type="button" hidden></button>
   <div class="guide" id="guide" hidden><span></span></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -387,7 +387,7 @@ body.overview .hud, body.overview .stick-zone, body.overview .guide, body.overvi
 <script>
 // ===================== Общие настройки =====================
 const DPR = Math.min(window.devicePixelRatio || 1, 3);
-const GAME_VERSION = 297;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
+const GAME_VERSION = 298;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
 // v293: отпечатки файлов (tools/update_hashes.py) — картинки просим с ?h=отпечаток: новая версия докачивает только изменённые
 const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/zmey.webp":"32cff47a","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/fence/fence.png":"482a4ab6","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"cfc050fe","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/evening.mp3":"8bdc2ab9","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign.webp":"cfa0cd37","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/river-0.webp":"906e734e","assets/river/river-1.webp":"b8b268e1","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"b0ab36be","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/river/water.webp":"2caa0be4","assets/rocks/crag-a1.webp":"5004a480","assets/rocks/crag-a2.webp":"7d3da2f5","assets/rocks/crag-a3.webp":"577b8f93","assets/rocks/crag-a4.webp":"40b6e632","assets/rocks/crag-a5.webp":"a2bf17ec","assets/rocks/crag-a6.webp":"45d61844","assets/rocks/crag-b1.webp":"b0a55520","assets/rocks/crag-b2.webp":"636ed38e","assets/rocks/crag-b3.webp":"6257df6c","assets/rocks/crag-b4.webp":"62122a9c","assets/rocks/crag-b5.webp":"1d5b2d7e","assets/rocks/crag-b6.webp":"369d62bc","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","icons/apple-touch-icon.png":"a1d54b7f","icons/icon-192.png":"ed5e3cfd","icons/icon-512.png":"83cfad1a","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"fdccc92a"}; // @@HASHES@@
 const A = p => p + '?h=' + (ASSET_HASH[p] || GAME_VERSION);
@@ -470,6 +470,7 @@ const ANCHORS = {
   iro:     { x: 943, y: 757, reach: 84, mark: -102 },
   d4:      { x: 0, y: 0, reach: 80, mark: -112 },
   den0: { x: -99999, y: -99999, reach: 64, mark: -40 }, den1: { x: -99999, y: -99999, reach: 64, mark: -40 }, den2: { x: -99999, y: -99999, reach: 64, mark: -40 },   // v296: день 3 — где лиса лезет в курятник
+  d3stone: { x: -99999, y: -99999, reach: 64, mark: -40 }, d3hole: { x: -99999, y: -99999, reach: 64, mark: -50 }, d3cow: { x: -99999, y: -99999, reach: 90, mark: -120 },   // v298: камень, подкоп снаружи, дверь коровника
   thorkel: { x: -99999, y: -99999, reach: 84, mark: -140 },   // v213: Торкель   // день 4: кто сейчас ждёт героиню (Эйнар у камня / статуя)
   kale:    { x: 215, y: -1140, reach: 84, mark: -112 },   // v162: на берегу реки, перед своей лодкой   // Лейф, старый мореход (был Кейл)   // Арнхейнд, знаток трав — у пруда в саду
   berry0:  { x: 3025, y: -1336, reach: 96, mark: -110 },   // v272: кусты черники на опушке (рисунок f-6a_boulder-3), героиня стоит ниже куста
@@ -573,9 +574,9 @@ function questTarget() {
   if (d4 === 6) return 'iro';
   if (d4 === 5 || d4 === 7) return null;
   if (state.day3.stage === 1) return null;             // день 3: Змея ищем сами (или спрашиваем)
-  if (state.day3.stage === 6) return null;   // v296: едем к курятнику
-  if (state.day3.stage === 7) { const i = (state.day3.dens || []).findIndex(v => !v); return i < 0 ? null : 'den' + i; }
-  if (state.day3.stage === 8) return 'klara';
+  if (d3st() >= 6) { const st = d3st();   // v298
+    if (st === 8) { const i = (state.day3.dens || []).findIndex(v => !v); return i < 0 ? null : 'den' + i; }
+    return { 9: 'd3stone', 10: 'd3hole', 11: 'iro', 12: 'd3cow' }[st] || null; }
   if (state.day3.stage >= 2 && state.day3.stage <= 5) return thresh.active ? null : 'ketil';   // день 3: Кетиль у своего дома (обмолот, веяние)
   if (state.day2.stage === 1) return 'fieldGate';      // день 2: в поле
   { const L = state.day2.lunch;                        // день 2: обед для жнецов
@@ -629,10 +630,16 @@ function updateHud() {
     : d3 === 3 ? (thresh.active ? `Обмолот: ${thresh.hits} из ${THRESH_N}` : 'Помоги Кетилю с обмолотом — поговори с ним')
     : d3 === 4 ? 'Провей зерно — поговори с Кетилем'
     : d3 === 5 ? 'Поговори с Кетилем'
-    : d3 === 6 ? 'Едем к курятнику'
-    : d3 === 7 ? `Найди, откуда лиса лезет в курятник: осмотрено ${(state.day3.dens || []).filter(Boolean).length} из 3`
-    : d3 === 8 ? 'Поговори с Ольмаром — сторожим курятник до темноты'
-    : d3 === 9 ? 'Вечереет — пора домой спать'
+    : d3 === 6 ? 'Едем на телеге до развилки у поля'
+    : d3 === 7 ? 'Иди за Ольмаром к курятнику'
+    : d3 === 8 ? `Найди, откуда лиса лезет в курятник: осмотрено ${(state.day3.dens || []).filter(Boolean).length} из 3`
+    : d3 === 9 ? 'Принеси камень со Скал — заложим подкоп снаружи'
+    : d3 === 10 ? 'Заложи подкоп камнем с той стороны забора'
+    : d3 === 11 ? 'Сходи к Арнхейнд в сад — спроси совета'
+    : d3 === 12 ? 'Найди гуся Гуннара в коровнике у Эйнара'
+    : d3 === 13 ? 'Отведи Гуннара к курятнику — не спеши'
+    : d3 === 14 ? 'Ночной дозор: куда гогочет Гуннар — туда и Ольмар'
+    : d3 === 15 ? 'Ночь — пора домой спать'
     : d2 === 1 ? 'Сходи в поле за домом Сверкеля и помоги людям'
     : d2 === 2 ? 'Найди в поле людей, которым нужна помощь'
     : d2 === 3 ? 'Найди Кетиля в лагере на дальнем краю поля'
@@ -651,7 +658,7 @@ function updateHud() {
     if (state.items.net) chips.push(['Старая сеть', '#8C7A5C']);
     if (state.items.fish) chips.push([`Рыба × ${state.items.fish}`, '#6E9FB8']);
     if (state.items.shell) chips.push(['Ракушка из Винланда', '#E8C9B0']);
-    if (state.items.lantern) chips.push(['Фонарь', '#F2B34A']);
+    if (state.items.lantern) chips.push(['Лампадка', '#F2B34A']);
     if (state.items.barnKey) chips.push(['Ключ от амбара', '#C9A040']);
     if (state.items.decor) chips.push(['Коробка с украшениями', '#D96B4A']);
     if (state.time.day === 5 && (state.day5.berry === 1 || state.day5.berry === 2)) chips.push([`Корзинка черники · ${state.day5.bushes.filter(Boolean).length} из ${state.day5.berry === 2 ? 4 : 5}`, '#4A5A9A']);
@@ -680,7 +687,7 @@ function updateHud() {
         'Вернись к Сверкелю', 'Забери ящик с инструментами из амбара'][nm.tools === 5 || !nm.tools ? 0 : nm.tools],
     2: `Загони коров Эйнара: ${nm.cows.filter(c => c === 2).length} из ${COW_HOMES.length}`,
     3: 'Поговори с Эйнаром',
-  }[nm.stage] || (state.time.phase === 'evening' ? 'Вечереет: вернись домой и ложись спать' : null);
+  }[nm.stage] || (state.time.phase === 'evening' && !(d3st() >= 12 && d3st() <= 14) ? 'Вечереет: вернись домой и ложись спать' : null);   // v298: в дозоре — не «домой»
   if (barn.active) sideText = barn.carry ? 'Вынеси ящик из амбара — к двери внизу' : 'Прокрадись к ящику у дальней стены';
   side.hidden = !sideText;
   if (sideText) side.textContent = sideText;
@@ -948,6 +955,9 @@ function interact(id) {
   const s = state;
   if (id === 'grandpa') return askGrandpa();
   if (id.startsWith('den')) return inspectDen(+id[3]);
+  if (id === 'd3stone') return takeStone();
+  if (id === 'd3hole') return plugHole();
+  if (id === 'd3cow') return enterCowshed();
   if (id === 'thorkel') return talkThorkel();
   if (id === 'klara') return talkKlara();
   if (id === 'nanamin') return talkNanamin();
@@ -1086,6 +1096,8 @@ function askAboutNanamin() {
 // ===================== Пастбище: Эйнар, загон, коровы =====================
 // Арнхейнд — знаток трав, у пруда в своём саду (v190: вместо чая — травяной отвар). Реплики — ЗАГЛУШКА, позже заменим текстом от автора
 function talkIro() {
+  if (d3st() === 11) return d3Arnheid();
+  if (d3st() === 12) return showDialog([['iro', 'Гуннар в коровнике у Эйнара — внизу, у пастбища. Зерно у тебя, не забудь: без него он и с места не сдвинется.']]);
   if (state.day4.stage === 6) return day4Distract();
   const L = state.day2.lunch;
   if (state.day2.stage === 6 && L.on && !L.brew && !L.done) return lunchArnheid();
@@ -1268,7 +1280,7 @@ function talkTorgel() {
   if (torgelMode() === 'doze') return wakeTorgel();   // v253: ночь дня 4 — дремлет, можно разбудить
   if (state.time.night && state.items.lantern && !hunt.active) return showDialog([   // ЗАГЛУШКА: реплики — черновик
     ['torgel', 'Опять шастаешь по ночам? Да ещё с огнём у сена — подпалишь всё!'],
-    ['torgel', 'Отдавай фонарь — и марш ночевать к коровам. В дом не пущу. А ну стой!'],
+    ['torgel', 'Отдавай лампадку — и марш ночевать к коровам. В дом не пущу. А ну стой!'],
   ], startHunt);
   showDialog([['torgel', 'Чего встала? Работы на ферме на всех хватит — иди займись делом.']]);
 }
@@ -1431,14 +1443,14 @@ function torgelAtDoor() {
   stopWalking();
   if (torgelMode() === 'guard') return showDialog([   // ночь дня 2: прятки обязательны
     ['torgel', 'Опять шастаешь по ночам? Да ещё с огнём у сена — подпалишь всё!'],
-    ['torgel', 'Отдавай фонарь — и марш ночевать к коровам. В дом не пущу. А ну стой!'],
+    ['torgel', 'Отдавай лампадку — и марш ночевать к коровам. В дом не пущу. А ну стой!'],
   ], startHunt);
   showDialog([   // ночь дня 5: пропускает
     ['thought', 'Ну вот, опять караулит. Сейчас снова к коровам отправит…'],
     ['hero', 'Только не к коровам, а? Я сегодня и так вся в синяках.'],
     ['torgel', 'Чего застыла? Проходи.'],
     ['hero', 'А как же… коровник?'],
-    ['torgel', 'Коровы без тебя переночуют. И фонарь у сена не бросай.'],
+    ['torgel', 'Коровы без тебя переночуют. И лампадку у сена не бросай.'],
   ], () => {
     state.day5.pass = true; progress();
     const T = torgelNpc, P = TORGEL_ASIDE;
@@ -1452,7 +1464,7 @@ function wakeTorgel() {   // ночь дня 4: разбудила — прят�
   torgelNpc.bodyG.angle = 0;
   showDialog([
     ['torgel', 'А?! Кто тут… Опять ты? Да ещё с огнём у сена!'],
-    ['torgel', 'Отдавай фонарь — и марш к коровам. А ну стой!'],
+    ['torgel', 'Отдавай лампадку — и марш к коровам. А ну стой!'],
   ], startHunt);
 }
 function startHunt() {   // v201: Торгель уходит сторожить дверь (пока открыта мысль героини), потом 3 с форы
@@ -1462,7 +1474,7 @@ function startHunt() {   // v201: Торгель уходит сторожить
   T.bodyG.scaleX = px > T.x ? 1 : -1;
   scene.tweens.add({ targets: T, x: px, y: py, duration: 1800, ease: 'Sine.easeInOut',
     onUpdate: () => { T.setDepth(T.y); torgelLab.setPosition(T.x, T.y - 94); T.bodyG.y = REDUCED ? 0 : -Math.abs(Math.sin(scene.time.now / 110)) * 3; } });
-  showThought('Он встал у двери… Не пустит меня домой, пока я не отдам фонарь. Ну уж нет, ночевать с коровами я не собираюсь. Надо как-то отвлечь его от двери.', () => {
+  showThought('Он встал у двери… Не пустит меня домой, пока я не отдам лампадку. Ну уж нет, ночевать с коровами я не собираюсь. Надо как-то отвлечь его от двери.', () => {
     scene.tweens.killTweensOf(T); T.setPosition(px, py).setDepth(py); T.bodyG.y = 0; torgelLab.setPosition(px, py - 94);
     huntRules(() => {   // v242: окно-правила; с его появлением начинается тревожная музыка
       Object.assign(hunt, { active: true, mode: 'patrol', pi: 1, t: 0, grace: 3000 });
@@ -1471,7 +1483,7 @@ function startHunt() {   // v201: Торгель уходит сторожить
   });
 }
 function endHunt(won) {
-  hunt.active = false; lanternOn = true; $('lampBtn').textContent = 'Фонарь: вкл';
+  hunt.active = false; lanternOn = true; $('lampBtn').textContent = 'Лампадка: вкл';
   state.day2.torgel = won ? 'escaped' : 'caught'; progress();
 }
 function huntMove(tx, ty, speed, dt) {
@@ -1486,9 +1498,9 @@ function huntMove(tx, ty, speed, dt) {
 function huntRules(onGo) {
   openModal(`<div class="card mg hunt-rules"><div class="badge">Ночные прятки</div><h2>Не попадись Торгелю</h2>
     <p>Торгель караулит дверь дома. Проберись внутрь, пока он не смотрит.</p>
-    <p>🏮 С фонарём он видит тебя издалека. Выключи свет кнопкой «Фонарь» внизу справа.</p>
+    <p>🪔 С лампадкой он видит тебя издалека. Погаси огонёк кнопкой «Лампадка» внизу справа.</p>
     <p>🌙 Без света он заметит тебя, только если подойдёшь совсем близко.</p>
-    <p>👀 Отмани его от двери: мелькни с фонарём подальше — он пойдёт проверить. А ты обойди и шмыгни в дом.</p>
+    <p>👀 Отмани его от двери: мелькни с лампадкой подальше — он пойдёт проверить. А ты обойди и шмыгни в дом.</p>
     <p>🐄 Поймает — ночуешь в коровнике.</p>
     <div class="row"><button class="btn" id="huntGo" type="button">Попробую!</button></div></div>`);
   $('huntGo').addEventListener('click', e => { e.stopPropagation(); onGo(); closeModal(); });   // сперва прятки, потом закрыть — музыка не скачет
@@ -1522,11 +1534,11 @@ function updateHunt(dt) {
 }
 function huntCaught() {
   hunt.active = false; stopWalking();
-  showDialog([['torgel', 'Попалась! Фонарь — мне, а ты — к коровам. И чтоб до утра ни шагу. Утром отдам.']], () => { endHunt(false); goToSleep('cowshed'); });
+  showDialog([['torgel', 'Попалась! Лампадку — мне, а ты — к коровам. И чтоб до утра ни шагу. Утром отдам.']], () => { endHunt(false); goToSleep('cowshed'); });
 }
 $('lampBtn').addEventListener('click', e => {
   e.stopPropagation();
-  lanternOn = !lanternOn; $('lampBtn').textContent = lanternOn ? 'Фонарь: вкл' : 'Фонарь: выкл';
+  lanternOn = !lanternOn; $('lampBtn').textContent = lanternOn ? 'Лампадка: вкл' : 'Лампадка: выкл';
   if (!lanternOn && hunt.active && !hunt.hinted) { hunt.hinted = true; toast('Без света Торгель тебя не видит… Надо отманить его от двери', 'info'); }
 });
 // сколько темноты сейчас (0..1) — плавно нарастает с наступлением ночи
@@ -1746,6 +1758,7 @@ function goToSleep(where) {
     if (cow) { player.setPosition(HUNT.cowshed.x, HUNT.cowshed.y); facing = -1; } else { player.setPosition(ANCHORS.door.x, ANCHORS.door.y + 30); facing = 1; }
     hunt.active = false; lanternOn = true;
     placeTorgel();   // Торгель — снова на своём месте
+    placeD3();   // v298: гусь и знаки дня 3 — убрать
     if (cow) state.wake = 'cowshed';
     scene.cameras.main.centerOn(player.x, player.y);
     applyTime(true);
@@ -1783,8 +1796,10 @@ function goToSleep(where) {
 function talkKlara() {
   const s = state;
   if (olm.follow) return;
-  if (s.time.day === 3 && s.day3.stage === 7) return showDialog([['klara', 'Лиса где-то пролезла… Посмотри вокруг курятника — у тебя глаз зоркий. А я тут… покараулю.']]);
-  if (s.time.day === 3 && s.day3.stage === 8) return talkOlmarWatch();
+  if (d3st() === 8) return showDialog([['klara', 'Лиса где-то пролезла… Посмотри вокруг курятника — у тебя глаз зоркий. А я тут… покараулю.']]);
+  if (d3st() === 11) return showDialog([['klara', 'Сходи к Арнхейнд, она в саду, у пруда. Она что-нибудь придумает.']]);
+  if (d3st() === 12 || d3st() === 13) return showDialog([['klara', 'Гусь? Ну… гусь так гусь. Лишь бы не лиса.']]);
+  if (d3st() === 14) return;
   if (s.time.day === 5 && s.day5.stage === 3) return showDialog([['klara', 'Ну что стоишь? Торгель у домика — просись в напарники! Я подсмотрю из-за забора.']]);   // v253
   if (s.day3.stage === 1) return showDialog([['klara', 'Змей? Проезжал утром мимо курятника с телегой — в поле покатил. Спроси у Торфинна, он там всех видит.']]);   // ЗАГЛУШКА
   if (s.step === 5) return showDialog([
@@ -2880,7 +2895,7 @@ function campfireScene(n) {
     ['kale', 'Держи. Эту ракушку я привёз с берегов Винланда. Отдашь её тому, кого позовёшь с собой.'],
     ['zmey', 'В Винланд? Я бы поплыл… Шучу. Или нет.'],
     ['thought', 'Винланд… Новая земля за морем. С кем бы я хотела туда уплыть?'],
-    ['zmey', 'Ох, совсем стемнело. На, держи фонарь — а то в темноте в пшеницу забредёшь, и Торфинн тебя до утра гонять будет.'],
+    ['zmey', 'Ох, совсем стемнело. На, держи лампадку — а то в темноте в пшеницу забредёшь, и Торфинн тебя до утра гонять будет.'],
   ], () => {
     tmp.forEach(o => o.destroy());
     state.items.lantern = true;
@@ -2889,7 +2904,7 @@ function campfireScene(n) {
     state.items.shell = true; F.stage = 2; placeZmey(false);
     cam.setZoom(campfireScene.z0 || cam.zoom); cam.startFollow(player, false, 1, 1); cam.centerOn(player.x, player.y);
     progress(); updateCull(0, true);
-    toast('Получено: ракушка и фонарь');
+    toast('Получено: ракушка и лампадка');
   }), 3300);
 }
 // ===================== День 3: обмолот и веяние у Кетиля (v210, схематично) =====================
@@ -3085,108 +3100,225 @@ function afterWinnow() {
   ], () => scene.time.delayedCall(400, d3Alarm));
 }
 // Торгель приносит весть: Ольмар сбежал «за славой»
-// ===================== День 3, вторая половина (v296): «Лиса у курятника» =====================
-// После веяния к Кетилю прибегает Ольмар: лиса утащила Пеструшку, а он струсил. Змей везёт всех троих к курятнику (одна поездка).
-// У курятника: осмотреть 3 места (перья, следы, подкоп) — найти лаз и заложить камнем → поговорить с Ольмаром →
-// сумерки → мини-игра «Ночной дозор» (фонарём отпугнуть лису) → Пеструшка находится на крыше → конец дня у курятника.
-// ЗАГЛУШКИ: все реплики — черновик. Рисовано кодом (схематично).
+// ===================== День 3, вторая половина (v298): «Лиса у курятника» — СХЕМАТИЧНО =====================
+// stage: 6 — едем на телеге до развилки у поля; 7 — идём с Ольмаром к курятнику; 8 — осмотреть 3 места (лаз — у забора со Скалами);
+// 9 — открылись Скалы: принести камень; 10 — заложить подкоп снаружи (Ольмар — изнутри); 11 — к Арнхейнд; 12 — гусь в коровнике
+// (мини-игра «Дорожка из зерна», после неё — вечер); 13 — ведём гуся к курятнику (на глазах уходят куры); 14 — ночной дозор на карте;
+// 15 — конец дня у курятника. ЗАГЛУШКИ: все реплики — черновик. Гусь, лиса, ёжик, кошка, знаки — нарисованы кодом.
 const olm = { char: null, lab: null, sword: null, follow: false, ride: null };   // телега-сценка на троих (cartRide)
-const FOX_DENS = [   // места у курятника: что видно и что думает героиня; den2 — настоящий лаз
+const D3 = {
+  walk: [[46, -420], [588, -448], [588, 200], [644, 252], [1000, 252], [990, 300]],   // путь Ольмара от развилки к курятнику
+  guard: { x: 990, y: 300 },          // где Ольмар стоит у курятника
+  holeIn: { x: 1972, y: 405 }, holeOut: { x: 2034, y: 405 },   // подкоп у забора со Скалами (забор — x 2000)
+  stone: { x: 2190, y: 362 },         // камень на Скалах
+  cow: { x: -120, y: 1515 },          // дверь коровника
+  coop: { x: 1090, y: 262 },          // у лесенки курятника (тут сидит гусь)
+};
+const FOX_DENS = [   // места у курятника: что видно и что думает героиня; den2 — настоящий лаз (у забора)
   { x: 1010, y: 168, k: 'feather', t: 'Перья… рыжие с белым — Пеструшкины. Тут лиса её и схватила. Но откуда она пришла?' },
-  { x: 1392, y: 330, k: 'tracks', t: 'Следы! Маленькие, как у собаки, цепочкой. Ведут к курятнику — к его правой стенке…' },
-  { x: 1352, y: 182, k: 'hole', t: 'Вот он — подкоп под стенкой! Свежая земля. Отсюда лиса и лазает.' },
+  { x: 1860, y: 330, k: 'tracks', t: 'Следы! Маленькие, как у собаки, цепочкой. Ведут к забору — к Скалам…' },
+  { x: D3.holeIn.x, y: D3.holeIn.y, k: 'hole', t: 'Вот он — подкоп под забором! Свежая земля. Лиса лазает со стороны Скал.' },
 ];
-const foxQ = { g: [] };
-function d3Alarm() {   // Ольмар прибегает к дому Кетиля
+// v298: кусты и травы у курятника — расставлены пользователем (Figma «Мини-игра про лису»); пересчёт из кадра: x = 940 + (fx − 365) · 0.695
+const COOP_DECOR = [
+  ['bush-3', 141, 243, 108, 93], ['bush-poppy', 1291, 50, 134, 108, 'g'], ['s1-grove-2', 1425, 12, 266, 269], ['bush-3', 1460, 235, 114, 97],
+  ['rock-poppies-a', 1542, 235, 100, 74, 'g'], ['6b_boulder-1', 1734, 248, 91, 61, 'f'], ['8b_bank-6', 1771, 261, 108, 71, 'f'], ['tuft-clover', 1746, 278, 49, 47, 'g', 1],
+  ['tuft-clover', 1144, 214, 49, 47, 'g', 1], ['8b_bank-6', 995, 530, 108, 71, 'f'], ['pebbles-a', 1004, 575, 67, 51, 'g', 1], ['bush-4', 1205, 522, 121, 104],
+  ['tuft-clover', 1277, 579, 49, 47, 'g', 1], ['tuft-cornflower', 1691, 510, 43, 39, 'g', 1],
+].map(([k, fx, fy, w, h, src, flat]) => { const s = 0.695; return [src === 'g' ? 'g-' + k : src === 'f' ? 'f-' + k : k, 940 + (fx - 365) * s, 320 + (fy - 545) * s, w * s, h * s, !!flat]; });
+function drawCoopDecor() {
+  for (const [key, x, y, w, h, flat] of COOP_DECOR) {
+    if (!scene.textures.exists(key)) continue;
+    scene.add.image(x, y, key).setOrigin(0, 0).setDisplaySize(w, h).setDepth(flat ? GROUND - 6.9 : y + h);
+    if (!flat && /bush|grove/.test(key)) scene.add.image(x + w / 2, y + h * 0.95, 'plantShadow').setDisplaySize(w * 0.8, w * 0.28).setDepth(GROUND - 8);
+  }
+}
+// укрытия для ночного дозора (низ куста на карте); ring 0 — дальние, 1 — ближние к курятнику
+const FOX_HIDES = [[822, 175, 0], [1630, 52, 0], [1740, 172, 0], [1721, 313, 0], [1447, 107, 1], [1415, 359, 1], [1565, 376, 1]];
+const d3q = { g: [], stoneG: [], goose: null, carry: null };
+const d3st = () => state.time.day === 3 ? state.day3.stage : 0;
+const hensHeld = () => state.time.day === 3 && (state.day3.stage === 12 || state.day3.stage === 13) && !state.day3.hensFree;
+function d3Say(c, text, ms) {   // облачко-реплика над персонажем (без окна диалога)
+  const b = scene.add.text(c.x, c.y - 110, text, { fontFamily: 'Nunito, sans-serif', fontStyle: '800', fontSize: '16px', color: '#2E2418', backgroundColor: '#FFFDF4', padding: { x: 8, y: 5 }, resolution: 3 }).setOrigin(0.5, 1).setDepth(6000);
+  const fol = scene.time.addEvent({ delay: 30, loop: true, callback: () => { if (c.active) b.setPosition(c.x, c.y - 110); } });
+  scene.time.delayedCall(ms || 2200, () => { fol.remove(); b.destroy(); });
+}
+// ---------- 5 → 6: тревога у Кетиля. Змей просыпается и подходит ----------
+function d3Alarm() {
   ui.open = true; stopWalking();
   const c = makeChar(OLMAR_LOOK), lab = nameLabel('Ольмар', 0, 0);
   c.setPosition(3700, -560).setDepth(-560); c.bodyG.scaleX = 1;
   const tx = KETIL_HOME.x - 70, ty = KETIL_HOME.y + 70;
+  d3Say(c, 'Отец! Отец!!', 1400);
   scene.tweens.add({ targets: c, x: tx, y: ty, duration: 1500, ease: 'Sine.easeInOut', onUpdate: () => { c.setDepth(c.y); lab.setPosition(c.x, c.y - 92); c.bodyG.y = REDUCED ? 0 : -Math.abs(Math.sin(scene.time.now / 60)) * 3; },
-    onComplete: () => { c.bodyG.y = 0; ui.open = false;
-      showDialog([
-        ['klara', 'Отец! Отец! Лиса! Она… она утащила Пеструшку! Прямо из-под носа!'],
-        ['ketil', 'А ты где был, сторож?'],
-        ['klara', 'Я… я её мечом! Почти. Она так зарычала… и я… отступил. Временно.'],
-        ['zmey', '(шёпотом) Бежал он быстрее лисы, я видел.'],
-        ['ketil', 'Ладно, не вешай нос. Лиса теперь дорожку знает — к ночи вернётся за остальными.'],
-        ['ketil', 'Помоги ему, прошу. Вдвоём справитесь. А зерно Змей заодно отцу завезёт.'],
-        ['zmey', 'Карета на троих подана! Кур не беру — только героев.'],
-      ], () => {
-        c.destroy(); lab.destroy();
-        state.day3.stage = 6; progress();
-        const route = [[CART_KETIL.x, CART_KETIL.y], ...[...ROAD_KETIL].reverse(), [588, -448], [588, 200], [644, 252], [1092, 252]];
-        cartRide(route, 'Ольмар, лиса тебя хоть запомнила? Будет бояться!', d3AtCoop);
-      });
+    onComplete: () => { c.bodyG.y = 0;
+      // Змей просыпается от крика и идёт к нам
+      const z = zmeyChar; if (placeZmey.napShadow) placeZmey.napShadow.setVisible(false); if (zmeyZzz) { zmeyZzz.forEach(q => q.destroy()); zmeyZzz = null; }
+      z.wakeUp(); const zx = KETIL_HOME.x - 160, zy = KETIL_HOME.y + 110;
+      scene.time.delayedCall(700, () => scene.tweens.add({ targets: z, x: zx, y: zy, duration: 2200, ease: 'Sine.easeInOut', onUpdate: () => { z.setDepth(z.y); zmeyLabel.setPosition(z.x, z.y - 78); },
+        onComplete: () => { ui.open = false;
+          showDialog([
+            ['klara', 'Отец! Лиса! Она… она утащила Пеструшку! Прямо из-под носа!'],
+            ['zmey', 'Что за шум? Я тут под деревом важное дело делал. Спал.'],
+            ['ketil', 'А ты где был, сторож?'],
+            ['klara', 'Я… я её мечом! Почти. Она так зарычала… и я… отступил. Временно.'],
+            ['zmey', '(шёпотом) Бежал он быстрее лисы, я видел.'],
+            ['ketil', 'Ладно, не вешай нос. Лиса теперь дорожку знает — к ночи вернётся за остальными.'],
+            ['ketil', 'Помоги ему, прошу. Вдвоём справитесь. А зерно Змей заодно отцу завезёт.'],
+            ['zmey', 'Карета на троих подана! До развилки у поля довезу, а там — ногами, герои.'],
+          ], () => {
+            c.destroy(); lab.destroy();
+            state.day3.stage = 6; progress();
+            cartRide([...ROUTE_KETIL_FIELD], 'Ольмар, лиса тебя хоть запомнила? Будет бояться!', d3AtFork);
+          });
+        } }));
     } });
 }
-function d3AtCoop() {   // приехали к курятнику: Ольмар у курятника, ищем лаз
-  state.day3.stage = 7; state.day3.dens = [0, 0, 0]; state.day3.cartAt = 'field'; state.items.grain = false; progress();
+// ---------- 6 → 7: развилка у поля, дальше пешком за Ольмаром ----------
+function d3AtFork() {
+  state.day3.cartAt = 'field'; state.items.grain = false; state.day3.stage = 7; progress();
   zmeyChar.setVisible(true); zmeyLabel.setVisible(true); placeZmey(false); if (typeof placeCart === 'function') placeCart();
-  player.setPosition(1092, 270).setVisible(true); facing = 1; ui.open = false;
-  placeOlmar(); placeFoxDens();
+  player.setPosition(CART_FIELD.x + 200, CART_FIELD.y - 20).setVisible(true); facing = 1; ui.open = false;
+  placeD3();
+  showDialog([['klara', 'Пошли! Я первым — я дорогу знаю. Не отставай!']]);
+}
+function olmPut(x, y) {   // Ольмар «в пути» (отдельный персонаж; у курятника — обычный Ольмар)
+  if (!olm.char) { olm.char = makeChar(OLMAR_LOOK); olm.lab = nameLabel('Ольмар', 0, 0); }
+  olm.char.setPosition(x, y).setDepth(y).setVisible(true); olm.lab.setPosition(x, y - 92).setVisible(true);
+}
+function olmDrop() { if (olm.char) { olm.char.destroy(); olm.lab.destroy(); olm.char = null; } if (olm.stoneG) { olm.stoneG.destroy(); olm.stoneG = null; } }
+function placeD3() {   // расставить всё по текущему этапу (и после перезагрузки)
+  const st = d3st();
+  d3q.g.forEach(o => o.destroy()); d3q.g = [];
+  ['den0', 'den1', 'den2', 'd3stone', 'd3hole', 'd3cow'].forEach(k => Object.assign(ANCHORS[k], { x: -99999, y: -99999 }));
+  if (st === 7 && !olm.char) { olmPut(player.x - 60, player.y); olm.wi = 0; }
+  if (st === 8) FOX_DENS.forEach((d, i) => { Object.assign(ANCHORS['den' + i], { x: d.x, y: d.y }); d3q.g.push(denMark(d)); });
+  if (st === 9 || st === 10) {
+    if (!olm.char) olmPut(D3.holeIn.x - 26, D3.holeIn.y + 4);
+    d3q.g.push(denMark(FOX_DENS[2]));
+    if (st === 9) { Object.assign(ANCHORS.d3stone, D3.stone); const g = scene.add.graphics().setPosition(D3.stone.x, D3.stone.y).setDepth(D3.stone.y); g.fillStyle(0x000000, 0.18).fillEllipse(0, 4, 34, 10); g.fillStyle(0x8A8478, 1).fillEllipse(0, -6, 30, 20); g.fillStyle(0xA9A397, 1).fillEllipse(-5, -10, 12, 6); d3q.g.push(g); }
+    if (st === 10) Object.assign(ANCHORS.d3hole, D3.holeOut);
+  }
+  if (st >= 11 && st <= 15) d3q.g.push(stoneMark(D3.holeIn.x - 10, D3.holeIn.y), stoneMark(D3.holeOut.x, D3.holeOut.y));
+  if (st === 12) Object.assign(ANCHORS.d3cow, D3.cow);
+  if ((st === 13 || st === 14) && !d3q.goose) { d3q.goose = makeGoose(); d3q.goose.setPosition(st === 14 ? D3.coop.x : player.x - 50, st === 14 ? D3.coop.y : player.y + 10); }
+  if (st < 13 || st > 14) { if (d3q.goose) { d3q.goose.destroy(); d3q.goose = null; } }
+  if (st !== 7 && st !== 9 && st !== 10) olmDrop();
+  placeOlmar();
+}
+function denMark(d) {
+  const g = scene.add.graphics().setPosition(d.x, d.y).setDepth(d.y - 30);
+  if (d.k === 'feather') { [[-14, 2, 0.4], [6, -4, -0.6], [16, 6, 1.2], [-2, 8, 2.2]].forEach(([x, y, r]) => { g.fillStyle(0xF4EEE2, 1).fillEllipse(x, y, 14, 5); g.fillStyle(0xC8642E, 1).fillEllipse(x + 3 * Math.cos(r), y + 1, 6, 3); }); }
+  else if (d.k === 'tracks') { for (let k = 0; k < 6; k++) { const x = -40 + k * 16, y = (k % 2) * 8 - 4; g.fillStyle(0x5A3E24, 0.7).fillEllipse(x, y, 7, 5); g.fillCircle(x + 4, y - 4, 1.6).fillCircle(x - 3, y - 4, 1.6); } }
+  else { g.fillStyle(0x4A3220, 0.85).fillEllipse(8, 0, 30, 13); g.fillStyle(0x7A5A3A, 1).fillEllipse(-14, -3, 12, 7).fillEllipse(30, 2, 12, 7); }
+  return g;
+}
+function stoneMark(x, y) { const g = scene.add.graphics().setPosition(x, y).setDepth(y); g.fillStyle(0x000000, 0.18).fillEllipse(0, 4, 34, 10); g.fillStyle(0x8A8478, 1).fillEllipse(0, -5, 32, 20); g.fillStyle(0xA9A397, 1).fillEllipse(-5, -9, 12, 6); return g; }
+function d3Tick(dt) {   // каждый кадр: Ольмар ведёт к курятнику, камень в руках, гусь идёт следом, куры уходят спать
+  const st = d3st(); if (!st || !player) return;
+  const sec = Math.min(dt, 100) / 1000;
+  if (st === 7 && olm.char && !ui.open) {   // Ольмар идёт первым; отстала — ждёт и зовёт
+    const c = olm.char, far = Math.hypot(player.x - c.x, player.y - c.y) > 300;
+    olm.callT = (olm.callT || 0) - sec;
+    if (far) { c.bodyG.y = 0; if (olm.callT <= 0) { olm.callT = 5; d3Say(c, ['Ну где ты там?!', 'Эй! Не отставай!', 'Куры одни остались!'][Math.floor(Math.random() * 3)]); } }
+    else if (olm.wi < D3.walk.length) {
+      const [tx, ty] = D3.walk[olm.wi], dx = tx - c.x, dy = ty - c.y, d = Math.hypot(dx, dy), stp = 170 * sec;
+      if (d <= stp) olm.wi++; else { c.x += dx / d * stp; c.y += dy / d * stp; c.bodyG.scaleX = dx < 0 ? -1 : 1; c.bodyG.y = REDUCED ? 0 : -Math.abs(Math.sin(scene.time.now / 85)) * 3; }
+    } else c.bodyG.y = 0;
+    c.setDepth(c.y); olm.lab.setPosition(c.x, c.y - 92);
+    if (olm.wi >= D3.walk.length && Math.hypot(player.x - D3.guard.x, player.y - D3.guard.y) < 220) d3AtCoop();
+  }
+  if (d3q.carry) { d3q.carry.setPosition(player.x + 14 * facing, player.y - 46).setDepth(player.depth + 1); }
+  if (st === 13 && d3q.goose && !ui.open) {   // гусь идёт за горстью зерна; быстро — отстаёт и обижается
+    const g = d3q.goose, dx = player.x - 46 * facing - g.x, dy = player.y + 12 - g.y, d = Math.hypot(dx, dy);
+    g.wait = (g.wait || 0) - sec;
+    if (d > 280) { if (!g.sulk) { g.sulk = true; g.honk('Га-га! Подожди!'); toast('Гуннар отстал — подожди его, не беги', 'info'); } g.walk(false); }
+    else { if (g.sulk && d < 150) g.sulk = false;
+      if (!g.sulk && d > 40) { const stp = 115 * sec; g.x += dx / d * stp; g.y += dy / d * stp; g.face(dx); g.walk(true); } else g.walk(false); }
+    g.setDepth(g.y); g.tick(dt);
+    if (!state.day3.hensFree && Math.hypot(player.x - D3.coop.x, player.y - D3.coop.y) < 560) { state.day3.hensFree = true; henTime(true, false); progress(); }   // на глазах — куры уходят спать
+    if (Math.hypot(player.x - D3.coop.x, player.y - D3.coop.y) < 200 && d < 160) d3Night();
+  } else if (d3q.goose) d3q.goose.tick(dt);
+}
+function d3AtCoop() {   // пришли к курятнику: Ольмар — на своём месте, ищем лаз
+  olmDrop(); state.day3.stage = 8; state.day3.dens = [0, 0, 0]; progress(); placeD3();
   showDialog([
     ['klara', 'Вот он, мой курятник. Где-то тут лиса и пролезла… Только я не видел где — я… отвлёкся.'],
     ['hero', 'Давай осмотримся. Найдём лаз — заложим.'],
   ], () => toast('Осмотри всё вокруг курятника', 'info'));
 }
-function placeFoxDens() {   // знаки на земле (схематично) + места для осмотра
-  foxQ.g.forEach(o => o.destroy()); foxQ.g = [];
-  const on = state.time.day === 3 && state.day3.stage === 7;
-  FOX_DENS.forEach((d, i) => {
-    const a = ANCHORS['den' + i];
-    if (!on) { Object.assign(a, { x: -99999, y: -99999 }); return; }
-    Object.assign(a, { x: d.x, y: d.y });
-    const g = scene.add.graphics().setPosition(d.x, d.y).setDepth(d.y - 30);
-    if (d.k === 'feather') { [[-14, 2, 0.4], [6, -4, -0.6], [16, 6, 1.2], [-2, 8, 2.2]].forEach(([x, y, r]) => { g.fillStyle(0xF4EEE2, 1).fillEllipse(x, y, 14, 5); g.fillStyle(0xC8642E, 1).fillEllipse(x + 3 * Math.cos(r), y + 1, 6, 3); }); }
-    else if (d.k === 'tracks') { for (let k = 0; k < 6; k++) { const x = -40 + k * 16, y = (k % 2) * 8 - 4; g.fillStyle(0x5A3E24, 0.7).fillEllipse(x, y, 7, 5); g.fillCircle(x + 4, y - 4, 1.6).fillCircle(x - 3, y - 4, 1.6); } }
-    else { g.fillStyle(0x4A3220, 0.85).fillEllipse(0, 0, 34, 14); g.fillStyle(0x7A5A3A, 1).fillEllipse(-22, -3, 14, 8).fillEllipse(20, 2, 12, 7); }
-    foxQ.g.push(g);
-  });
-}
 function inspectDen(i) {
   const d = state.day3, D = FOX_DENS[i];
   d.dens = d.dens || [0, 0, 0]; d.dens[i] = 1;
   if (i !== 2) return showThought(D.t, () => progress());
-  showThought(D.t, () => showDialog([
-    ['klara', 'Подкоп! Я сейчас… я камень принесу! Большой! Самый большой!'],
-    ['thought', 'Ольмар, пыхтя, прикатил камень. Лаз закрыт — но лиса хитрая, найдёт другую дорогу. Придётся караулить.'],
-    ['klara', 'Будем сторожить до темноты? У меня меч есть! Деревянный… но острый. Почти.'],
-    ['hero', 'А у меня фонарь — Змей вчера подарил. Лисы света боятся. Как стемнеет — позови.'],
-  ], () => {
-    d.stage = 8; progress(); placeFoxDens();
-    const g = scene.add.graphics().setPosition(D.x, D.y).setDepth(D.y - 30); g.fillStyle(0x8A8478, 1).fillEllipse(0, -4, 36, 22); g.fillStyle(0xA9A397, 1).fillEllipse(-6, -9, 14, 7); foxQ.stone = g;   // камень на лазе
-    toast('Поговори с Ольмаром, чтобы начать дозор', 'info');
-  }));
-}
-function talkOlmarWatch() {
-  showDialog([
-    ['klara', 'Смеркается… Куры уже на насесте. Ты с фонарём — я с мечом. Если что — я… я рядом постою.'],
-    ['hero', 'Смотри на кусты: где шуршит и блестят глаза — туда светим.'],
-  ], () => {
-    const fade = $('fade'), text = $('fadeText'); ui.open = true; stopWalking();
-    text.textContent = 'Стемнело…'; text.style.opacity = ''; fade.classList.add('show');
-    setTimeout(() => {
-      state.time.phase = 'evening'; progress(); applyTime(true); henTime(true, true);
-      text.style.opacity = 0; fade.classList.remove('show'); ui.open = false;
-      startFoxWatch(d3Finale);
-    }, 1300);
+  showThought(D.t, () => {
+    olmPut(D3.guard.x, D3.guard.y);
+    scene.tweens.add({ targets: olm.char, x: D3.holeIn.x - 26, y: D3.holeIn.y + 4, duration: 1400, onUpdate: () => { olm.char.setDepth(olm.char.y); olm.lab.setPosition(olm.char.x, olm.char.y - 92); } });
+    placeOlmar();
+    showDialog([
+      ['klara', 'Подкоп! Так она со Скал лазает! Надо заложить — с обеих сторон, чтобы не раскопала.'],
+      ['klara', 'Я тут, изнутри, свой камень положу. А ты сходи на Скалы — там камней сколько хочешь. И снаружи заложи.'],
+    ], () => {
+      d.stage = 9; state.open.skaly = true; if (lockLayers.skaly) { lockLayers.skaly.destroy(); delete lockLayers.skaly; }
+      progress(); placeD3(); toast('Открыто: Скалы', 'info');
+    });
   });
 }
-function d3Finale() {   // конец дня у курятника (оставлен по просьбе; реплика про тролля → про лису)
-  state.day3.stage = 9; progress(); placeOlmar();
-  if (foxQ.stone) { foxQ.stone.destroy(); foxQ.stone = null; }
+function takeStone() {
+  state.day3.stage = 10; progress(); placeD3();
+  d3q.carry = stoneMark(0, 0); d3q.carry.setScale(0.8);
+  showThought('Тяжёлый… Но для лисы — в самый раз. Теперь к подкопу, с этой стороны забора.');
+}
+function plugHole() {
+  if (d3q.carry) { d3q.carry.destroy(); d3q.carry = null; }
+  state.day3.stage = 11; progress(); placeD3();
+  if (olm.char) { olm.stoneG = stoneMark(olm.char.x + 18, olm.char.y); }
+  showDialog([
+    ['klara', '(из-за забора) Готово! Мой камень на месте! Ух… Слушай, а вдруг она новый подкоп выроет? Лисы — они хитрые.'],
+    ['hero', 'Тогда будем караулить. Но вдвоём на всю ночь глаз не хватит.'],
+    ['klara', 'Арнхейнд! Она всё знает — и про травы, и про зверей. Сходи к ней в сад, спроси совета. А я пока кур посчитаю.'],
+  ], () => { olmDrop(); placeOlmar(); toast('Сходи к Арнхейнд в сад', 'info'); });
+}
+function d3Arnheid() {
+  showDialog([
+    ['iro', 'Лиса? Ох, бедная Пеструшка… А караулить ночью — дело трудное: лиса тихая, а глаза у людей к темноте слабые.'],
+    ['iro', 'Знаешь, кто лучше любой собаки сторожит? Гусь! Чуткий, громкий, и лис не боится — сам на них шипит.'],
+    ['iro', 'Мой Гуннар гуляет где хочет, а ночевать любит у коров, в коровнике у Эйнара — там тепло. Возьмите его на ночь.'],
+    ['iro', 'Только он упрямый: идёт лишь за зерном. Вот, держи горсть. И не спеши — он важный, ходит медленно.'],
+  ], () => { state.day3.stage = 12; progress(); placeD3(); toast('Найди Гуннара в коровнике', 'info'); });
+}
+function enterCowshed() {
+  startGooseTrail(() => {
+    state.day3.stage = 13; state.time.phase = 'evening'; progress(); applyTime(true);   // пока были в коровнике — завечерело (куры ждут героиню — hensHeld)
+    player.setPosition(D3.cow.x + 10, D3.cow.y + 40); facing = 1; placeD3();
+    showDialog([['thought', 'Уже вечереет! Гуннар идёт за зерном… Надо вести его к курятнику — и не спешить.']]);
+  });
+}
+function d3Night() {   // у курятника — наступает ночь, гусь садится у лесенки
+  state.day3.stage = 14; state.time.night = true; progress();
+  const g = d3q.goose; ui.open = true; stopWalking(); g.walk(false);
+  scene.tweens.add({ targets: g, x: D3.coop.x, y: D3.coop.y, duration: 900, onUpdate: () => { g.setDepth(g.y); g.face(D3.coop.x - g.x); g.walk(true); }, onComplete: () => { g.walk(false); g.face(1); ui.open = false;
+    showDialog([
+      ['klara', 'Гусь?! Ты привела гуся? …А он не кусается? Ай! Кусается.'],
+      ['hero', 'Это Гуннар, гусь Арнхейнд. Он учует лису и загогочет — смотри, куда он повернётся.'],
+      ['klara', 'А я туда — с мечом! Ты только показывай куст. Чур, я храбрый.'],
+    ], () => startFoxMap(d3Finale));
+  } });
+}
+function d3Finale() {   // конец дня у курятника (оставлен; реплика про тролля → про лису)
+  state.day3.stage = 15; progress(); placeD3();
   showDialog([
     ['klara', 'Лиса больше не сунется. А Пеструшка-то всё время на крыше сидела! Вот хитрюга.'],
-    ['klara', 'Видишь — куры спят. Без нас бы не справились!'],
+    ['klara', 'Видишь — куры спят. Без нас бы не справились! И без Гуннара.'],
     ['klara', 'Спасибо, что не бросила. И… никому не говори, что я визжал, ладно?'],
     ['hero', 'Обещаю. Спокойной ночи, герой.'],
-  ], () => toast('Вечереет — пора домой спать', 'info'));
+  ], () => toast('Ночь — пора домой спать', 'info'));
 }
-function placeOlmar() {   // день 3: пока едем на телеге — Ольмара у курятника нет (он на телеге)
-  if (klara) { const away = state.day3.stage === 6 && state.time.day === 3; klara.setVisible(!away && state.open.kuryatnik); klaraLabel.setVisible(!away && state.open.kuryatnik); }
+function placeOlmar() {   // день 3: когда Ольмар «в пути» (отдельный персонаж) — у курятника его нет
+  const st = d3st(), away = st === 6 || st === 7 || st === 9 || st === 10 || ((st === 11 || st === 14) && !!olm.char);
+  if (klara) { klara.setVisible(!away && state.open.kuryatnik); klaraLabel.setVisible(!away && state.open.kuryatnik); }
 }
-// поездка-сценка на телеге на троих (как перевозка статуи): камера едет за телегой
+// поездка-сценка на телеге на троих: камера едет за телегой
 function cartRide(route, joke, onEnd) {
   if (parkedCart) { parkedCart.destroy(); parkedCart = null; }
   zmeyChar.setVisible(false); zmeyLabel.setVisible(false);
@@ -3196,137 +3328,236 @@ function cartRide(route, joke, onEnd) {
   stopWalking(); ui.open = true; player.setVisible(false);
   olm.ride = { cart, route, seg, L, s: 0, t: 0, dir: 1, joke, said: false, bubble: null, onEnd };
 }
-// ---------- мини-игра «Ночной дозор» (на весь экран, схематично) ----------
-// Двор курятника ночью, вокруг 6 укрытий (кусты, сено, бочка, дрова). Лиса прячется в укрытии — шуршит, светятся глаза,
-// потом перебегает ближе и пытается проскочить к курятнику. Тап по укрытию — луч фонаря: лиса там — убегает (+1 испуг).
-// Ложные шорохи: ёжик (шуршит, глаз нет), сова (глаза высоко, круглые жёлтые), кошка (глаза зелёные). Свет тратит масло (6 вспышек, медленно копится).
-// Лиса прорвалась — куры кудахчут, Ольмар бросается с мечом, лиса удирает (без штрафа, но испуг не засчитан). Цель — FOX_NEED испугов. Проиграть нельзя.
-const FOX_NEED = 5;
-function startFoxWatch(onDone) {
+// ---------- гусь Гуннар (схематично, кодом): ходьба, щипок, гогот, атака с раскрытыми крыльями ----------
+function makeGoose() {
+  const c = scene.add.container(0, 0), body = scene.add.container(0, 0);
+  const g = scene.add.graphics(), wings = scene.add.graphics(), neck = scene.add.container(10, -16), ng = scene.add.graphics();
+  const sh = scene.add.ellipse(0, 2, 40, 12, 0x1d2a12, 0.22);
+  g.fillStyle(0xE8E2D6, 1).fillEllipse(0, -12, 40, 22); g.fillStyle(0xF6F2EA, 1).fillEllipse(2, -14, 34, 16); g.fillTriangle(-18, -16, -26, -22, -18, -8);   // туловище и хвост
+  ng.fillStyle(0xF6F2EA, 1).fillRoundedRect(-3, -24, 7, 26, 3).fillCircle(1, -26, 6.5); ng.fillStyle(0xE8862E, 1).fillTriangle(6, -28, 15, -25, 6, -23); ng.fillStyle(0x1D2A22, 1).fillCircle(3, -28, 1.4);
+  neck.add(ng);
+  const legs = scene.add.graphics(); const drawLegs = p => { legs.clear().lineStyle(2.5, 0xE8862E, 1).beginPath().moveTo(-3, -4).lineTo(-3 + p * 3, 2).moveTo(4, -4).lineTo(4 - p * 3, 2).strokePath(); };
+  drawLegs(0);
+  body.add([legs, g, wings, neck]); c.add([sh, body]);
+  c.state = { t: 0, walking: false, attack: 0 };
+  c.face = dx => { if (Math.abs(dx) > 1) body.scaleX = dx < 0 ? -1 : 1; };
+  c.walk = on => { c.state.walking = on; };
+  c.honk = (text, dirX) => {
+    const t = scene.add.text(c.x + (body.scaleX > 0 ? 18 : -18), c.y - 50, text || 'Га-га!', { fontFamily: 'Nunito, sans-serif', fontStyle: '900', fontSize: '15px', color: '#FFFDF4', stroke: '#2E2418', strokeThickness: 4, resolution: 3 }).setOrigin(0.5).setDepth(5900);
+    scene.tweens.add({ targets: t, x: t.x + (dirX || body.scaleX) * 60, y: t.y - 16, alpha: 0, duration: 1100, onComplete: () => t.destroy() });
+    scene.tweens.add({ targets: neck, scaleY: 1.25, duration: 120, yoyo: true, repeat: 1 });
+  };
+  c.attack = on => { c.state.attack = on ? 1 : 0; };
+  c.tick = dt => {
+    const s = c.state; s.t += Math.min(dt, 100) / 1000;
+    if (s.walking) { const p = Math.sin(s.t * 12); drawLegs(p); body.y = REDUCED ? 0 : -Math.abs(p) * 1.5; neck.angle = Math.sin(s.t * 6) * 6; }
+    else { drawLegs(0); body.y = 0; neck.angle = Math.sin(s.t * 1.3) > 0.85 ? 70 : 0; }   // стоит — иногда щиплет траву
+    wings.clear();
+    if (s.attack) {   // атака: корпус вперёд, шея вытянута, крылья раскрыты и машут
+      const f = Math.sin(s.t * 30);
+      wings.fillStyle(0xE8E2D6, 1).fillTriangle(-6, -18, -30, -40 - f * 10, 8, -22).fillTriangle(-2, -16, -26, -10 + f * 8, 10, -14);
+      body.angle = 12; neck.angle = 55; neck.x = 16;
+    } else { body.angle = 0; neck.x = 10; }
+  };
+  return c;
+}
+// ---------- мини-игра «Дорожка из зерна» (коровник изнутри, на весь экран, схематично) ----------
+// Пальцем рисуешь дорожку из зерна от гуся к выходу. Нельзя: через лужу, вилы и прямо за коровами (лягнут).
+// Одна корова иногда шагает в проход — гусь ждёт, пока она отойдёт. Зерна в горсти — ограниченно; «Заново» — собрать дорожку.
+function startGooseTrail(onDone) {
   if (ui.open) return;
   ui.open = true; stopWalking(); musicUpdate();
   const root = document.createElement('div'); root.className = 'herbs winnow';
-  root.innerHTML = `<canvas></canvas><div class="win-top"><div class="win-bar"><i id="fxFill"></i><span id="fxN">Лиса напугана: 0 из ${FOX_NEED}</span></div></div>
-    <div class="herbs-hint" id="fxHint">Где шуршит и горят рыжие глаза — тапни туда: посветишь фонарём. Ёжик, сова и кошка — не лиса, на них масло не трать</div><div class="herbs-msg" id="fxMsg"></div>`;
+  root.innerHTML = `<canvas></canvas><div class="win-top"><div class="win-bar"><i id="gtFill" style="width:100%"></i><span id="gtN">Зерно в горсти</span></div></div>
+    <button class="ghost-btn herbs-exit" id="gtReset" type="button">Заново</button>
+    <div class="herbs-hint" id="gtHint">Гуннар идёт только за зерном. Веди пальцем от гуся к двери — рассыпай дорожку. Лужу, вилы и коровьи копыта обходи!</div><div class="herbs-msg" id="gtMsg"></div>`;
   app.appendChild(root);
   const cv = root.querySelector('canvas'), ctx = cv.getContext('2d');
-  let W = 0, H = 0, R = 1;
-  const resize = () => { R = Math.min(window.devicePixelRatio || 1, 2.5); W = root.clientWidth; H = root.clientHeight; cv.width = Math.round(W * R); cv.height = Math.round(H * R); };
+  let W = 0, H = 0, R = 1, K = 1, OX = 0, OY = 0;   // виртуальный коровник 600×900 вписан в экран
+  const resize = () => { R = Math.min(window.devicePixelRatio || 1, 2.5); W = root.clientWidth; H = root.clientHeight; cv.width = Math.round(W * R); cv.height = Math.round(H * R); K = Math.min(W / 600, (H - 60) / 900); OX = (W - 600 * K) / 2; OY = 54 + (H - 54 - 900 * K) / 2; };
   resize(); window.addEventListener('resize', resize);
-  const coopImg = scene.textures.exists('h-kuryatnik') ? scene.textures.get('h-kuryatnik').getSourceImage() : new Image();   // уже загружен игрой
-  const F = { t: 0, last: performance.now(), oil: 6, scared: 0, fox: { spot: -1, phase: 'away', t: 1.5 }, decoys: [], beam: null, done: false, raf: 0, dash: null, olmar: 0, hen: 0, pest: 0 };
-  window.__foxw = F;
-  const msg = (text, good) => { const m = $('fxMsg'); m.textContent = text; m.className = 'herbs-msg show' + (good ? ' good' : ''); clearTimeout(msg.t); msg.t = setTimeout(() => { m.className = 'herbs-msg'; }, 2300); };
-  // укрытия: доли экрана; ring 0 — дальние, 1 — ближние к курятнику
-  const SPOTS = [[0.12, 0.3, 0, 'bush'], [0.5, 0.2, 0, 'hay'], [0.88, 0.3, 0, 'bush'], [0.18, 0.62, 1, 'wood'], [0.82, 0.62, 1, 'barrel'], [0.5, 0.86, 1, 'bush']];
-  const geo = () => { const sc = Math.min(1.5, Math.max(W, H) / 700); return { sc, cx: W * 0.5, cy: H * 0.5, hx: W * 0.5, hy: H * 0.98 }; };
-  const sp = i => { const port = H > W, fx = port ? 0.5 + (SPOTS[i][0] - 0.5) * 0.78 : SPOTS[i][0]; return { x: fx * W, y: SPOTS[i][1] * H + 30, ring: SPOTS[i][2], k: SPOTS[i][3] }; };   // стоя — укрытия ближе к центру
-  const freeSpot = (ring) => { const used = new Set([F.fox.spot, ...F.decoys.map(d => d.spot)]); const c = SPOTS.map((s, i) => i).filter(i => !used.has(i) && (ring == null || SPOTS[i][2] === ring)); return c.length ? c[Math.floor(Math.random() * c.length)] : -1; };
-  function foxAppear() { const s = freeSpot(0); if (s < 0) { F.fox.t = 0.5; return; } Object.assign(F.fox, { spot: s, phase: 'hide', t: 2.4 + Math.random() * 1.2 }); }
-  function drawSpot(i) {
-    const p = sp(i), s = geo().sc, rustle = (F.fox.spot === i && F.fox.phase === 'hide') || F.decoys.some(d => d.spot === i && d.k === 'hedgehog') ? Math.sin(F.t * 22) * 3 * s : 0;
-    ctx.save(); ctx.translate(p.x + rustle, p.y);
-    if (p.k === 'bush') { ctx.fillStyle = '#2E4A2A'; [[-30, 0, 34], [0, -14, 38], [30, 0, 32], [0, 10, 36]].forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(x * s, y * s, r * s, 0, 6.29); ctx.fill(); }); }
-    else if (p.k === 'hay') { ctx.fillStyle = '#7A6A3A'; ctx.beginPath(); ctx.ellipse(0, 0, 60 * s, 36 * s, 0, Math.PI, 0); ctx.lineTo(60 * s, 14 * s); ctx.lineTo(-60 * s, 14 * s); ctx.fill(); }
-    else if (p.k === 'wood') { ctx.fillStyle = '#4A3423'; for (let r = 0; r < 3; r++) for (let c = 0; c < 4 - r; c++) { ctx.beginPath(); ctx.arc((c - (3 - r) / 2) * 22 * s, (10 - r * 18) * s, 11 * s, 0, 6.29); ctx.fill(); } }
-    else { ctx.fillStyle = '#4A3828'; ctx.beginPath(); ctx.roundRect(-26 * s, -40 * s, 52 * s, 56 * s, 10 * s); ctx.fill(); }
-    ctx.restore();
+  const cows = ['cow-brown', 'cow-pyatna', 'cow-ryzhaya', 'cow-seraya'].map(k => { const i = new Image(); i.src = A('assets/cows/' + k + '.png'); return i; });
+  const COWS = [{ x: 115, y: 200, side: -1 }, { x: 115, y: 520, side: -1 }, { x: 485, y: 360, side: 1 }, { x: 485, y: 690, side: 1, wander: true }];
+  const KICK = COWS.map(c => ({ x1: c.side < 0 ? 200 : 352, x2: c.side < 0 ? 248 : 400, y1: c.y - 38, y2: c.y + 38 }));
+  const PUDDLE = { x: 330, y: 430, rx: 48, ry: 30 }, FORK = { x1: 222, y1: 610, x2: 262, y2: 690 };
+  const START = { x: 300, y: 110 }, EXIT = { x: 300, y: 860 }, BUDGET = 120;
+  const T = { t: 0, last: performance.now(), path: [{ ...START }], gi: 0, gx: START.x, gy: START.y, used: 0, draw: false, wanderT: 4, block: 0, done: false, raf: 0, waitMsg: 0 };
+  window.__gt = T;
+  const msg = (text, good) => { const m = $('gtMsg'); m.textContent = text; m.className = 'herbs-msg show' + (good ? ' good' : ''); clearTimeout(msg.t); msg.t = setTimeout(() => { m.className = 'herbs-msg'; }, 2200); };
+  const inRect = (p, r) => p.x > r.x1 && p.x < r.x2 && p.y > r.y1 && p.y < r.y2;
+  const segDist = (p, a, b) => { const vx = b.x - a.x, vy = b.y - a.y, t = Math.max(0, Math.min(1, ((p.x - a.x) * vx + (p.y - a.y) * vy) / (vx * vx + vy * vy))); return Math.hypot(p.x - a.x - vx * t, p.y - a.y - vy * t); };
+  const blockRect = () => ({ x1: 330, x2: 420, y1: 640, y2: 740 });
+  function bad(p) {   // почему сюда нельзя (или null)
+    const inAisle = p.x > 205 && p.x < 395 && p.y > 60 && p.y < 880, inTop = p.y > 60 && p.y < 175 && p.x > 60 && p.x < 540;
+    if (!inAisle && !inTop) return 'Там стойла — гусь туда не пойдёт';
+    if (((p.x - PUDDLE.x) / PUDDLE.rx) ** 2 + ((p.y - PUDDLE.y) / PUDDLE.ry) ** 2 < 1.1) return 'Лужа! Гуннар мочить лапы не станет';
+    if (segDist(p, { x: FORK.x1, y: FORK.y1 }, { x: FORK.x2, y: FORK.y2 }) < 22) return 'Вилы! Обойди';
+    if (KICK.some(r => inRect(p, r))) return 'Прямо за коровой — лягнёт! Чуть в сторону';
+    return null;
   }
-  function eyes(x, y, col, r, gap) { ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 10; [-1, 1].forEach(k => { ctx.beginPath(); ctx.ellipse(x + k * gap, y, r, r * 0.7, 0, 0, 6.29); ctx.fill(); }); ctx.shadowBlur = 0; }
-  function drawFox(x, y, s, flee) {
-    ctx.save(); ctx.translate(x, y); ctx.scale(s * (flee ? -1 : 1), s);
-    ctx.fillStyle = '#C8642E'; ctx.beginPath(); ctx.ellipse(0, 0, 26, 12, 0, 0, 6.29); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(22, -6); ctx.lineTo(40, -14); ctx.lineTo(36, 4); ctx.fill();   // морда
-    ctx.beginPath(); ctx.moveTo(-24, 0); ctx.quadraticCurveTo(-46, -16, -52, 4); ctx.quadraticCurveTo(-40, 6, -24, 4); ctx.fill();   // хвост
-    ctx.fillStyle = '#F4EEE2'; ctx.beginPath(); ctx.arc(-50, 3, 4, 0, 6.29); ctx.fill();
-    ctx.restore();
-  }
+  const toV = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left - OX) / K, y: (e.clientY - r.top - OY) / K }; };
   function draw() {
-    const g = geo(), s = g.sc;
-    ctx.setTransform(R, 0, 0, R, 0, 0);
-    ctx.fillStyle = '#1C2A33'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#24362C'; ctx.fillRect(0, H * 0.14, W, H);   // ночная трава
-    ctx.fillStyle = '#F4EED8'; ctx.beginPath(); ctx.arc(W * 0.9, H * 0.07 + 20, 14 * s, 0, 6.29); ctx.fill();   // луна
-    // курятник в центре
-    if (coopImg.naturalWidth) { const w = Math.min(W * 0.42, H * 0.42, 300 * s), h = w * coopImg.naturalHeight / coopImg.naturalWidth; ctx.globalAlpha = 0.85; ctx.filter = 'brightness(0.45) saturate(0.6)'; ctx.drawImage(coopImg, g.cx - w / 2, g.cy - h * 0.6, w, h); ctx.filter = 'none'; ctx.globalAlpha = 1;
-      if (F.pest > 0) { ctx.fillStyle = '#F4EEE2'; ctx.beginPath(); ctx.ellipse(g.cx + w * 0.1, g.cy - h * 0.62, 14 * s, 10 * s, 0, 0, 6.29); ctx.fill(); ctx.fillStyle = '#C8642E'; ctx.beginPath(); ctx.arc(g.cx + w * 0.1 + 10 * s, g.cy - h * 0.66, 6 * s, 0, 6.29); ctx.fill(); } }   // Пеструшка на крыше
-    for (let i = 0; i < SPOTS.length; i++) drawSpot(i);
-    // глаза в укрытиях
-    if (F.fox.phase === 'hide') { const p = sp(F.fox.spot), bl = Math.sin(F.t * 3) > 0.92; if (!bl) eyes(p.x + 8 * s, p.y - 4 * s, '#FFB547', 4 * s, 7 * s); }
-    for (const d of F.decoys) { const p = sp(d.spot); if (d.lit > 0) continue;
-      if (d.k === 'owl') eyes(p.x, p.y - 46 * s, '#F2E35A', 5.5 * s, 8 * s); else if (d.k === 'cat') eyes(p.x - 6 * s, p.y - 2 * s, '#8EE07A', 3.5 * s, 6 * s); }
-    // показанные светом ложные гости
-    for (const d of F.decoys) if (d.lit > 0) { const p = sp(d.spot); ctx.fillStyle = d.k === 'owl' ? '#8A7A60' : d.k === 'cat' ? '#5A5A62' : '#6A5A48'; ctx.beginPath(); ctx.ellipse(p.x, p.y - (d.k === 'owl' ? 46 : 4) * s, 16 * s, 12 * s, 0, 0, 6.29); ctx.fill(); }
-    // лиса бежит к курятнику / удирает
-    if (F.dash) drawFox(F.dash.x, F.dash.y, s, F.dash.flee);
-    // Ольмар у курятника
-    const ox = g.cx - Math.min(W * 0.21, 150 * s) - 10 * s + (F.olmar > 0 ? Math.sin(F.t * 20) * 14 * s : 0), oy = g.cy + 60 * s;
-    ctx.fillStyle = '#3E5A86'; ctx.beginPath(); ctx.roundRect(ox - 12 * s, oy - 34 * s, 24 * s, 36 * s, 8 * s); ctx.fill();
-    ctx.fillStyle = '#E8C060'; ctx.beginPath(); ctx.arc(ox, oy - 44 * s, 11 * s, 0, 6.29); ctx.fill();
-    ctx.strokeStyle = '#A87A48'; ctx.lineWidth = 4 * s; ctx.beginPath(); ctx.moveTo(ox + 14 * s, oy - 18 * s); ctx.lineTo(ox + 26 * s, oy - (F.olmar > 0 ? 52 : 44) * s); ctx.stroke();
-    // луч фонаря: из-за края экрана снизу (героиня) — к укрытию
-    if (F.beam) { const p = sp(F.beam.spot), a = Math.min(1, F.beam.t / 0.15) * Math.min(1, F.beam.t * 3);
-      const gr = ctx.createRadialGradient(p.x, p.y - 10, 0, p.x, p.y - 10, 90 * s); gr.addColorStop(0, `rgba(255,230,150,${0.55 * a})`); gr.addColorStop(1, 'rgba(255,230,150,0)');
-      ctx.fillStyle = `rgba(255,225,140,${0.16 * a})`; ctx.beginPath(); ctx.moveTo(g.hx - 14, g.hy); ctx.lineTo(p.x - 60 * s, p.y - 30 * s); ctx.lineTo(p.x + 60 * s, p.y + 10 * s); ctx.lineTo(g.hx + 14, g.hy); ctx.fill();
-      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(p.x, p.y - 10, 90 * s, 0, 6.29); ctx.fill(); }
-    // курочки переполошились
-    if (F.hen > 0) { ctx.fillStyle = '#F4EED8'; ctx.font = `800 ${Math.round(16 * s)}px Nunito, sans-serif`; ctx.textAlign = 'center'; ctx.fillText('Ко-ко-ко!!', g.cx + Math.sin(F.t * 30) * 4, g.cy - 90 * s); }
-    // масло в фонаре
-    ctx.fillStyle = 'rgba(255,253,244,0.9)'; ctx.font = `800 ${Math.round(13 * s + 2)}px Nunito, sans-serif`; ctx.textAlign = 'left';
-    ctx.fillText('Масло:', 14, H - 18); for (let k = 0; k < 6; k++) { ctx.fillStyle = k < Math.floor(F.oil) ? '#FFB547' : 'rgba(255,255,255,0.18)'; ctx.beginPath(); ctx.arc(14 + 70 * s * 0.8 + k * 18 * s, H - 23, 6 * s, 0, 6.29); ctx.fill(); }
-  }
-  function shine(i) {
-    if (F.done) return;
-    if (F.oil < 1) return msg('Масло кончилось — подожди чуть-чуть, фитиль разгорится');
-    F.oil -= 1; F.beam = { spot: i, t: 0.7 };
-    if (F.fox.phase === 'hide' && F.fox.spot === i) {   // попали — лиса удирает
-      F.scared++; const p = sp(i); F.dash = { x: p.x, y: p.y, vx: (p.x < W / 2 ? -1 : 1) * 420, vy: -60, flee: p.x >= W / 2 ? false : true };
-      Object.assign(F.fox, { spot: -1, phase: 'away', t: 1.6 + Math.random() * 1.2 });
-      $('fxFill').style.width = Math.round(F.scared / FOX_NEED * 100) + '%'; $('fxN').textContent = `Лиса напугана: ${F.scared} из ${FOX_NEED}`;
-      const lines = ['Попалась! Лиса удрала в темноту.', 'Ольмар: «Так её! Ещё разок!»', 'Лиса взвизгнула — и прочь!', 'Ольмар: «А я даже не испугался… почти»'];
-      msg(lines[(F.scared - 1) % lines.length], true);
-      if (F.scared >= FOX_NEED) finish();
-      return;
-    }
-    const d = F.decoys.find(q => q.spot === i);
-    if (d) { d.lit = 1.2; d.t = Math.min(d.t, 1.3); msg({ hedgehog: 'Это ёжик! Фыркнул и укатился.', owl: 'Сова на ветке. Глаза круглые, жёлтые — не лисьи.', cat: 'Кошка Сверкеля! Зелёные глаза — не лиса.' }[d.k]); }
-    else msg('Пусто. Рыжие глаза — ищи их!');
-  }
-  function finish() {
-    F.done = true;
-    setTimeout(() => { F.pest = 1; msg('Лиса больше не вернётся! А на крыше… Пеструшка! Живая!', true); }, 900);
-    setTimeout(() => { cancelAnimationFrame(F.raf); window.removeEventListener('resize', resize); root.remove(); ui.open = false; musicUpdate(); onDone && onDone(); }, 3600);
+    ctx.setTransform(R, 0, 0, R, 0, 0); ctx.fillStyle = '#2A1D12'; ctx.fillRect(0, 0, W, H);
+    ctx.setTransform(R * K, 0, 0, R * K, R * OX, R * OY);
+    ctx.fillStyle = '#8A6A44'; ctx.fillRect(40, 40, 520, 830);   // пол
+    ctx.fillStyle = '#A88458'; ctx.fillRect(200, 40, 200, 830);   // проход
+    ctx.fillStyle = '#C9A860'; for (let i = 0; i < 40; i++) { const x = 60 + ((i * 97) % 480), y = 60 + ((i * 53) % 110); ctx.fillRect(x, y, 14, 3); }   // солома наверху
+    ctx.fillStyle = '#E2C77A'; ctx.beginPath(); ctx.ellipse(300, 95, 90, 34, 0, 0, 6.29); ctx.fill();
+    ctx.strokeStyle = '#5A3E24'; ctx.lineWidth = 8;   // стенки стойл
+    for (const y of [180, 360, 540, 720]) { ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(195, y); ctx.moveTo(405, y); ctx.lineTo(560, y); ctx.stroke(); }
+    ctx.strokeRect(40, 40, 520, 830);
+    ctx.fillStyle = '#2A1D12'; ctx.fillRect(260, 862, 80, 14); ctx.fillStyle = '#E8D9A8'; ctx.font = '800 20px Nunito, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('выход', 300, 896);
+    ctx.fillStyle = '#5E8FA6'; ctx.beginPath(); ctx.ellipse(PUDDLE.x, PUDDLE.y, PUDDLE.rx, PUDDLE.ry, 0, 0, 6.29); ctx.fill();
+    ctx.strokeStyle = '#6E4A2C'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(FORK.x1, FORK.y1); ctx.lineTo(FORK.x2, FORK.y2); ctx.stroke();
+    ctx.lineWidth = 3; for (let k = -1; k <= 1; k++) { ctx.beginPath(); ctx.moveTo(FORK.x2 + k * 6, FORK.y2); ctx.lineTo(FORK.x2 + k * 8 + 4, FORK.y2 + 20); ctx.stroke(); }
+    COWS.forEach((c, i) => {   // коровы (картинки игры) + машут хвостом
+      const im = cows[i], step = c.wander ? Math.min(1, T.block * 3) * -95 : 0, x = c.x + step;
+      if (im.naturalWidth) { const w = 170, h = w * im.naturalHeight / im.naturalWidth; ctx.save(); ctx.translate(x, c.y); ctx.scale(c.side < 0 ? 1 : -1, 1); ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore(); }
+      const tx = (c.side < 0 ? 205 : 395) + step, sw = Math.sin(T.t * 4 + i) * 12;
+      ctx.strokeStyle = '#3A2A1E'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(tx - c.side * 18, c.y); ctx.quadraticCurveTo(tx, c.y + 10, tx + sw * -c.side * 0.3, c.y + 34 + sw * 0.3); ctx.stroke();
+      ctx.fillStyle = 'rgba(201,71,47,0.14)'; const r = KICK[i]; ctx.fillRect(r.x1 + step, r.y1, r.x2 - r.x1, r.y2 - r.y1);   // «опасная» зона за коровой
+    });
+    // дорожка из зерна
+    ctx.fillStyle = '#E8C15A'; for (let i = T.gi + 1; i < T.path.length; i++) { const p = T.path[i]; ctx.beginPath(); ctx.ellipse(p.x, p.y, 4, 3, i, 0, 6.29); ctx.fill(); }
+    // гусь
+    const gx = T.gx, gy = T.gy, nxt = T.path[Math.min(T.gi + 1, T.path.length - 1)], dir = nxt.x < gx ? -1 : 1, bob = Math.sin(T.t * 10) * 2;
+    ctx.save(); ctx.translate(gx, gy); ctx.scale(dir * 1.6, 1.6);
+    ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.beginPath(); ctx.ellipse(0, 6, 18, 6, 0, 0, 6.29); ctx.fill();
+    ctx.fillStyle = '#F6F2EA'; ctx.beginPath(); ctx.ellipse(0, -6 + bob * 0.2, 18, 10, 0, 0, 6.29); ctx.fill();
+    ctx.fillRect(6, -26, 5, 18); ctx.beginPath(); ctx.arc(9, -27, 5, 0, 6.29); ctx.fill();
+    ctx.fillStyle = '#E8862E'; ctx.beginPath(); ctx.moveTo(13, -29); ctx.lineTo(20, -27); ctx.lineTo(13, -25); ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = 'rgba(46,36,24,0.8)'; ctx.font = '800 18px Nunito, sans-serif'; ctx.fillText('Гуннар', gx, gy - 58);
+    if (T.path.length === 1 && !T.draw) { ctx.strokeStyle = 'rgba(255,253,244,0.8)'; ctx.setLineDash([6, 6]); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(START.x, START.y, 34 + Math.sin(T.t * 4) * 4, 0, 6.29); ctx.stroke(); ctx.setLineDash([]); }
   }
   function tick(now) {
-    const dt = Math.min(50, now - F.last) / 1000; F.last = now; F.t += dt;
-    F.oil = Math.min(6, F.oil + dt * 0.55); F.olmar = Math.max(0, F.olmar - dt); F.hen = Math.max(0, F.hen - dt);
-    if (F.beam && (F.beam.t -= dt) <= 0) F.beam = null;
-    if (F.dash) { F.dash.x += F.dash.vx * dt; F.dash.y += F.dash.vy * dt; if (F.dash.x < -80 || F.dash.x > W + 80 || F.dash.y > H + 60) F.dash = null; }
-    if (!F.done) {
-      const fx = F.fox;
-      if ((fx.t -= dt) <= 0) {
-        if (fx.phase === 'away') foxAppear();
-        else if (fx.phase === 'hide' && SPOTS[fx.spot][2] === 0) { const s = freeSpot(1); if (s >= 0) Object.assign(fx, { spot: s, t: 1.8 + Math.random() * 0.8 }); else fx.t = 0.6; }   // перебежала ближе
-        else if (fx.phase === 'hide') {   // прорыв к курятнику
-          const p = sp(fx.spot), g = geo(); F.dash = { x: p.x, y: p.y, vx: (g.cx - p.x) * 1.6, vy: (g.cy - p.y) * 1.6, flee: p.x > g.cx };
-          Object.assign(fx, { spot: -1, phase: 'away', t: 2.4 });
-          setTimeout(() => { F.hen = 1.4; F.olmar = 1.2; if (F.dash) { F.dash.vx *= -2; F.dash.vy = -200; F.dash.flee = !F.dash.flee; } msg('Лиса прорвалась! Куры кричат — Ольмар бросился с мечом: «А ну пошла!» Лиса удрала, но вернётся'); }, 600);
-        }
-      }
-      // ложные гости появляются и уходят
-      F.decoys.forEach(d => { d.t -= dt; d.lit = Math.max(0, (d.lit || 0) - dt); }); F.decoys = F.decoys.filter(d => d.t > 0);
-      if (F.decoys.length < 2 && Math.random() < dt * 0.5) { const s = freeSpot(); if (s >= 0) F.decoys.push({ spot: s, k: ['hedgehog', 'owl', 'cat'][Math.floor(Math.random() * 3)], t: 3 + Math.random() * 3, lit: 0 }); }
+    const dt = Math.min(50, now - T.last) / 1000; T.last = now; T.t += dt;
+    if ((T.wanderT -= dt) <= 0) { T.blockOn = !T.blockOn; T.wanderT = T.blockOn ? 2.6 : 4 + Math.random() * 2; if (T.blockOn) msg('Бурёнка шагнула в проход!'); }
+    T.block = Math.max(0, Math.min(1, T.block + (T.blockOn ? dt * 3 : -dt * 3)));
+    if (!T.done && T.gi < T.path.length - 1) {   // гусь идёт по дорожке, склёвывая зерно
+      const p = T.path[T.gi + 1];
+      if (T.block > 0.5 && inRect(p, blockRect())) { if ((T.waitMsg -= dt) <= 0) { T.waitMsg = 3; msg('Корова перегородила проход — Гуннар ждёт. Или обведи дорожку вокруг'); } }
+      else { const dx = p.x - T.gx, dy = p.y - T.gy, d = Math.hypot(dx, dy), stp = 95 * dt; if (d <= stp) { T.gx = p.x; T.gy = p.y; T.gi++; } else { T.gx += dx / d * stp; T.gy += dy / d * stp; } }
     }
-    draw(); F.raf = requestAnimationFrame(tick);
+    if (!T.done && Math.hypot(T.gx - EXIT.x, T.gy - EXIT.y) < 40) {
+      T.done = true; msg('Гуннар вышел из коровника! Важно гогочет и ждёт ещё зерна', true);
+      setTimeout(() => { cancelAnimationFrame(T.raf); window.removeEventListener('resize', resize); root.remove(); ui.open = false; musicUpdate(); onDone && onDone(); }, 1600);
+    }
+    $('gtFill').style.width = Math.max(0, Math.round((1 - T.used / BUDGET) * 100)) + '%'; $('gtN').textContent = `Зерно в горсти: ${Math.max(0, BUDGET - T.used)}`;
+    draw(); T.raf = requestAnimationFrame(tick);
   }
   cv.addEventListener('pointerdown', e => {
-    e.preventDefault(); $('fxHint').classList.add('hide');
-    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, s = geo().sc;
-    let best = -1, bd = 90 * s; SPOTS.forEach((q, i) => { const p = sp(i), d = Math.hypot(p.x - x, p.y - 10 * s - y); if (d < bd) { bd = d; best = i; } });
-    if (best >= 0) shine(best);
+    e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (_) {} $('gtHint').classList.add('hide');
+    const p = toV(e), end = T.path[T.path.length - 1];
+    if (Math.hypot(p.x - end.x, p.y - end.y) < 60) T.draw = true; else msg(T.path.length === 1 ? 'Начни у гуся — веди пальцем от него' : 'Продолжай дорожку от её конца');
   });
-  window.__foxShine = shine;   // для теста
-  F.raf = requestAnimationFrame(tick);
+  cv.addEventListener('pointermove', e => {
+    if (!T.draw || T.done) return;
+    const p = toV(e), end = T.path[T.path.length - 1], d = Math.hypot(p.x - end.x, p.y - end.y);
+    if (d < 16) return;
+    if (T.used >= BUDGET) { T.draw = false; return msg('Зерно кончилось! «Заново» — собрать и рассыпать иначе'); }
+    const n = { x: end.x + (p.x - end.x) / d * 16, y: end.y + (p.y - end.y) / d * 16 }, why = bad(n);
+    if (why) { T.draw = false; return msg(why); }
+    T.path.push(n); T.used++;
+  });
+  ['pointerup', 'pointercancel'].forEach(t => cv.addEventListener(t, () => { T.draw = false; }));
+  $('gtReset').addEventListener('click', () => { if (T.done) return; T.path = [{ x: T.gx, y: T.gy }]; T.gi = 0; T.used = 0; msg('Собрала зерно — рассыпай заново'); });
+  window.__gtAdd = pts => { for (const [x, y] of pts) { const n = { x, y }; if (!bad(n)) { T.path.push(n); T.used++; } } };   // для теста
+  T.raf = requestAnimationFrame(tick);
+}
+// ---------- ночной дозор прямо на карте (stage 14) ----------
+// Лиса прячется в кустах (FOX_HIDES): кусты шуршат, в темноте блестят глаза. Гуннар гогочет В СТОРОНУ куста с лисой.
+// Тап по кусту — Ольмар бежит туда с мечом: лиса там — удирает (+1). Ёжик/кошка — ложная тревога. Лиса подобралась к курятнику —
+// куры кричат, Гуннар кидается с раскрытыми крыльями, лиса удирает (без очка). Цель — FOX_NEED. Проиграть нельзя.
+const FOX_NEED = 4;
+const foxw = { active: false };
+function startFoxMap(onDone) {
+  const cam = scene.cameras.main, W = cam.width, H = cam.height;
+  Object.assign(foxw, { active: true, onDone, scared: 0, fox: { spot: -1, phase: 'away', t: 2.2 }, decoys: [], fx: [], runner: null, z0: cam.zoom, dash: null, done: false });
+  const port = H > W, bw = port ? 800 : 1060, bh = port ? 1100 : 560, z = Math.min(W / bw, H / bh), cx = port ? 1320 : 1290;   // стоя — крупнее, дальние кусты по краям не участвуют
+  cam.stopFollow(); cam.setZoom(z); cam.centerOn(cx, 230);
+  const vw = W / z; foxw.allowed = FOX_HIDES.map((h, i) => i).filter(i => FOX_HIDES[i][0] > cx - vw / 2 + 40 && FOX_HIDES[i][0] < cx + vw / 2 - 40);
+  player.setPosition(1180, 300); facing = 1;
+  olmPut(D3.guard.x + 30, D3.guard.y); placeOlmar();
+  foxw.sword = scene.add.graphics(); foxw.sword.fillStyle(0xA87A48, 1).fillRect(-2, -34, 4, 30).fillStyle(0x6E4A2C, 1).fillRect(-7, -6, 14, 4).fillRect(-2, -2, 4, 8);
+  foxw.eyes = scene.add.graphics().setDepth(5850);
+  toast('Слушай Гуннара: куда он гогочет — туда тапни, Ольмар побежит', 'info');
+  ui.open = false; foxw.lockMove = true;
+}
+function foxFree(ring) { const used = new Set([foxw.fox.spot, ...foxw.decoys.map(d => d.spot)]); const c = (foxw.allowed || FOX_HIDES.map((h, i) => i)).filter(i => !used.has(i) && (ring == null || FOX_HIDES[i][2] === ring)); return c.length ? c[Math.floor(Math.random() * c.length)] : -1; }
+function foxTick(dt) {
+  if (!foxw.active) return;
+  const sec = Math.min(dt, 100) / 1000, F = foxw, fx = F.fox, g = d3q.goose, now = scene.time.now;
+  if (olm.char) { foxw.sword.setPosition(olm.char.x + 14, olm.char.y - 24).setDepth(olm.char.depth + 1).setAngle(F.runner ? Math.sin(now / 60) * 50 : 20); }
+  if (g) g.tick(dt);
+  if (!F.done && !F.dash && (fx.t -= sec) <= 0) {
+    if (fx.phase === 'away') { const s = foxFree(0); if (s >= 0) Object.assign(fx, { spot: s, phase: 'hide', t: 3.2 + Math.random() * 1.2, honk: 0.6 }); else fx.t = 0.5; }
+    else if (FOX_HIDES[fx.spot][2] === 0) { const s = foxFree(1); if (s >= 0) Object.assign(fx, { spot: s, t: 2.6 + Math.random() * 1, honk: 0.4 }); else fx.t = 0.6; }   // перебежала ближе
+    else foxDash();
+  }
+  if (fx.phase === 'hide' && g && (fx.honk -= sec) <= 0) { fx.honk = 1.4 + Math.random() * 0.6; const [hx] = FOX_HIDES[fx.spot]; g.face(hx - g.x); g.honk('Га-га-га!', Math.sign(hx - g.x)); }   // гусь гогочет в сторону лисы
+  // ложные шорохи
+  F.decoys.forEach(d => { d.t -= sec; }); F.decoys = F.decoys.filter(d => d.t > 0);
+  if (!F.done && F.decoys.length < 2 && Math.random() < sec * 0.45) { const s = foxFree(); if (s >= 0) F.decoys.push({ spot: s, k: Math.random() < 0.5 ? 'hedgehog' : 'cat', t: 3 + Math.random() * 3 }); }
+  // шорох (листочки) и глаза в темноте
+  const rustle = [...(fx.phase === 'hide' ? [fx.spot] : []), ...F.decoys.map(d => d.spot)];
+  rustle.forEach(i => { if (Math.random() < sec * 5) { const [x, y] = FOX_HIDES[i], lf = scene.add.ellipse(x + (Math.random() - 0.5) * 50, y - 20 - Math.random() * 30, 6, 3, 0x7FA65A).setDepth(5855); scene.tweens.add({ targets: lf, y: lf.y - 14, x: lf.x + (Math.random() - 0.5) * 20, alpha: 0, angle: 180, duration: 700, onComplete: () => lf.destroy() }); } });
+  const E = F.eyes.clear(), blink = Math.sin(now / 300) > 0.93;
+  if (fx.phase === 'hide' && !blink) { const [x, y] = FOX_HIDES[fx.spot]; E.fillStyle(0xFFB547, 1).fillCircle(x - 6, y - 22, 3).fillCircle(x + 6, y - 22, 3); }
+  F.decoys.forEach(d => { if (d.k === 'cat') { const [x, y] = FOX_HIDES[d.spot]; E.fillStyle(0x8EE07A, 1).fillCircle(x - 5, y - 16, 2.4).fillCircle(x + 5, y - 16, 2.4); } });
+}
+function foxTap(wx, wy) {
+  const F = foxw; if (!F.active || F.runner || F.done) return;
+  let best = -1, bd = 95; FOX_HIDES.forEach(([x, y], i) => { const d = Math.hypot(x - wx, y - 20 - wy); if (d < bd) { bd = d; best = i; } });
+  if (best < 0) return;
+  const [hx, hy] = FOX_HIDES[best], c = olm.char, d = Math.hypot(hx - c.x, hy + 16 - c.y);
+  F.runner = best; d3Say(c, 'За мной, герой!.. То есть — я пошёл!', 900);
+  scene.tweens.add({ targets: c, x: hx, y: hy + 16, duration: d / 0.42, ease: 'Sine.easeIn', onUpdate: () => { c.setDepth(c.y); olm.lab.setPosition(c.x, c.y - 92); c.bodyG.scaleX = hx < c.x ? -1 : 1; c.bodyG.y = -Math.abs(Math.sin(scene.time.now / 60)) * 3; },
+    onComplete: () => { c.bodyG.y = 0; foxResolve(best);
+      scene.time.delayedCall(800, () => scene.tweens.add({ targets: c, x: D3.guard.x + 30, y: D3.guard.y, duration: 900, onUpdate: () => { c.setDepth(c.y); olm.lab.setPosition(c.x, c.y - 92); c.bodyG.scaleX = D3.guard.x + 30 < c.x ? -1 : 1; }, onComplete: () => { F.runner = null; } }));
+    } });
+}
+function foxRun(x, y, toX, toY, cb) {   // рыжая лиса удирает (кодом)
+  const f = scene.add.container(x, y).setDepth(5856), g = scene.add.graphics();
+  g.fillStyle(0xC8642E, 1).fillEllipse(0, -8, 30, 13).fillTriangle(12, -14, 26, -18, 22, -4).fillStyle(0xF4EEE2, 1).fillCircle(-24, -6, 4);
+  g.fillStyle(0xC8642E, 1).fillEllipse(-18, -10, 18, 8);
+  f.add(g); f.scaleX = toX < x ? -1 : 1;
+  scene.tweens.add({ targets: f, x: toX, y: toY, duration: 900, onComplete: () => { f.destroy(); cb && cb(); } });
+}
+function foxResolve(i) {
+  const F = foxw, [x, y] = FOX_HIDES[i];
+  if (F.fox.phase === 'hide' && F.fox.spot === i) {
+    F.scared++; Object.assign(F.fox, { spot: -1, phase: 'away', t: 2 + Math.random() * 1.2 });
+    foxRun(x, y, x + (x > 1200 ? 500 : -500), y - 180);
+    toast([`Лиса удрала! ${F.scared} из ${FOX_NEED}`, `Ольмар: «Так её!» ${F.scared} из ${FOX_NEED}`, `Лиса взвизгнула — и прочь! ${F.scared} из ${FOX_NEED}`][(F.scared - 1) % 3], 'info');
+    if (F.scared >= FOX_NEED) foxEnd();
+    return;
+  }
+  const d = F.decoys.find(q => q.spot === i);
+  if (d) { F.decoys = F.decoys.filter(q => q !== d); toast(d.k === 'hedgehog' ? 'Ёжик! Фыркнул и укатился. Гуннар-то молчал…' : 'Кошка Сверкеля! Гуннар на неё даже не глянул', 'info'); }
+  else toast('Пусто… Слушай, куда гогочет Гуннар', 'info');
+}
+function foxDash() {   // лиса подобралась к курятнику — куры кричат, Гуннар кидается
+  const F = foxw, [x, y] = FOX_HIDES[F.fox.spot], g = d3q.goose;
+  Object.assign(F.fox, { spot: -1, phase: 'away', t: 3 }); F.dash = true;
+  foxRun(x, y, D3.coop.x + 40, D3.coop.y, () => {
+    const t = scene.add.text(D3.coop.x + 60, D3.coop.y - 120, 'Ко-ко-ко!!', { fontFamily: 'Nunito, sans-serif', fontStyle: '900', fontSize: '18px', color: '#FFFDF4', stroke: '#2E2418', strokeThickness: 4, resolution: 3 }).setOrigin(0.5).setDepth(5900);
+    scene.time.delayedCall(1200, () => t.destroy());
+    if (g) { g.attack(true); g.honk('ШШШ!'); scene.tweens.add({ targets: g, x: g.x + 50, duration: 300, yoyo: true, onComplete: () => g.attack(false) }); }
+    foxRun(D3.coop.x + 40, D3.coop.y, D3.coop.x + 600, D3.coop.y - 260, () => { F.dash = false; });
+    toast('Лиса подкралась! Гуннар кинулся с раскрытыми крыльями — удрала. Но вернётся', 'info');
+  });
+}
+function foxEnd() {
+  const F = foxw; F.done = true;
+  const hen = scene.add.graphics().setPosition(1230, 40).setDepth(5860); hen.fillStyle(0xF4EEE2, 1).fillEllipse(0, 0, 26, 18); hen.fillStyle(0xC8642E, 1).fillCircle(11, -7, 6); hen.fillStyle(0xC9472F, 1).fillCircle(12, -13, 3);
+  scene.time.delayedCall(900, () => toast('А на крыше курятника… Пеструшка! Живая!', 'info'));
+  scene.time.delayedCall(3200, () => {
+    hen.destroy(); F.eyes.destroy(); foxw.sword.destroy(); F.active = false; foxw.lockMove = false;
+    olmDrop(); placeOlmar();
+    const cam = scene.cameras.main; cam.setZoom(F.z0); cam.startFollow(player, false, 1, 1); cam.centerOn(player.x, player.y);
+    F.onDone && F.onDone();
+  });
 }
 function updateCartRide(dt) {
   const r = olm.ride; if (!r) return;
@@ -3664,7 +3895,7 @@ function startUnveil() {
       ], () => {
         d4Next(8); toast('День 4 завершён');
         state.time.night = true; progress();   // v199: плавно темнеет — домой с фонарём (можно наткнуться на Торгеля)
-        setTimeout(() => showThought(state.items.lantern ? 'Совсем стемнело… Хорошо, что у меня есть фонарь Змея. Пора домой.' : 'Совсем стемнело… Пора домой.'), 2600);
+        setTimeout(() => showThought(state.items.lantern ? 'Совсем стемнело… Хорошо, что у меня есть лампадка Змея. Пора домой.' : 'Совсем стемнело… Пора домой.'), 2600);
       }), 1100);
     });
   }, 2900);
@@ -3762,7 +3993,10 @@ function hitTest(x, y) {
   if (!state.open.kuryatnik && x > 664 && x < 736 && y > 186 && y < 314) return 'gate';
   if (nanaminChar && nanaminChar.visible && near(800, 1545, 44)) return 'nanamin';
   if (d4Spot() && near(ANCHORS.d4.x, ANCHORS.d4.y - 35, 48)) return 'd4';
-  if (state.day3.stage === 7 && state.time.day === 3) for (let i = 0; i < 3; i++) if (near(FOX_DENS[i].x, FOX_DENS[i].y, 46)) return 'den' + i;
+  if (d3st() === 8) for (let i = 0; i < 3; i++) if (near(FOX_DENS[i].x, FOX_DENS[i].y, 46)) return 'den' + i;
+  if (d3st() === 9 && near(D3.stone.x, D3.stone.y - 8, 40)) return 'd3stone';
+  if (d3st() === 10 && near(D3.holeOut.x, D3.holeOut.y, 46)) return 'd3hole';
+  if (d3st() === 12 && near(D3.cow.x, D3.cow.y - 40, 70)) return 'd3cow';
   if (thk.char && !thk.follow && near(ANCHORS.thorkel.x, ANCHORS.thorkel.y - 44, 54)) return 'thorkel';
   if (state.open.sad && near(943, 721, 50)) return 'iro';
   if (near(ANCHORS.kale.x, ANCHORS.kale.y - 35, 48)) return 'kale';
@@ -3778,6 +4012,7 @@ function withinReach(id) {
   return Math.hypot(player.x - a.x, player.y - a.y) <= a.reach;
 }
 zone.addEventListener('pointerdown', e => {
+  if (foxw.active && scene) { e.preventDefault(); const r0 = zone.getBoundingClientRect(), cam = scene.cameras.main, z = cam.zoom / DPR; foxTap(cam.worldView.x + (e.clientX - r0.left) / z, cam.worldView.y + (e.clientY - r0.top) / z); return; }   // v298: ночной дозор
   if (ride.active && ride.mode === 'ride') { ride.fast = true; e.preventDefault(); return; }   // поездка на телеге: нажатие — быстрее
   if (!$('devMenu').hidden) devMenu(false);
   if (thresh.active && scene) {   // v210: обмолот — тап по снопу
@@ -3872,7 +4107,8 @@ function nearest() {
     if (id === 'thorfinn' && (thor.mode !== 'idle' || !thorfinnChar || !thorfinnChar.visible)) continue;
     if (id === 'nanamin' && nanaminChar && !nanaminChar.visible) continue;
     if (id === 'd4' && !d4Spot()) continue;
-    if (id.startsWith('den') && !(state.day3.stage === 7 && state.time.day === 3)) continue;
+    if (id.startsWith('den') && d3st() !== 8) continue;
+    if ((id === 'd3stone' && d3st() !== 9) || (id === 'd3hole' && d3st() !== 10) || (id === 'd3cow' && d3st() !== 12)) continue;
     if (id === 'thorkel' && (!thk.char || thk.follow)) continue;
     if (id === 'klara' && olm.follow) continue;
     if (id === 'iro' && !state.open.sad) continue;
@@ -3889,6 +4125,9 @@ function actionLabel(id) {
   if (id === 'cart') return 'Сесть в повозку';
   if (id.startsWith('pen')) return 'Починить';
   if (id.startsWith('den')) return 'Осмотреть';
+  if (id === 'd3stone') return 'Взять камень';
+  if (id === 'd3hole') return 'Заложить подкоп';
+  if (id === 'd3cow') return 'Войти в коровник';
   if (id === 'door') return state.time.phase === 'evening' ? 'Лечь спать' : 'Войти в дом';
   if (id.startsWith('h:')) return cookLabel(id);
   if (id === 'chop') return 'Колоть дрова';
@@ -6670,7 +6909,7 @@ function day5Grandpa() {
     state.day5.berry = 3; berryMarks(); placeBear();
     state.items.decor = false; state.day5.stage = 6;
     state.time.phase = 'evening'; state.time.night = true; progress(); applyTime(false);
-    setTimeout(() => showThought(state.items.lantern ? 'Совсем стемнело… Хорошо, что у меня есть фонарь. Пора домой.' : 'Совсем стемнело… Пора домой.'), 2600);
+    setTimeout(() => showThought(state.items.lantern ? 'Совсем стемнело… Хорошо, что у меня есть лампадка. Пора домой.' : 'Совсем стемнело… Пора домой.'), 2600);
   });
   showDialog([['grandpa', d === 4 ? 'Ключ у тебя? Вот и славно — неси украшения из амбара.' : 'Ключ от амбара у Торгеля. Он с утра у домика крутится.']]);
 }
@@ -7319,6 +7558,7 @@ function henWalk(c) {
 const henRamp = () => ({ x: COOP.x - COOP.w * 0.474, y: COOP.y - 5 });                    // нижний край лесенки (по картинке курятника)
 const henDoor = () => ({ x: COOP.x - COOP.w * 0.265, y: COOP.y - COOP.w * 0.195 });       // порожек дверцы — курочка идёт ровно по лесенке
 function henTime(night, instant) {
+  if (night && hensHeld()) return;   // v298: день 3 — куры уходят спать, когда героиня ведёт гуся к курятнику
   if (!night) henVisitT = 15000 + Math.random() * 10000;   // после пробуждения не сразу снова в курятник
   chickens.forEach((c, i) => {
     if (night) {
@@ -7789,8 +8029,11 @@ class FarmScene extends Phaser.Scene {
     if (state.step === 6) startHerd();
     if (state.step === 61) { chickens.forEach(c => { c.mode = 'asleep'; c.setVisible(false); }); spawnEggs(8 - (state.items.eggs || 0)); }
     spawnHerbs();   // v190: травы для отвара Арнхейнд (если она уже попросила)
-    Object.assign(olm, { char: null, follow: false, ride: null }); if (state.day3.stage === 6) state.day3.stage = 7;   // v296: прервали поездку — уже у курятника
-    placeOlmar(); placeFoxDens();
+    Object.assign(olm, { char: null, follow: false, ride: null }); d3q.goose = null; d3q.carry = null; foxw.active = false;
+    if (state.day3.stage === 6) state.day3.stage = 7;   // v298: прервали поездку — дальше пешком
+    if (state.day3.stage === 14) { state.day3.stage = 13; state.time.night = false; }   // прервали дозор — снова ведём гуся
+    if (state.day3.stage === 10) state.day3.stage = 9;   // камень снова на Скалах
+    if (state.time.day === 3) placeD3(); else placeOlmar();
     campfire = null; if (state.time.day === 2 && state.day2.fish.stage === 2) buildCampfire();   // v193: костёр догорает до утра
 
     // Сверкель (дед, отец Кетиля): лысый с пятнышками, седые пряди до плеч, седая бородка и усы, тяжёлые веки,
@@ -7833,7 +8076,7 @@ class FarmScene extends Phaser.Scene {
     drawRocks();
     drawRiver();
     drawStream();
-    drawForest();
+    drawForest(); drawCoopDecor();
     bear.c = null; berryG = null; placeBear(); berryMarks();   // v272: медвежонок за ручьём и отметки кустов черники
     buildKale();
     drawHill();
@@ -7916,7 +8159,7 @@ class FarmScene extends Phaser.Scene {
     const mag = Math.hypot(v.x, v.y);
     if (mag > 0.05) {
       // скорость зависит от наклона джойстика; полная — с 70% наклона
-      const sp = (barn.active && barn.carry ? 205 : 240) * Math.min(1, mag / 0.7) * Math.min(frameDt(dt), 100) / 1000;   // v203: скорость как раньше; шаг считается по времени до 100 мс кадра — на медленном телефоне героиня не замедляется
+      const sp = (barn.active && barn.carry ? 205 : d3q.carry ? 185 : 240) * Math.min(1, mag / 0.7) * Math.min(frameDt(dt), 100) / 1000;   // v203: скорость как раньше; шаг считается по времени до 100 мс кадра — на медленном телефоне героиня не замедляется
       const ux = v.x / mag, uy = v.y / mag;
       // v264: шаг — в целых пикселях экрана (остаток переносится на следующий кадр): фон сдвигается каждый кадр одинаково, трава не дрожит
       const z = this.cameras.main.zoom, qx = ux * sp * z + stepCarry.x, qy = uy * sp * z + stepCarry.y, px = Math.round(qx), py = Math.round(qy);
@@ -7954,7 +8197,7 @@ class FarmScene extends Phaser.Scene {
     if (parkedCart) parkedCart.horse.tick(dt, 0);   // v245: лошадь у стоящей телеги тоже живая
     updateDay4(dt);
     updateThresh(dt);
-    updateCartRide(dt);
+    updateCartRide(dt); d3Tick(dt); foxTick(dt);
     updateThorkelFollow(dt);
     updateNight(time);
     updateFireflies(time);
