@@ -364,7 +364,7 @@ body.overview .hud, body.overview .stick-zone, body.overview .guide, body.overvi
         <div class="dev-title">Перейти к дню</div>
         <div class="dev-days"><button class="ghost-btn" type="button" data-day="1">День 1</button><button class="ghost-btn" type="button" data-day="2">День 2</button><button class="ghost-btn" type="button" data-day="3">День 3</button><button class="ghost-btn" type="button" data-day="4">День 4</button><button class="ghost-btn" type="button" data-day="5">День 5</button><button class="ghost-btn" type="button" data-day="6">День 6</button></div>
         <div class="dev-title">Быстрые тесты</div>
-        <button class="ghost-btn" id="skipBtn" type="button" hidden>Пропустить квест Эйнара</button><button class="ghost-btn" id="barnBtn" type="button">Перейти к амбару</button><button class="ghost-btn" id="timeBtn" type="button">Вечер</button><button class="ghost-btn" id="houseBtn" type="button">Готовка в доме</button><button class="ghost-btn" id="herbsBtn" type="button">Травы Арнхейнд</button><button class="ghost-btn" id="foxBtn" type="button">День 3: лиса (у телеги)</button><button class="ghost-btn" id="shellBtn" type="button">День 5: ракушка (вечер)</button><button class="ghost-btn" id="ffBtn" type="button">День 5: светлячки</button><button class="ghost-btn" id="fishNetBtn" type="button">Рыбалка: бредень</button><button class="ghost-btn" id="fishTrapBtn" type="button">Рыбалка: верша</button><button class="ghost-btn" id="voiceBtn" type="button">Голоса: вкл</button><button class="ghost-btn" type="button" data-day="2.5">Обед для жнецов</button><button class="ghost-btn" type="button" data-day="2.7">Рыбалка</button><button class="ghost-btn" type="button" data-day="4.5">Статуя</button><button class="ghost-btn" type="button" data-day="5.5">Черника</button>
+        <button class="ghost-btn" id="skipBtn" type="button" hidden>Пропустить квест Эйнара</button><button class="ghost-btn" id="barnBtn" type="button">Перейти к амбару</button><button class="ghost-btn" id="timeBtn" type="button">Вечер</button><button class="ghost-btn" id="houseBtn" type="button">Готовка в доме</button><button class="ghost-btn" id="herbsBtn" type="button">Травы Арнхейнд</button><button class="ghost-btn" id="foxBtn" type="button">День 3: лиса (у телеги)</button><button class="ghost-btn" id="shellBtn" type="button">День 5: праздник</button><button class="ghost-btn" id="ffBtn" type="button">День 5: светлячки</button><button class="ghost-btn" id="fishNetBtn" type="button">Рыбалка: бредень</button><button class="ghost-btn" id="fishTrapBtn" type="button">Рыбалка: верша</button><button class="ghost-btn" id="voiceBtn" type="button">Голоса: вкл</button><button class="ghost-btn" type="button" data-day="2.5">Обед для жнецов</button><button class="ghost-btn" type="button" data-day="2.7">Рыбалка</button><button class="ghost-btn" type="button" data-day="4.5">Статуя</button><button class="ghost-btn" type="button" data-day="5.5">Черника</button>
       </div><button class="ghost-btn" id="bagBtn" type="button" aria-expanded="false" hidden></button><div class="bag" id="bag" hidden></div></div>
   </div>
   <div class="recipe" id="recipe" hidden></div>
@@ -392,7 +392,7 @@ body.overview .hud, body.overview .stick-zone, body.overview .guide, body.overvi
 <script>
 // ===================== Общие настройки =====================
 const DPR = Math.min(window.devicePixelRatio || 1, 3);
-const GAME_VERSION = 317;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
+const GAME_VERSION = 318;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
 // v293: отпечатки файлов (tools/update_hashes.py) — картинки просим с ?h=отпечаток: новая версия докачивает только изменённые
 const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/zmey.webp":"32cff47a","assets/coop-ladder.webp":"2f29d75d","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/cowshed/L00.webp":"d77b1191","assets/cowshed/L01.webp":"3ca15287","assets/cowshed/L02.webp":"732e6024","assets/cowshed/L03.webp":"c7aba583","assets/cowshed/L04.webp":"462edff6","assets/cowshed/L05.webp":"1757df9f","assets/cowshed/L06.webp":"1757df9f","assets/cowshed/L07.webp":"18204b7b","assets/cowshed/L08.webp":"8e3696ae","assets/cowshed/L09.webp":"9113807b","assets/cowshed/L10.webp":"aaf94161","assets/cowshed/L11.webp":"cb26f7ff","assets/cowshed/L12.webp":"dc1ce424","assets/cowshed/L13.webp":"5484a595","assets/cowshed/L14.webp":"19d13975","assets/cowshed/L15.webp":"70c552d9","assets/cowshed/L16.webp":"117fad88","assets/cowshed/L17.webp":"5094a5c4","assets/cowshed/L18.webp":"5094a5c4","assets/cowshed/L19.webp":"5094a5c4","assets/cowshed/L20.webp":"8ad1f7f7","assets/cowshed/L21.webp":"008cc7d4","assets/cowshed/L26.webp":"643cbd05","assets/cowshed/L27.webp":"f463a894","assets/fence/fence.png":"482a4ab6","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"cfc050fe","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/evening.mp3":"8bdc2ab9","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign.webp":"cfa0cd37","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/river-0.webp":"906e734e","assets/river/river-1.webp":"b8b268e1","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"b0ab36be","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/river/water.webp":"2caa0be4","assets/rocks/crag-a1.webp":"5004a480","assets/rocks/crag-a2.webp":"7d3da2f5","assets/rocks/crag-a3.webp":"577b8f93","assets/rocks/crag-a4.webp":"40b6e632","assets/rocks/crag-a5.webp":"a2bf17ec","assets/rocks/crag-a6.webp":"45d61844","assets/rocks/crag-b1.webp":"b0a55520","assets/rocks/crag-b2.webp":"636ed38e","assets/rocks/crag-b3.webp":"6257df6c","assets/rocks/crag-b4.webp":"62122a9c","assets/rocks/crag-b5.webp":"1d5b2d7e","assets/rocks/crag-b6.webp":"369d62bc","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","icons/apple-touch-icon.png":"a1d54b7f","icons/icon-192.png":"ed5e3cfd","icons/icon-512.png":"83cfad1a","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"fdccc92a"}; // @@HASHES@@
 const A = p => p + '?h=' + (ASSET_HASH[p] || GAME_VERSION);
@@ -519,7 +519,7 @@ const freshState = () => ({
   // день 2: stage 0 — ещё не начался, 1 — дед попросил помочь в поле, 2 — героиня пришла в поле
   day3: { stage: 0, cartAt: 'cow', hint: 0 },   // v212: hint — сколько подсказок про Ольмара получено (0 Лейф → 1 жнецы → 2 Торфинн → 3 скалы)
   day4: { stage: 0, pass: false, herd: 0, tale: 0 },   // v313: tale — 1 вечер у реки, 2 готово   // v312: herd — 1 позвать Торкеля, 2 «Кто больше загонит», 3 готово   // v308: pass — ночью Торгель пропустил домой
-  day5: { stage: 0, pass: false, mate: null, ff: 0, deco: 0, decoDone: [], skir: 0, wr: 0, wrDone: [], berry: 0, bushes: [false, false, false, false], bearTold: false },   // v272: berry — черника для пирога: 1 собираем, 2 увидела медвежонка (хватит 4), 3 отдала Сверкелю   // v253: день 5 — мир с Торгелем: 1 ключ, 2 лавка, 3 тренировка, 4 амбар, 5 к Сверкелю, 6 вечер; pass — ночью пропустил домой
+  day5: { stage: 0, pass: false, mate: null, ff: 0, deco: 0, decoDone: [], skir: 0, wr: 0, wrDone: [], fest: 0, berry: 0, bushes: [false, false, false, false], bearTold: false },   // v272: berry — черника для пирога: 1 собираем, 2 увидела медвежонка (хватит 4), 3 отдала Сверкелю   // v253: день 5 — мир с Торгелем: 1 ключ, 2 лавка, 3 тренировка, 4 амбар, 5 к Сверкелю, 6 вечер; pass — ночью пропустил домой
   thork: { stage: 0 },   // v213: Торкель (утро дня 4): 1 — на реку, 2 — веди к Кетилю, 3 — армрестлинг, 4 — канат, 5 — признание, 6 — готово   // день 4 — подарок для Арнхейнд (статуя): 1 Эйнар, 2 Торфинн, 3 камень, 4 шлифовка, 5 перевозка, 6 отвлечь, 7 открытие, 8 готово   // cartAt: 'cow' — у коровника (до первой поездки), 'field' — у поля, 'yard' — во дворе Кетиля   // cartAt — где стоит Змей с телегой: 'cow' (у коровника) | 'yard' (у Кетиля)   // день 3: 1 — найди Змея, 2 — приехали к Кетилю, 3 — задание у дома (скоро)
   day2: { stage: 0, visitedField: false, wheatUp: 40, plot: 0, plots: [{ cut: [], sheaves: [], stook: [] }, { cut: [], sheaves: [], stook: [] }],
     // v190: «Обед для жнецов» (после жатвы, stage 6): хлеб у Сверкеля, вода из колодца, травяной отвар у Арнхейнд → раздать каждому жнецу его кружку
@@ -567,6 +567,8 @@ const ui = { open: false };
 function questTarget() {
   if (barn.active || house.active) return null;   // в доме подсказок нет — ищем сами
   if (state.time.day === 4 && state.day4.tale === 1) return 'kale';   // v313: вечер дня 4 — к реке, на байки
+  if (state.time.day === 5 && state.day5.fest === 1) return 'festfire';   // v318: к костру — хоровод
+  if (state.time.day === 5 && state.day5.fest === 2 && state.day5.stage === 6) return null;
   if (state.time.day === 5 && state.day5.stage === 6 && state.day5.ff === 1) return 'iro';   // v314: светлячки
   if (state.time.day === 5 && state.day5.stage === 7) return null;   // v313: выбор попутчика — сами (раньше перебивалось «домой»)
   if (state.time.phase === 'evening') return 'door';   // вечером ведём героиню домой спать
@@ -644,6 +646,8 @@ function updateHud() {
   const TK = state.thork.stage;
   $('questText').textContent = hunt.active ? 'Проберись домой — не попадись Торгелю'
     : state.time.day === 5 && state.day5.stage >= 7 ? (state.day5.stage === 7 ? 'Отдай ракушку тому, кого позовёшь с собой в Винланд' : `${(SHELL_WHO[state.day5.mate] || ['Попутчик'])[0]} плывёт с тобой. Пора домой спать — на рассвете в путь`)
+    : state.time.day === 5 && state.day5.fest === 1 && state.day5.stage === 6 ? 'Праздник! Поговори с гостями — а когда будешь готова, подойди к костру: хоровод'
+    : state.time.day === 5 && state.day5.fest === 2 && state.day5.stage === 6 ? 'Праздник урожая в саду Арнхейнд'
     : state.time.day === 5 && state.day5.stage === 6 && state.day5.ff === 1 ? 'Сходи к Арнхейнд в сад — она поможет со светлячками для праздника'
     : state.time.day >= 5 ? (state.time.phase === 'evening' ? 'Вечереет — пора домой' : (state.time.day === 5 ? (berryText() || (D5_TEXT || [])[state.day5.stage] || 'Задания пятого дня — скоро (подготовка к празднику)') : 'Задания шестого дня — скоро (праздник и финал)'))
     : TK > 0 && TK < 6 ? ['', 'С реки доносится громовой хохот — сходи посмотреть', 'Отведи Торкеля к дому Кетиля', 'Состязание: бросок камня с Торкелем', 'Поговори с Торкелем', 'Отведи Торкеля на пастбище к Эйнару'][TK]
@@ -713,7 +717,7 @@ function updateHud() {
         'Вернись к Сверкелю', 'Забери ящик с инструментами из амбара'][nm.tools === 5 || !nm.tools ? 0 : nm.tools],
     2: `Загони коров Эйнара: ${nm.cows.filter(c => c === 2).length} из ${COW_HOMES.length}`,
     3: 'Поговори с Эйнаром',
-  }[nm.stage] || (state.time.phase === 'evening' && !(d3st() >= 12 && d3st() <= 17 && d3st() !== 15) && !(state.time.day === 4 && state.day4.tale === 1) && !(state.time.day === 5 && state.day5.stage === 7) ? 'Вечереет: вернись домой и ложись спать' : null);   // v298: в дозоре — не «домой»
+  }[nm.stage] || (state.time.phase === 'evening' && !(d3st() >= 12 && d3st() <= 17 && d3st() !== 15) && !(state.time.day === 4 && state.day4.tale === 1) && !(state.time.day === 5 && state.day5.stage === 7) && !(state.time.day === 5 && (state.day5.fest || 0) >= 1 && state.day5.stage <= 7) ? 'Вечереет: вернись домой и ложись спать' : null);   // v298: в дозоре — не «домой»
   if (barn.active) sideText = barn.carry ? 'Вынеси ящик из амбара — к двери внизу' : 'Прокрадись к ящику у дальней стены';
   side.hidden = !sideText;
   if (sideText) side.textContent = sideText;
@@ -889,7 +893,8 @@ $('shellBtn').addEventListener('click', () => {   // ВРЕМЕННО: сраз�
   state.time.day = 5; state.day4.stage = Math.max(state.day4.stage, 8); state.thork.stage = Math.max(state.thork.stage, 6);
   Object.assign(state.day5, { stage: 6, berry: 3, mate: null }); state.items.lantern = true;
   if (!thk.char) thorkelPut(TK_HOME.x, TK_HOME.y);
-  placeKetil(); placeTorgel(); placeLeif(); shellStart();
+  Object.assign(state.day5, { deco: 3, decoDone: [1, 1, 1, 1, 1], skir: 2, wr: 3, wrDone: [1, 1, 1], ff: 2, fest: 0 }); placeDecoMarks(); placeWreathMarks();
+  placeKetil(); placeTorgel(); placeLeif(); festStart();   // v318: весь праздник
 });
 $('ffBtn').addEventListener('click', () => { if (!ui.open) { devMenu(false); startFireflies(() => toast('Готово: светлячки у плошек', 'info')); } });   // ВРЕМЕННО: мини-игра без последствий для сюжета
 $('fishNetBtn').addEventListener('click', () => { if (!ui.open) { devMenu(false); fishTest('net'); } });
@@ -1001,6 +1006,7 @@ function interact(id) {
   if (shellTime() && SHELL_WHO[id]) return shellOffer(id);   // v309: вечер дня 5 — позвать с собой
   if (shellTime() && id === 'kale') return showDialog([['kale', 'Решай сердцем. Отдай ракушку тому, с кем хочешь начать новую жизнь.']]);
   if (id === 'door' && state.time.day === 4 && state.day4.tale === 1) return toast('С реки доносится спор Лейфа и Торкеля… Сначала схожу послушать', 'info');   // v313
+  if (festOn() && state.day5.stage <= 8 && (FEST_LINES[id] || id === 'festfire')) return festTalk(id);   // v318: праздник
   if (shellTime() && id === 'door') return toast('Сначала реши, кого позвать с собой, — отдай ракушку', 'info');
   if (id === 'door' && state.time.day === 5 && state.day5.stage === 6 && state.day5.ff === 1) return toast('Сначала — к Арнхейнд, за светлячками для праздника', 'info');   // v314
   if (id === 'door' && state.time.day === 5 && state.day5.stage === 6) return shellStart();   // старое сохранение: вечер без выбора
@@ -4549,6 +4555,7 @@ function nearest() {
   if (house.active) return houseNearest();
   let best = null, bd = Infinity;
   const nm = state.nanamin;
+  if (state.time.day === 5 && state.day5.fest === 1 && Math.hypot(player.x - ANCHORS.festfire.x, player.y - ANCHORS.festfire.y) <= ANCHORS.festfire.reach) return 'festfire';   // v318: у костра — хоровод важнее разговоров
   const ids = Object.keys(ANCHORS).concat(cows.filter(c => !c.following && nm.cows[c.idx] !== 2).map(c => 'cow' + c.idx))
     .concat(Object.keys(VEG_BEDS).filter(i => canHarvest(+i)).map(i => 'bed' + i))   // левые грядки — только когда можно срывать
     .concat(REAPERS.filter(r => r.c).map((r, i) => 'reaper' + i))
@@ -4603,6 +4610,7 @@ function actionLabel(id) {
   if (id.startsWith('berry')) return 'Собрать чернику';
   if (id.startsWith('deco')) return 'Украсить';
   if (/^wr\d$/.test(id)) return 'Повесить венок';
+  if (id === 'festfire') return 'Хоровод';
   if (shellTime() && SHELL_WHO[id]) return 'Позвать с собой';   // v309
   if (id === 'zmey' && zmeyNapping()) return state.step === 31 ? 'Разбудить' : 'Осмотреть';
   return 'Поговорить';
@@ -7616,7 +7624,7 @@ function shellOffer(id) {
   $('shNo').addEventListener('click', e => { e.stopPropagation(); closeModal(); });
 }
 function shellGive(id) {
-  showDialog(SHELL_YES[id], () => {
+  showDialog(SHELL_YES[id].concat(festOn() ? [['kale', 'Решено! На рассвете — у мостков. Не проспите!']] : []), () => {
     state.items.shell = false; state.day5.mate = id; state.day5.stage = 8; progress();
     toast(`${SHELL_WHO[id][0]} плывёт с тобой в Винланд!`);
     setTimeout(() => showThought('Решено! На рассвете — в путь. Пора домой: надо выспаться перед дорогой.'), 900);
@@ -7708,7 +7716,7 @@ function ffIro() {   // Арнхейнд даёт плошки с мёдом и 
     setTimeout(() => {
       state.time.phase = 'evening'; progress(); applyTime(true);
       fade.classList.remove('show');
-      startFireflies(() => { state.day5.ff = 2; progress(); shellStart(); });
+      startFireflies(() => { state.day5.ff = 2; progress(); festStart(); });   // v318: праздник
     }, 2200);
   });
 }
@@ -8008,6 +8016,173 @@ function wrAllDone() {
   state.day5.wr = 3; state.day5.stage = 6; state.day5.ff = 1; progress();   // дальше — светлячки (Арнхейнд в саду)
   ffIro();
 }
+// ===================== День 5, вечер (v318): праздник урожая в саду Арнхейнд =====================
+// Сбор гостей (все жители — в саду, у стола и костра) → тост Кетиля → гости по желанию (у каждого праздничная реплика) →
+// у костра «Хоровод» (ритм-игра) → светлячки взлетают от плошек → Лейф: «На рассвете отчаливаю» → ракушка (кандидаты рядом).
+// ЗАГЛУШКИ: стол и костёр — рисованы кодом; реплики — черновик.
+let grandpaChar = null, grandpaLab = null;
+const FEST = { table: { x: 1610, y: 772 }, fire: { x: 1362, y: 784 }, hero: { x: 1600, y: 818 } };   // поляна между прудом и статуей (ниже и над прудом — кроны деревьев)
+const FEST_POS = {   // [x, y, взгляд, отступ подписи]
+  grandpa: [1530, 730, 1, -78], ketil: [1602, 746, 1, -92], iro: [1672, 730, -1, -92], nanamin: [1746, 734, -1, -78],
+  zmey: [1792, 806, -1, -78], kale: [1428, 816, -1, -92], thorkel: [1318, 850, 1, -118], thorfinn: [1524, 822, -1, -78],
+  torgel: [1232, 764, 1, -94], klara: [1462, 758, -1, -78],
+};
+ANCHORS.festfire = { x: -99999, y: -99999, reach: 62, mark: -80 };
+const festOn = () => state.time.day === 5 && (state.day5.fest || 0) >= 1;
+const fest = { g: null, fire: null, glow: null };
+function festChars() {
+  return { grandpa: [grandpaChar, grandpaLab], ketil: [ketilChar, ketilLab], iro: [arnheidChar, arnheidLabel], nanamin: [nanaminChar, einarLabel], zmey: [zmeyChar, zmeyLabel],
+    kale: [leifChar, leifLabel], thorkel: [thk.char, thk.lab], thorfinn: [thorfinnChar, thorfinnLabel], torgel: [torgelNpc, torgelLab], klara: [klara, klaraLabel] };
+}
+function festPlace() {   // все жители — в саду; ANCHORS переезжают вместе с ними
+  if (!thk.char) thorkelPut(FEST_POS.thorkel[0], FEST_POS.thorkel[1]);
+  if (zmeyZzz) { zmeyZzz.forEach(z => { scene.tweens.killTweensOf(z); z.destroy(); }); zmeyZzz = null; }
+  if (placeZmey.napShadow) placeZmey.napShadow.setVisible(false);
+  if (zmeyChar) { zmeyChar.setAngle(0); if (zmeyChar.setPose) zmeyChar.setPose('stand'); zmeyChar.list[0].setVisible(true); }
+  thor.mode = 'idle';
+  for (const [id, [c, lab]] of Object.entries(festChars())) {
+    if (!c) continue; const [x, y, f, ly] = FEST_POS[id];
+    scene.tweens.killTweensOf(c); c.setPosition(x, y).setDepth(y).setVisible(true).setAlpha(1); if (c.bodyG) { c.bodyG.scaleX = f; c.bodyG.angle = 0; c.bodyG.y = 0; }
+    if (lab) lab.setPosition(x, y + ly).setVisible(true);
+    if (ANCHORS[id]) Object.assign(ANCHORS[id], { x, y });
+  }
+  if (torgelZzz) { torgelZzz.forEach(z => { scene.tweens.killTweensOf(z); z.destroy(); }); torgelZzz = null; }
+  festBuild();
+  Object.assign(ANCHORS.festfire, state.day5.fest === 1 ? { x: FEST.fire.x, y: FEST.fire.y + 20 } : { x: -99999, y: -99999 });
+}
+function festBuild() {   // длинный стол с угощением и костёр (схематично)
+  if (fest.g) return;
+  const g = fest.g = scene.add.graphics(), { x, y } = FEST.table, w = 220;
+  g.setDepth(y);
+  g.fillStyle(0x1d2a12, 0.25).fillEllipse(x, y + 4, w + 30, 22);
+  g.fillStyle(0x5A3A20, 1).fillRect(x - w / 2 + 8, y - 30, 8, 30).fillRect(x + w / 2 - 16, y - 30, 8, 30);   // ножки
+  g.fillStyle(0x8A5E34, 1).fillRect(x - w / 2, y - 44, w, 18).fillStyle(0x6E4A2C, 1).fillRect(x - w / 2, y - 28, w, 4);   // столешница
+  g.fillStyle(0xEFE6D0, 1).fillRect(x - w / 2 + 20, y - 46, w - 40, 6);   // полотняная дорожка
+  const top = y - 50;
+  g.fillStyle(0x7A5230, 1).fillEllipse(x - 70, top, 34, 14).fillStyle(0xF4F1E8, 1).fillEllipse(x - 70, top - 3, 26, 9).fillStyle(0x5B3A8A, 0.7).fillEllipse(x - 72, top - 3, 12, 4);   // скир
+  g.fillStyle(0x7A5230, 1).fillEllipse(x + 60, top, 34, 14).fillStyle(0xF4F1E8, 1).fillEllipse(x + 60, top - 3, 26, 9).fillStyle(0xE8A828, 0.8).fillEllipse(x + 60, top - 4, 12, 4);
+  g.fillStyle(0xC99A5A, 1).fillCircle(x - 22, top - 2, 9).fillCircle(x - 8, top - 4, 9).fillStyle(0xB8874A, 1).fillCircle(x - 15, top - 8, 8);   // лепёшки
+  g.fillStyle(0x9AA4AA, 1).fillEllipse(x + 18, top - 2, 30, 9).fillTriangle(x + 32, top - 2, x + 40, top - 8, x + 40, top + 4);   // рыба
+  g.fillStyle(0xA8723C, 1).fillRect(x + 88, top - 18, 12, 18).fillStyle(0x8A5A2C, 1).fillRect(x + 86, top - 20, 16, 4);   // кувшин
+  const f = fest.fire = scene.add.graphics(), F = FEST.fire; f.setDepth(F.y);
+  f.fillStyle(0x6E6A62, 1); for (let a = 0; a < 6.28; a += 0.7) f.fillCircle(F.x + Math.cos(a) * 26, F.y + Math.sin(a) * 10, 7);
+  f.fillStyle(0x5A3A20, 1).fillRect(F.x - 18, F.y - 6, 36, 6);
+  const flame = scene.add.graphics(); flame.setDepth(F.y + 1).setPosition(F.x, F.y - 4);
+  flame.fillStyle(0xE0552A, 1).fillTriangle(-18, 0, 18, 0, 0, -46).fillStyle(0xF0A030, 1).fillTriangle(-11, 0, 11, 0, 0, -32).fillStyle(0xFCE07A, 1).fillTriangle(-5, 0, 5, 0, 0, -18);
+  if (!REDUCED) scene.tweens.add({ targets: flame, scaleY: 1.15, scaleX: 0.92, duration: 260, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  fest.flame = flame;
+  if (scene.textures.exists('firefly')) fest.glow = scene.add.image(F.x, F.y - 20, 'firefly').setTint(0xFFB050).setBlendMode(Phaser.BlendModes.ADD).setScale(5).setAlpha(0.6).setDepth(F.y + 2);
+}
+function festStart() {   // после светлячков: сумерки, гости в саду, тост Кетиля
+  const fade = $('fade'), text = $('fadeText'); ui.open = true; stopWalking();
+  text.textContent = 'Вечером вся ферма собралась в саду Арнхейнд: гирлянды, светлячки над плошками, скир с черникой и лепёшки…'; text.style.opacity = ''; fade.classList.add('show');
+  setTimeout(() => {
+    state.items.shell = true; state.day5.stage = 6; state.day5.fest = 1; state.time.phase = 'evening'; state.time.night = false; progress(); applyTime(true);
+    festPlace(); player.setPosition(FEST.hero.x, FEST.hero.y); facing = 1;
+    const cam = scene.cameras.main; cam.startFollow(player, false, 1, 1); cam.centerOn(FEST.table.x - 60, FEST.table.y);
+    text.style.opacity = 0;
+  }, 2600);
+  setTimeout(() => {
+    fade.classList.remove('show'); ui.open = false;
+    showDialog([   // ЗАГЛУШКА: реплики — черновик
+      ['ketil', 'Тише, тише! Слово хозяина праздника!'],
+      ['ketil', 'За урожай! За гостей! За тех, кто гнул спину в поле, — и за тех, кто украсил этот сад.'],
+      ['ketil', 'И… за гусей. Без них не было бы Железного Кулака.'],
+      ['thorkel', 'ХА-ХА-ХА! За гусей!'],
+      ['iro', 'Угощайтесь! Скир — с черникой и мёдом, лепёшки — с горячего камня.'],
+    ], () => toast('Праздник! Поговори с гостями. Когда будешь готова — подойди к костру: начнётся хоровод', 'info', 4200));
+  }, 3400);
+}
+const FEST_LINES = {   // ЗАГЛУШКИ: праздничные реплики — итоги историй; кандидаты на ракушку роняют фразу о мечте
+  grandpa: [['grandpa', 'Смотри-ка, внучка, всё как я мечтал: гирлянды, светлячки, полный стол. Спасибо тебе.']],
+  ketil: [['ketil', 'Видишь, Торкель смеётся громче всех. А ведь собирался меня побить! Хороший праздник.']],
+  klara: [['klara', 'Братец сегодня даже улыбнулся. Один раз. Я видела!']],
+  iro: [['iro', 'Венок на статуе… Это ведь ты придумала? Эйнар весь вечер на него смотрит.'], ['iro', '(тише) Иногда я думаю: какие травы растут за морем?']],
+  nanamin: [['nanamin', 'Она сегодня такая счастливая…'], ['nanamin', '(смущённо) А знаешь — я бы хотел однажды увидеть другие пастбища. Хоть разок.']],
+  thorfinn: [['thorfinn', 'Лейф опять про Винланд… А я ведь в детстве мечтал туда уплыть. Глупости, да?']],
+  zmey: [['zmey', 'Скир — три миски! Новый рекорд фермы.'], ['zmey', 'Слушай, а в Винланде скир есть? Надо бы проверить… лично.']],
+  torgel: [['torgel', 'Держи. Первой. …И не спрашивай почему.'], ['torgel', 'Говорят, за морем никто никому не хозяин. Хм.']],
+  thorkel: [['thorkel', 'Мелкий, расскажи им, как ты в пять лет ловил кита на удочку!'], ['thorfinn', 'Дядя!'], ['thorkel', 'ХА-ХА! А в Винланде, говорят, есть с кем подраться…']],
+  kale: [['kale', 'А знаешь, однажды в Винланде я встретил лису, которая умела считать до трёх. Ну… до двух. Но очень уверенно!']],
+};
+function festTalk(id) {
+  if (id === 'festfire') return state.day5.fest === 1 ? startDance(festFireflies) : null;
+  if (FEST_LINES[id]) return showDialog(FEST_LINES[id]);
+}
+// --- хоровод вокруг костра: ритм-игра. Кольцо сжимается к костру — тапни, когда оно ляжет на круг. Темп растёт. Проиграть нельзя.
+function startDance(onDone) {
+  openModal(`<div class="card mg chop"><div class="badge">Праздник</div><h2>Хоровод</h2>
+    <canvas id="dnCv" width="300" height="300" style="touch-action:none"></canvas>
+    <div class="chop-msg" id="dnMsg">Кольцо сжимается к кругу — тапни, когда оно ляжет на него!</div>
+    <div class="mg-stats"><span id="dnN">Шаг 0 из 14</span><span id="dnOk">В такт: 0</span></div></div>`);
+  const cv = $('dnCv'), ctx = cv.getContext('2d'), N = 14, C = 150, R0 = 132, RT = 62;
+  const S = { beat: 0, t: 0, per: 1.0, ok: 0, spin: 0, last: 0, done: false, raf: 0, flash: 0, tapped: false };
+  window.__dn = S;
+  const COLS = ['#4DA3D9', '#C0482E', '#6E8A3A', '#E8C850', '#8A5A9A', '#D98A3A', '#5E6675', '#A65E52', '#3E5A86', '#7A8A5A'];
+  const msg = m => { $('dnMsg').textContent = m; };
+  function draw() {
+    ctx.fillStyle = '#2B2F55'; ctx.fillRect(0, 0, 300, 300);
+    const gl = ctx.createRadialGradient(C, C, 4, C, C, 120); gl.addColorStop(0, 'rgba(255,170,70,0.55)'); gl.addColorStop(1, 'rgba(255,170,70,0)'); ctx.fillStyle = gl; ctx.fillRect(0, 0, 300, 300);
+    ctx.fillStyle = '#E0552A'; ctx.beginPath(); ctx.moveTo(C - 16, C + 10); ctx.lineTo(C + 16, C + 10); ctx.lineTo(C, C - 30); ctx.fill();   // костёр
+    ctx.fillStyle = '#FCE07A'; ctx.beginPath(); ctx.moveTo(C - 7, C + 10); ctx.lineTo(C + 7, C + 10); ctx.lineTo(C, C - 12); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,240,200,0.5)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(C, C, RT, 0, 6.28); ctx.stroke();   // круг, на который ложится кольцо
+    COLS.forEach((c, i) => { const a = S.spin + i * 6.28 / COLS.length, x = C + Math.cos(a) * 100, y = C + Math.sin(a) * 100; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, 11, 0, 6.28); ctx.fill(); ctx.fillStyle = '#F5CBA7'; ctx.beginPath(); ctx.arc(x, y - 10, 6, 0, 6.28); ctx.fill(); });   // гости держатся за руки
+    if (!S.done) { const k = Math.min(1, S.t / S.per), r = R0 - (R0 - RT) * k; ctx.strokeStyle = S.flash > 0 ? '#7FD36A' : '#FCE07A'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(C, C, r, 0, 6.28); ctx.stroke(); }
+  }
+  function tick(now) {
+    if (S.done) return;
+    const dt = Math.min(0.05, (now - (S.last || now)) / 1000); S.last = now; S.t += dt; S.flash -= dt;
+    S.spin += dt * (0.4 + S.ok * 0.08);
+    if (S.t > S.per * 1.25) nextBeat(false);
+    draw(); S.raf = requestAnimationFrame(tick);
+  }
+  function nextBeat(hit) {
+    if (!hit && !S.tapped) msg(['Ничего — догоняй!', 'Сбилась? Не страшно — дальше!'][S.beat % 2]);
+    S.beat++; S.t = 0; S.tapped = false; S.per = Math.max(0.55, 1.0 - S.beat * 0.035);
+    $('dnN').textContent = `Шаг ${S.beat} из ${N}`;
+    if (S.beat >= N) { S.done = true; draw(); msg(S.ok >= 9 ? 'Все запыхались и смеются — вот это хоровод!' : 'Все смеются и падают на траву — весело!'); setTimeout(() => { closeModal(); onDone && onDone(S.ok); }, 1700); }
+  }
+  function tap() {
+    if (S.done || S.tapped) return; S.tapped = true;
+    const k = S.t / S.per;
+    if (k > 0.82 && k < 1.2) { S.ok++; S.flash = 0.25; $('dnOk').textContent = `В такт: ${S.ok}`; msg(['Хоп!', 'Эй!', 'Раз-два!', 'В такт!'][S.ok % 4]); nextBeat(true); }
+    else msg(k <= 0.82 ? 'Рано — подожди, пока ляжет на круг' : 'Чуть поздно!');
+  }
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); tap(); });
+  window.__dnTap = tap;
+  S.raf = requestAnimationFrame(tick);
+}
+function festFireflies() {   // тишина: светлячки поднимаются от плошек в небо
+  state.day5.fest = 2; progress(); Object.assign(ANCHORS.festfire, { x: -99999, y: -99999 });
+  ui.open = true; stopWalking();
+  const cam = scene.cameras.main; cam.stopFollow(); cam.pan(FEST.table.x - 80, FEST.table.y - 120, 1200, 'Sine.easeInOut');
+  const ff = [];
+  for (let i = 0; i < 36; i++) {
+    const x = 1200 + Math.random() * 600, y = 700 + Math.random() * 220;
+    const f = scene.add.image(x, y, 'firefly').setTint(0xE8FF9A).setBlendMode(Phaser.BlendModes.ADD).setScale(0.5 + Math.random() * 0.4).setAlpha(0).setDepth(6000);
+    ff.push(f);
+    scene.tweens.add({ targets: f, alpha: 0.9, duration: 600, delay: i * 70 });
+    scene.tweens.add({ targets: f, y: y - 420 - Math.random() * 200, x: x + (Math.random() - 0.5) * 160, duration: 5200 + Math.random() * 1600, delay: 900 + i * 70, ease: 'Sine.easeIn',
+      onComplete: () => scene.tweens.add({ targets: f, alpha: 0, duration: 700, onComplete: () => f.destroy() }) });
+  }
+  setTimeout(() => showDialog([
+    ['iro', '(шёпотом) Смотрите…'],
+    ['thought', 'Светлячки поднимаются от плошек — всё выше и выше, к звёздам. Весь сад затих.'],
+  ], () => {
+    cam.pan(player.x, player.y, 900, 'Sine.easeInOut');
+    setTimeout(() => { cam.startFollow(player, false, 1, 1); festLeif(); }, 950);
+  }), 1600);
+}
+function festLeif() {   // Лейф встаёт: на рассвете отчаливаю → ракушка (кандидаты — тут же, в саду)
+  showDialog([   // ЗАГЛУШКА: реплики — черновик
+    ['kale', 'Друзья… Спасибо за этот вечер. На рассвете я отчаливаю — искать Винланд снова.'],
+    ['kale', 'В лодке — место ещё для одного. Малая, ракушка у тебя. Отдай её тому, кого позовёшь с собой.'],
+    ['thought', 'Кого же позвать?… Все здесь, в саду. Надо подойти и спросить.'],
+  ], () => {
+    state.day5.stage = 7; state.time.night = true; progress(); applyTime(false);
+    ui.open = false; toast('Новое задание: отдай ракушку тому, кого позовёшь с собой');
+  });
+}
 function berryText() {
   if (state.time.day === 5 && state.day5.stage === 5 && state.day5.wr === 1) return 'Венки: попроси у Торфинна колосья — он в поле';   // v317
   if (wrHang()) return `Повесь венки в саду: ${(state.day5.wrDone || []).filter(Boolean).length} из 3 (статуя, калитка, дуб)`;
@@ -8225,6 +8400,7 @@ function buildThorfinn() {
   thorfinnLabel = nameLabel('Торфинн', ANCHORS.thorfinn.x, ANCHORS.thorfinn.y - 78);
 }
 function updateThorfinn(dt) {
+  if (festOn()) return;   // v318: на празднике стоит у костра
   const t = thorfinnChar; if (!t || !t.visible) return;   // день 4: Торфинн занят статуей
   const step = sp => sp * Math.min(dt, 100) / 1000;
   const moveTo = (tx, ty, sp) => {
@@ -8943,9 +9119,9 @@ class FarmScene extends Phaser.Scene {
 
     // Сверкель (дед, отец Кетиля): лысый с пятнышками, седые пряди до плеч, седая бородка и усы, тяжёлые веки,
     // серо-синяя рубаха на круглом животе, полотенце на шее, руки за спиной
-    const grandpa = makeChar(GRANDPA_LOOK);
+    const grandpa = grandpaChar = makeChar(GRANDPA_LOOK);   // v318: нужен для праздника
     grandpa.setPosition(312, 378).setDepth(378);
-    nameLabel('Сверкель', 312, 300);
+    grandpaLab = nameLabel('Сверкель', 312, 300);
 
     // Ольмар: светлые волосы зачёсаны назад, хвостик, лёгкая щетина; синяя туника, серые рукава, светлые штаны, сапоги, меч в коричневых ножнах
     klara = makeChar({ skin: 0xEBC09A, dress: 0x3E5A86, tunic: true, sleeves: 0x9CA3A8, belt: 0x3A2A1E, buckle: 0xC9CDD0, legs: 0xD8C7A0, boots: 0x8A6A44,
@@ -8982,7 +9158,7 @@ class FarmScene extends Phaser.Scene {
     drawRiver();
     drawStream();
     drawForest(); drawCoopDecor();
-    bear.c = null; berryG = null; placeBear(); berryMarks(); deco.g = []; placeDecoMarks(); wr.g = []; placeWreathMarks();   // v315: украшения сада   // v272: медвежонок за ручьём и отметки кустов черники
+    bear.c = null; berryG = null; placeBear(); berryMarks(); deco.g = []; placeDecoMarks(); wr.g = []; placeWreathMarks(); fest.g = null; fest.fire = null; scene.time.delayedCall(60, () => { if (festOn()) festPlace(); });   // v318: праздник после перезагрузки   // v315: украшения сада   // v272: медвежонок за ручьём и отметки кустов черники
     buildKale();
     drawHill();
     if (new URLSearchParams(location.search).get('evening')) { state.nanamin.stage = 4; state.time.phase = 'evening'; } // служебное: сразу вечер
