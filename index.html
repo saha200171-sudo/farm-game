@@ -390,7 +390,7 @@ body.overview .hud, body.overview .stick-zone, body.overview .guide, body.overvi
 <script>
 // ===================== Общие настройки =====================
 const DPR = Math.min(window.devicePixelRatio || 1, 3);
-const GAME_VERSION = 310;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
+const GAME_VERSION = 311;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
 // v293: отпечатки файлов (tools/update_hashes.py) — картинки просим с ?h=отпечаток: новая версия докачивает только изменённые
 const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/zmey.webp":"32cff47a","assets/coop-ladder.webp":"2f29d75d","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/cowshed/L00.webp":"d77b1191","assets/cowshed/L01.webp":"3ca15287","assets/cowshed/L02.webp":"732e6024","assets/cowshed/L03.webp":"c7aba583","assets/cowshed/L04.webp":"462edff6","assets/cowshed/L05.webp":"1757df9f","assets/cowshed/L06.webp":"1757df9f","assets/cowshed/L07.webp":"18204b7b","assets/cowshed/L08.webp":"8e3696ae","assets/cowshed/L09.webp":"9113807b","assets/cowshed/L10.webp":"aaf94161","assets/cowshed/L11.webp":"cb26f7ff","assets/cowshed/L12.webp":"dc1ce424","assets/cowshed/L13.webp":"5484a595","assets/cowshed/L14.webp":"19d13975","assets/cowshed/L15.webp":"70c552d9","assets/cowshed/L16.webp":"117fad88","assets/cowshed/L17.webp":"5094a5c4","assets/cowshed/L18.webp":"5094a5c4","assets/cowshed/L19.webp":"5094a5c4","assets/cowshed/L20.webp":"8ad1f7f7","assets/cowshed/L21.webp":"008cc7d4","assets/cowshed/L26.webp":"643cbd05","assets/cowshed/L27.webp":"f463a894","assets/fence/fence.png":"482a4ab6","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"cfc050fe","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/evening.mp3":"8bdc2ab9","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign.webp":"cfa0cd37","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/river-0.webp":"906e734e","assets/river/river-1.webp":"b8b268e1","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"b0ab36be","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/river/water.webp":"2caa0be4","assets/rocks/crag-a1.webp":"5004a480","assets/rocks/crag-a2.webp":"7d3da2f5","assets/rocks/crag-a3.webp":"577b8f93","assets/rocks/crag-a4.webp":"40b6e632","assets/rocks/crag-a5.webp":"a2bf17ec","assets/rocks/crag-a6.webp":"45d61844","assets/rocks/crag-b1.webp":"b0a55520","assets/rocks/crag-b2.webp":"636ed38e","assets/rocks/crag-b3.webp":"6257df6c","assets/rocks/crag-b4.webp":"62122a9c","assets/rocks/crag-b5.webp":"1d5b2d7e","assets/rocks/crag-b6.webp":"369d62bc","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","icons/apple-touch-icon.png":"a1d54b7f","icons/icon-192.png":"ed5e3cfd","icons/icon-512.png":"83cfad1a","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"fdccc92a"}; // @@HASHES@@
 const A = p => p + '?h=' + (ASSET_HASH[p] || GAME_VERSION);
@@ -573,7 +573,8 @@ function questTarget() {
   const tk = state.thork.stage;                        // день 4, утро: Торкель
   if (tk === 1) return 'thorkel';
   if (tk === 2) return 'ketil';
-  if (tk >= 3 && tk <= 5) return 'thorkel';
+  if (tk >= 3 && tk <= 4) return 'thorkel';
+  if (tk === 5) return 'nanamin';   // v311: на пастбище
   const d4 = state.day4.stage;                         // день 4: подарок для Арнхейнд
   if (d4 === 1) return 'nanamin';
   if (d4 === 2) return 'thorfinn';
@@ -630,7 +631,7 @@ function updateHud() {
   $('questText').textContent = hunt.active ? 'Проберись домой — не попадись Торгелю'
     : state.time.day === 5 && state.day5.stage >= 7 ? (state.day5.stage === 7 ? 'Отдай ракушку тому, кого позовёшь с собой в Винланд' : `${(SHELL_WHO[state.day5.mate] || ['Попутчик'])[0]} плывёт с тобой. Пора домой спать — на рассвете в путь`)
     : state.time.day >= 5 ? (state.time.phase === 'evening' ? 'Вечереет — пора домой' : (state.time.day === 5 ? (berryText() || (D5_TEXT || [])[state.day5.stage] || 'Задания пятого дня — скоро (подготовка к празднику)') : 'Задания шестого дня — скоро (праздник и финал)'))
-    : TK > 0 && TK < 6 ? ['', 'С реки доносится громовой хохот — сходи посмотреть', 'Отведи Торкеля к дому Кетиля', 'Состязание: армрестлинг с Торкелем', 'Состязание: перетягивание каната', 'Поговори с Торкелем'][TK]
+    : TK > 0 && TK < 6 ? ['', 'С реки доносится громовой хохот — сходи посмотреть', 'Отведи Торкеля к дому Кетиля', 'Состязание: бросок камня с Торкелем', 'Поговори с Торкелем', 'Отведи Торкеля на пастбище к Эйнару'][TK]
     : state.wake === 'cowshed' ? 'Ночь в коровнике… Сходи к Сверкелю'
     : d4 ? D4_TEXT[d4] || ''
     : d3 === 1 ? 'Найди Змея — он подвезёт тебя к Кетилю'
@@ -1487,7 +1488,8 @@ const torgelBlocks = () => ['guard', 'door'].includes(torgelMode());
 function placeTorgel() {
   if (!torgelNpc || hunt.active) return;
   const m = torgelMode(), T = torgelNpc;
-  const P = { day: TORGEL_HOME, guard: TORGEL_GUARD, door: TORGEL_DOOR, aside: TORGEL_ASIDE }[m] || TORGEL_WALL;
+  const P = m === 'day' && state.time.day === 4 && state.thork.stage === 5 && !state.thork.metTorgel ? TORGEL_D4   // v311: на пути к пастбищу
+    : { day: TORGEL_HOME, guard: TORGEL_GUARD, door: TORGEL_DOOR, aside: TORGEL_ASIDE }[m] || TORGEL_WALL;
   scene.tweens.killTweensOf(T);
   T.setPosition(P.x, P.y).setDepth(P.y); T.bodyG.scaleX = m === 'guard' ? -1 : 1; T.bodyG.angle = m === 'wall' || m === 'doze' ? -6 : 0;   // опёрся плечом о стену слева
   torgelLab.setPosition(P.x, P.y - 94);
@@ -3840,8 +3842,8 @@ function updateCartRide(dt) {
 }
 // ===================== День 4, утро: Торкель (v213, схематично) =====================
 // Великан-воин услышал про «Железного Кулака» и приплыл сразиться. Героиня выдумывает: «Сначала одолей ученицу».
-// Армрестлинг (тапать; когда наваливается — держать палец) → канат с Змеем и Торгелем (по команде — смахнуть вниз) →
-// Кетиль признаётся, Торкель хохочет; узнаёт Торфинна («Мелкий! Сын Торса!»). Остаётся на ферме, у реки.
+// v311: по дороге к Кетилю узнаёт Торфинна → бросок камня (единственное состязание) → Кетиль признаётся про гусей →
+// «Где тут бык?» — ведём на пастбище (по дороге — Торгель) → Эйнар зовёт героиню (статуя). Торкель остаётся на пастбище, потом — у реки.
 const THORKEL_LOOK = { skin: 0xE6B48C, legs: 0xD9CDB2, boots: 0x7A5A3A, hair: 'spiky', hairColor: 0xE8C850, headband: 0xC0482E, goatee: true, brows: true, grin: true, noBlush: true,
   scale: 1.28, belt: 0x4A3020, buckle: 0xBFC3C6, dress: 0x7A8A5A, tunic: true, sleeves: 0x8A9A66, mail: 0x9EA4AA, mailTrim: 0xC9A040, furSkirt: 0x6B4A30, axes: true };
 const TK_RIVER = { x: 430, y: -1250 }, TK_HOME = { x: 470, y: -1170 };   // у мостков / после квеста — у реки, рядом с Лейфом
@@ -3855,7 +3857,9 @@ function placeThorkel() {
   const st = state.thork.stage, day = state.time.day;
   if (!thk.char && !(day >= 4 && st >= 1)) return;
   if (st === 1 || st === 2) { thk.follow = false; thorkelPut(TK_RIVER.x, TK_RIVER.y); if (st === 2) { state.thork.stage = 1; } }
-  else if (st >= 3 && st <= 5) thorkelPut(KETIL_HOME.x - 150, KETIL_HOME.y + 90);
+  else if (st >= 3 && st <= 4) thorkelPut(KETIL_HOME.x - 150, KETIL_HOME.y + 90);
+  else if (st === 5) { thorkelPut(KETIL_HOME.x - 150, KETIL_HOME.y + 90); thk.follow = true; }   // v311: снова ведём на пастбище
+  else if (st >= 6 && day === 4 && state.day4.stage < 5) thorkelPut(TK_PASTURE.x, TK_PASTURE.y);   // пока делаем статую — на пастбище
   else if (st >= 6) thorkelPut(TK_HOME.x, TK_HOME.y);
 }
 function startThorkel() {
@@ -3871,9 +3875,9 @@ function talkThorkel() {
     ['hero', '(Ой… Кетиль.) Я… могу показать дорогу.'],
     ['thorkel', 'Веди, малышка! Ох, давно у меня не было хорошей драки!'],
   ], () => { state.thork.stage = 2; thk.follow = true; progress(); toast('Отведи Торкеля к дому Кетиля', 'info'); });
-  if (st === 3) return showDialog([['thorkel', 'Ну что, ученица? Давай руку!']], startArmWrestle);
-  if (st === 4) return showDialog([['thorkel', 'Тащи ещё силачей — и за канат!']], startTug);
-  if (st === 5) return thorkelReveal();
+  if (st === 3) return showDialog([['thorkel', 'Ну что, ученица? Кто дальше кинет камень!']], startStoneThrow);
+  if (st === 4) return thorkelReveal();
+  if (state.time.day === 4 && st === 6 && state.day4.stage < 5) return showDialog([['thorkel', ['Эй, рогатая, постой! Я только поздороваться!', 'Коровы у вас пугливые. Наверное, это от вашего Железного Кулака.', 'Где этот бык прячется? Стеснительный, говорят…'][(talkThorkel.c = (talkThorkel.c || 0) + 1) % 3]]]);
   if (state.time.day === 5 && state.day5.berry >= 2 && !state.day5.bearTold) return showDialog([   // v272: реакция на медведя. ЗАГЛУШКА (кроме фраз Торкеля и Лейфа)
     ['hero', 'Торкель, а я сегодня медвежонка видела! У ручья, на камне — чернику ел.'],
     ['thorkel', 'МЕДВЕДЬ?! Где?! Я с ним поборюсь!'],
@@ -3886,7 +3890,8 @@ function talkThorkel() {
   showDialog([['thorkel', lines[(talkThorkel.n = (talkThorkel.n || 0) + 1) % lines.length]]]);
 }
 function updateThorkelFollow(dt) {
-  if (!thk.follow || !thk.char || state.thork.stage !== 2) return;
+  if (!thk.follow || !thk.char || (state.thork.stage !== 2 && state.thork.stage !== 5)) return;
+  thorkelMeets();   // v311
   const c = thk.char, dx = player.x - 80 * facing - c.x, dy = player.y + 14 - c.y, d = Math.hypot(dx, dy);
   if (d > 34) { const st = Math.min(d - 24, (d > 280 ? 380 : 235) * Math.min(dt, 100) / 1000); c.x += dx / d * st; c.y += dy / d * st; c.bodyG.scaleX = dx < 0 ? -1 : 1; c.bodyG.y = REDUCED ? 0 : -Math.abs(Math.sin(scene.time.now / 95)) * 3; }
   else c.bodyG.y = 0;
@@ -3897,126 +3902,143 @@ function thorkelAtKetil() {   // героиня подходит к дому —
   showDialog([
     ['thorkel', 'ЖЕЛЕЗНЫЙ КУЛАК! Выходи! Торкель пришёл помериться силой!'],
     ['ketil', '(шёпотом, из-за двери) Это что… ТОТ САМЫЙ Торкель?! Он же быка одной рукой… Скажи, что меня нет! Что я в походе!'],
-    ['hero', 'Железный Кулак… сейчас занят. И вообще, он сначала испытывает учеников. Одолей меня — тогда поговоришь с ним.'],
-    ['thorkel', 'Ха-ха-ха! Ученица Железного Кулака! Вот это по-нашему! Давай, малышка, руку на бочку!'],
-  ], () => { state.thork.stage = 3; progress(); startArmWrestle(); });
+    ['hero', 'Железный Кулак… сейчас занят. И вообще, он сначала испытывает учеников. Перекинь меня — тогда поговоришь с ним.'],
+    ['thorkel', 'Ха-ха-ха! Ученица Железного Кулака! Вот это по-нашему! Кто дальше кинет камень — давай, малышка!'],
+  ], () => { state.thork.stage = 3; progress(); startStoneThrow(); });
 }
-// --- армрестлинг: тапать — давить; когда Торкель «наваливается» (красное) — держать палец. Он всё равно победит, но в восторге
-function startArmWrestle() {
+// --- v311: бросок камня — единственное состязание. Стрелка силы бегает туда-сюда — тап, бросок. Три броска; проиграть нельзя.
+// Потом бросает Торкель — камень улетает за реку. ЗАГЛУШКА: рисовано кодом, схематично.
+function startStoneThrow() {
   if (ui.open) return;
-  openModal(`<div class="card mg chop"><div class="badge">Состязание</div><h2>Армрестлинг</h2>
-    <canvas id="armCv" width="300" height="240"></canvas>
-    <div class="fish-bar" id="armBar"><i></i></div>
-    <div class="chop-msg" id="armMsg">Тапай быстрее — дави!</div>
-    <div class="mg-stats"><span>Держись</span><span id="armT">0 с</span></div></div>`);
-  const cv = $('armCv'), ctx = cv.getContext('2d');
-  const A = { pos: 0, surge: false, st: 2000, hold: false, t: 0, held: 0, last: 0, done: false, raf: 0 };
-  window.__arm = A;
-  const msg = m => { $('armMsg').textContent = m; };
+  openModal(`<div class="card mg chop"><div class="badge">Состязание</div><h2>Бросок камня</h2>
+    <canvas id="thrCv" width="300" height="200"></canvas>
+    <div class="fish-bar" id="thrBar"><i></i></div>
+    <div class="chop-msg" id="thrMsg">Стрелка силы бегает — тапни, когда шкала почти полная!</div>
+    <div class="mg-stats"><span id="thrN">Бросок 1 из 3</span><span id="thrBest">Лучший: —</span></div></div>`);
+  const cv = $('thrCv'), ctx = cv.getContext('2d');
+  const S = { mode: 'aim', t: 0, p: 0, n: 0, best: 0, marks: [], fly: null, last: 0, raf: 0, done: false };
+  window.__thr = S;
+  const msg = m => { $('thrMsg').textContent = m; };
+  const X0 = 46, PX = 26, GY = 150;   // откуда бросаем, пикселей на шаг, линия земли
+  function fig(x, big) {   // схематичная фигурка: героиня или Торкель
+    const k = big ? 1.5 : 1;
+    ctx.fillStyle = big ? '#7A8A5A' : '#4DA3D9'; ctx.fillRect(x - 9 * k, GY - 34 * k, 18 * k, 24 * k);
+    ctx.fillStyle = big ? '#7A5A3A' : '#5A3A2A'; ctx.fillRect(x - 7 * k, GY - 10 * k, 5 * k, 10 * k); ctx.fillRect(x + 2 * k, GY - 10 * k, 5 * k, 10 * k);
+    ctx.fillStyle = big ? '#E6B48C' : '#F5CBA7'; ctx.beginPath(); ctx.arc(x, GY - 44 * k, 10 * k, 0, 6.28); ctx.fill();
+    ctx.fillStyle = big ? '#E8C850' : '#B5522E';
+    if (big) for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(x - 13 + i * 6, GY - 56 * k + 4); ctx.lineTo(x - 10 + i * 6, GY - 74 * k + 6); ctx.lineTo(x - 7 + i * 6, GY - 56 * k + 4); ctx.fill(); }
+    else { ctx.beginPath(); ctx.arc(x, GY - 49, 10, 3.3, 6.1); ctx.fill(); }
+  }
   function draw() {
-    ctx.fillStyle = '#D9C49A'; ctx.fillRect(0, 0, 300, 240);
-    ctx.fillStyle = '#8A5E34'; ctx.fillRect(40, 170, 220, 50); ctx.fillStyle = '#6E4A2C'; ctx.fillRect(40, 170, 220, 8);   // бочка-стол
-    const ang = A.pos * 1.05, hx = 150 + Math.sin(ang) * 78, hy = 168 - Math.cos(ang) * 78;   // сцепленные кисти клонятся к проигрывающему
-    ctx.lineCap = 'round';
-    ctx.strokeStyle = '#8A9A66'; ctx.lineWidth = 30; ctx.beginPath(); ctx.moveTo(96, 172); ctx.lineTo(108, 168); ctx.stroke();      // рукав Торкеля
-    ctx.strokeStyle = '#E6B48C'; ctx.lineWidth = 24; ctx.beginPath(); ctx.moveTo(104, 168); ctx.lineTo(hx - 6, hy + 4); ctx.stroke();  // рука Торкеля
-    ctx.strokeStyle = '#4DA3D9'; ctx.lineWidth = 20; ctx.beginPath(); ctx.moveTo(206, 172); ctx.lineTo(194, 168); ctx.stroke();     // рукав героини
-    ctx.strokeStyle = '#F5CBA7'; ctx.lineWidth = 15; ctx.beginPath(); ctx.moveTo(196, 168); ctx.lineTo(hx + 6, hy + 4); ctx.stroke(); // рука героини
-    ctx.fillStyle = '#E6B48C'; ctx.beginPath(); ctx.arc(hx, hy, 15, 0, 6.28); ctx.fill();
-    ctx.fillStyle = '#F5CBA7'; ctx.beginPath(); ctx.arc(hx + 6, hy - 2, 9, 0, 6.28); ctx.fill();
-    ctx.lineCap = 'butt';
-    ctx.fillStyle = '#2E2418'; ctx.font = '800 15px Nunito, sans-serif'; ctx.fillText('Торкель', 20, 30); ctx.fillText('Ты', 250, 30);
-    if (A.surge) { ctx.fillStyle = 'rgba(224,85,58,0.25)'; ctx.fillRect(0, 0, 300, 240); }
+    ctx.fillStyle = '#CFE3EE'; ctx.fillRect(0, 0, 300, 200);
+    ctx.fillStyle = '#5E8FB0'; ctx.fillRect(282, 0, 18, GY);   // край реки
+    ctx.fillStyle = '#9DBF6E'; ctx.fillRect(0, GY, 300, 50);
+    ctx.fillStyle = '#2E2418'; ctx.font = '700 11px Nunito, sans-serif'; ctx.textAlign = 'center';
+    for (let m = 3; m <= 9; m += 3) { const x = X0 + m * PX; ctx.fillRect(x - 1, GY, 2, 8); ctx.fillText(m + ' шагов', x, GY + 22); }
+    S.marks.forEach((m, i) => { const x = X0 + m * PX; ctx.fillStyle = m === S.best ? '#C0482E' : '#7A6A50'; ctx.fillRect(x - 1, GY - 22, 2, 22); ctx.beginPath(); ctx.moveTo(x + 1, GY - 22); ctx.lineTo(x + 12, GY - 17); ctx.lineTo(x + 1, GY - 12); ctx.fill(); });
+    fig(30, S.mode === 'thorkel' || S.mode === 'done');
+    if (S.fly) { ctx.fillStyle = '#8E8A82'; ctx.beginPath(); ctx.arc(S.fly.x, S.fly.y, S.fly.big ? 9 : 7, 0, 6.28); ctx.fill(); }
+    ctx.textAlign = 'left';
+  }
+  function throwNow() {
+    if (S.mode !== 'aim') return;
+    const p = S.p, steps = Math.round(3 + p * 6);
+    S.mode = 'fly'; S.fly = { t: 0, d: 0.9, to: steps, big: false, x: X0, y: GY - 40 };
+    msg(p > 0.9 ? 'Отличный бросок!' : p > 0.65 ? 'Неплохо!' : 'Слабовато… но камень летит!');
   }
   function tick(now) {
-    if (A.done) return;
-    const dt = Math.min(0.1, (now - (A.last || now)) / 1000); A.last = now; A.t += dt;
-    if ((A.st -= dt * 1000) <= 0) { A.surge = !A.surge; A.st = A.surge ? 900 + Math.random() * 500 : 1300 + Math.random() * 900; }
-    A.pos -= dt * (A.surge ? (A.hold ? 0.05 : 0.9) : 0.22);
-    if (A.surge && A.hold) A.held += dt;
-    A.pos = Math.max(-1, Math.min(0.6, A.pos));
-    msg(A.surge ? (A.hold ? 'Держишь! Не отпускай!' : 'Наваливается — держи палец!') : 'Тапай быстрее — дави!');
-    $('armBar').firstChild.style.width = Math.round((A.pos + 1) / 1.6 * 100) + '%';
-    $('armT').textContent = Math.floor(A.t) + ' с';
-    draw();
-    if (A.t > 12 || A.pos <= -1) return finish();
-    A.raf = requestAnimationFrame(tick);
+    if (S.done) return;
+    const dt = Math.min(0.1, (now - (S.last || now)) / 1000); S.last = now; S.t += dt;
+    if (S.mode === 'aim') { S.p = (1 - Math.cos(S.t * 3.4)) / 2; $('thrBar').firstChild.style.width = Math.round(S.p * 100) + '%'; }
+    if (S.fly) {
+      const F = S.fly; F.t += dt; const k = Math.min(1, F.t / F.d);
+      const x1 = F.big ? 330 : X0 + F.to * PX;
+      F.x = X0 + (x1 - X0) * k; F.y = GY - 40 + (F.big ? -40 : 0) * k - Math.sin(k * Math.PI) * (F.big ? 140 : 60 + F.to * 6) + (F.big ? 0 : 40 * k);
+      if (k >= 1) {
+        S.fly = null;
+        if (F.big) { S.mode = 'done'; msg('Плюх! Камень Торкеля улетел за реку… «Ой. Это был камень — или мой обед?»'); setTimeout(finish, 2200); }
+        else {
+          S.marks.push(F.to); S.best = Math.max(S.best, F.to); S.n++;
+          $('thrBest').textContent = `Лучший: ${S.best} ${S.best < 5 ? 'шага' : 'шагов'}`;
+          if (S.n >= 3) { S.mode = 'thorkel'; $('thrN').textContent = 'Бросает Торкель'; msg('Теперь Торкель… Он берёт камень одной рукой.'); setTimeout(() => { S.fly = { t: 0, d: 1.3, to: 0, big: true, x: X0, y: GY - 60 }; }, 1300); }
+          else { S.mode = 'aim'; S.t = 0; $('thrN').textContent = `Бросок ${S.n + 1} из 3`; setTimeout(() => { if (S.mode === 'aim') msg('Ещё раз! Тапни, когда шкала почти полная'); }, 700); }
+        }
+      }
+    }
+    draw(); S.raf = requestAnimationFrame(tick);
   }
-  function finish() {
-    A.done = true; cancelAnimationFrame(A.raf); A.pos = -1; draw();
-    msg('Торкель всё-таки положил руку… но он в восторге!');
-    setTimeout(() => { closeModal(); afterArm(A.held); }, 1300);
-  }
-  cv.addEventListener('pointerdown', e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (_) {} A.hold = true; if (!A.surge) A.pos += 0.07; });
-  ['pointerup', 'pointercancel'].forEach(t => cv.addEventListener(t, () => { A.hold = false; }));
-  window.__armTap = () => { if (!A.surge) A.pos += 0.07; };
-  A.raf = requestAnimationFrame(tick);
+  function finish() { S.done = true; cancelAnimationFrame(S.raf); closeModal(); afterStoneThrow(S.best); }
+  $('modal').querySelector('.card').addEventListener('pointerdown', e => { e.preventDefault(); throwNow(); });
+  window.__thrTap = throwNow;
+  S.raf = requestAnimationFrame(tick);
 }
-function afterArm(held) {
+function afterStoneThrow(best) {
   state.thork.stage = 4; progress();
   showDialog([
-    ['thorkel', held > 1.5 ? 'ХА! Крепкая рука! Я аж вспотел! Ученица что надо!' : 'Ха-ха! Неплохо для малышки! Но мало, мало!'],
-    ['thorkel', 'Давай-ка по-настоящему! Тащи всех силачей фермы — и за канат! Я один против всех!'],
-    ['zmey', 'Кто тут звал силачей? Я, вообще-то, просто мимо проезжал…'],
-    ['torgel', 'Хм. Один против всех? Посмотрим.'],
-  ], startTug);
+    ['thorkel', best >= 7 ? `ХА! Крепкая рука! На ${best} шагов! Ученица что надо!` : 'Ха-ха! Неплохо для малышки! Камни кидать — это тебе не гусей пасти!'],
+    ['thorkel', 'Ну всё, испытание пройдено. Подавай теперь самого Железного Кулака!'],
+  ], thorkelReveal);
 }
-// --- перетягивание каната: по команде «ТЯНЕМ!» — смахнуть вниз. Рано — канат проскальзывает. 8 дружных рывков — Торкель падает от смеха
-function startTug() {
-  if (ui.open) return;
-  openModal(`<div class="card mg chop"><div class="badge">Состязание</div><h2>Перетягивание каната</h2>
-    <canvas id="tugCv" width="300" height="220"></canvas>
-    <div class="chop-msg" id="tugMsg">Жди команды — потом смахни вниз!</div>
-    <div class="mg-stats"><span>Героиня, Змей и Торгель</span><span id="tugN">Рывки: 0 из 8</span></div></div>`);
-  const cv = $('tugCv'), ctx = cv.getContext('2d');
-  const T = { pos: 0, go: false, gt: 1400, ok: 0, t: 0, last: 0, done: false, raf: 0, y0: null };
-  window.__tug = T;
-  const msg = m => { $('tugMsg').textContent = m; };
-  function draw() {
-    ctx.fillStyle = '#B9D49A'; ctx.fillRect(0, 0, 300, 220);
-    ctx.fillStyle = '#9C7A50'; ctx.fillRect(0, 150, 300, 70);
-    const mx = 150 + T.pos * 110;
-    ctx.strokeStyle = '#C9A76A'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(20, 120); ctx.lineTo(280, 120); ctx.stroke();   // канат
-    ctx.fillStyle = '#C0482E'; ctx.fillRect(mx - 4, 108, 8, 24);   // метка
-    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(150, 90); ctx.lineTo(150, 150); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = '#7A8A5A'; ctx.beginPath(); ctx.arc(40, 110, 18, 0, 6.28); ctx.fill();   // Торкель
-    ctx.fillStyle = '#E8C850'; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(28 + i * 6, 96); ctx.lineTo(31 + i * 6, 80); ctx.lineTo(34 + i * 6, 96); ctx.fill(); }
-    [['#4DA3D9', 230], ['#6E4D66', 252], ['#7E2F2B', 274]].forEach(([c, x]) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, 112, 11, 0, 6.28); ctx.fill(); });   // героиня, Змей, Торгель
-    if (T.go) { ctx.fillStyle = '#C9472F'; ctx.font = '800 26px Nunito, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('ТЯНЕМ!', 150, 60); ctx.textAlign = 'left'; }
-  }
-  function tick(now) {
-    if (T.done) return;
-    const dt = Math.min(0.1, (now - (T.last || now)) / 1000); T.last = now; T.t += dt;
-    if ((T.gt -= dt * 1000) <= 0) { T.go = !T.go; T.gt = T.go ? 650 : 900 + Math.random() * 900; }
-    T.pos -= dt * 0.06; T.pos = Math.max(-1, Math.min(1, T.pos));
-    draw(); T.raf = requestAnimationFrame(tick);
-  }
-  function pull() {
-    if (T.done) return;
-    if (T.go) { T.ok++; T.pos += 0.14; T.go = false; T.gt = 900 + Math.random() * 700; $('tugN').textContent = `Рывки: ${T.ok} из 8`; msg('Раз-два — взяли!'); }
-    else { T.pos -= 0.08; msg('Рано! Канат проскользнул — жди команды'); }
-    if (T.ok >= 8) { T.done = true; cancelAnimationFrame(T.raf); T.pos = 1; draw(); msg('Торкель повалился на траву… от смеха!'); setTimeout(() => { closeModal(); afterTug(); }, 1400); }
-  }
-  cv.addEventListener('pointerdown', e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (_) {} T.y0 = e.clientY; });
-  cv.addEventListener('pointerup', e => { if (T.y0 !== null && e.clientY - T.y0 > 25) pull(); T.y0 = null; });   // смахнуть вниз
-  window.__tugPull = pull;
-  T.raf = requestAnimationFrame(tick);
-}
-function afterTug() { state.thork.stage = 5; progress(); thorkelReveal(); }
 function thorkelReveal() {
+  const fin = !state.thork.metFin;   // встретили Торфинна по дороге — узнавание здесь уже не нужно
   showDialog([
-    ['thorkel', 'Ха-ха-ха! Повалили! Меня! Вот это ферма! Ну всё — теперь подавай Железного Кулака!'],
     ['ketil', '(выходит из дома) Торкель… Признаюсь. Нет никакого Железного Кулака. Разбойники были гусями, а щиты — соломенные.'],
     ['thorkel', '…Гуси?'],
     ['thorkel', 'ГУСИ?! ХА-ХА-ХА-ХА! Соломенные щиты! Ох, не могу… Лучшая история за весь год! Ты, хозяин, мне нравишься!'],
-    ['thorfinn', '(прибежал на шум) Что тут за… Торкель?!'],
-    ['thorkel', 'МЕЛКИЙ! Сын Торса! Ты ли это?! Вымахал-то как! А хмурый — весь в отца!'],
-    ['thorfinn', 'Я не мелкий… Здравствуй, Торкель.'],
-    ['thorkel', 'Решено: остаюсь у вас! Повеселимся до праздника. Лейф, двигайся — у реки места на двоих хватит!'],
+    ...(fin ? [['thorfinn', '(прибежал на шум) Что тут за… Торкель?!'], ['thorkel', 'МЕЛКИЙ! Сын Торса! Ты ли это?! Вымахал-то как! А хмурый — весь в отца!'], ['thorfinn', 'Я не мелкий… Здравствуй, Торкель.']] : []),
+    ['thorkel', 'Решено: остаюсь у вас до праздника! Лейф, двигайся — у реки места на двоих хватит!'],
+    ['thorkel', 'Только скучно у вас… Где тут бык? С быком поборюсь!'],
+    ['ketil', 'Бык… у Эйнара, на пастбище. Только, ради всех богов, не…'],
+    ['thorkel', 'Веди, малышка!'],
   ], () => {
-    state.thork.stage = 6; progress(); thorkelPut(TK_HOME.x, TK_HOME.y);
-    toast('Торкель остаётся на ферме — он у реки, рядом с Лейфом', 'info', 3200);
-    scene.time.delayedCall(1800, () => { if (state.day4.stage === 0) startDay4(); });
+    state.thork.stage = 5; state.thork.metFin = true; thk.follow = true; progress(); placeTorgel();
+    toast('Отведи Торкеля на пастбище к Эйнару', 'info');
+  });
+}
+// v311: встречи по дороге — срабатывают сами, когда проходим рядом (Торфинн — по пути к Кетилю, Торгель — по пути на пастбище)
+const TORGEL_D4 = { x: 540, y: 330 };   // день 4: Торгель с охапкой дров на перекрёстке у двора — на пути к пастбищу
+function thorkelMeets() {
+  if (ui.open || !thk.follow || !thk.char) return;
+  const T = state.thork;
+  if (T.stage === 2 && !T.metFin && thorfinnChar && Math.hypot(player.x - thorfinnChar.x, player.y - thorfinnChar.y) < 210) {
+    T.metFin = true; progress(); stopWalking();
+    return showDialog([   // ЗАГЛУШКА: реплики — черновик
+      ['thorkel', '…Стой. А это кто? МЕЛКИЙ?! Сын Торса!'],
+      ['thorfinn', 'Торкель?! Дядя, поставь… ПОСТАВЬ! Жнецы же смотрят!'],
+      ['thorkel', 'Ха-ха! Вымахал-то как! А хмурый — весь в отца!'],
+      ['thorfinn', 'Тебя же Железный Кулак ждёт… Иди уже.'],
+      ['thorkel', 'Точно! Потом поговорим, Мелкий!'],
+    ]);
+  }
+  if (T.stage === 5 && !T.metTorgel && torgelNpc && Math.hypot(player.x - torgelNpc.x, player.y - torgelNpc.y) < 190) {
+    T.metTorgel = true; progress(); stopWalking();
+    return showDialog([   // ЗАГЛУШКА: реплики — черновик
+      ['thought', 'Ой. Торгель. Сейчас что-то будет…'],
+      ['torgel', '…'],
+      ['thorkel', '…'],
+      ['thought', 'Они просто стоят и смотрят друг на друга. Даже воробьи притихли.'],
+      ['thorkel', 'Мне нравится этот парень!'],
+      ['torgel', 'Ещё один на мою голову…'],
+    ], () => {
+      const P = TORGEL_HOME, Tn = torgelNpc; Tn.bodyG.scaleX = -1;
+      scene.tweens.add({ targets: Tn, x: P.x, y: P.y, duration: 3800, onUpdate: () => { Tn.setDepth(Tn.y); torgelLab.setPosition(Tn.x, Tn.y - 94); }, onComplete: () => placeTorgel() });
+    });
+  }
+  if (T.stage === 5 && Math.hypot(player.x - ANCHORS.nanamin.x, player.y - ANCHORS.nanamin.y) < 230) return thorkelAtPasture();
+}
+const TK_PASTURE = { x: 640, y: 1560 };   // день 4: Торкель на пастбище, пока делаем статую
+function thorkelAtPasture() {
+  thk.follow = false; stopWalking();
+  showDialog([   // ЗАГЛУШКА: реплики — черновик
+    ['thorkel', 'Вот это поле! Вот это коровы! А где бык? БЫК! Выходи, рогатый, Торкель пришёл!'],
+    ['nanamin', 'Нет-нет-нет! Только не Бурого! Не надо! Он… он стеснительный!'],
+    ['thorkel', 'Ха! Ладно, ладно. Тогда я пока с коровами познакомлюсь.'],
+    ['nanamin', '(тихо) …Можно тебя на минутку? Мне нужна помощь. Только — никому, ладно?'],
+    ['nanamin', 'Арнхейнд… она ко всем так добра. Я хочу её поблагодарить. Сделать что-то… на память.'],
+    ['nanamin', 'У неё в саду есть пустой постамент. Я подумал — статуя. Красивая. Торфинн умеет работать с камнем — попроси его, а?'],
+  ], () => {
+    state.thork.stage = 6; progress(); placeThorkel();
+    d4Next(2, 'Новое задание: попроси Торфинна помочь');
   });
 }
 function afterPolish() {
