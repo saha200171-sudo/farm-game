@@ -390,7 +390,7 @@ body.overview .hud, body.overview .stick-zone, body.overview .guide, body.overvi
 <script>
 // ===================== Общие настройки =====================
 const DPR = Math.min(window.devicePixelRatio || 1, 3);
-const GAME_VERSION = 311;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
+const GAME_VERSION = 312;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
 // v293: отпечатки файлов (tools/update_hashes.py) — картинки просим с ?h=отпечаток: новая версия докачивает только изменённые
 const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/zmey.webp":"32cff47a","assets/coop-ladder.webp":"2f29d75d","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/cowshed/L00.webp":"d77b1191","assets/cowshed/L01.webp":"3ca15287","assets/cowshed/L02.webp":"732e6024","assets/cowshed/L03.webp":"c7aba583","assets/cowshed/L04.webp":"462edff6","assets/cowshed/L05.webp":"1757df9f","assets/cowshed/L06.webp":"1757df9f","assets/cowshed/L07.webp":"18204b7b","assets/cowshed/L08.webp":"8e3696ae","assets/cowshed/L09.webp":"9113807b","assets/cowshed/L10.webp":"aaf94161","assets/cowshed/L11.webp":"cb26f7ff","assets/cowshed/L12.webp":"dc1ce424","assets/cowshed/L13.webp":"5484a595","assets/cowshed/L14.webp":"19d13975","assets/cowshed/L15.webp":"70c552d9","assets/cowshed/L16.webp":"117fad88","assets/cowshed/L17.webp":"5094a5c4","assets/cowshed/L18.webp":"5094a5c4","assets/cowshed/L19.webp":"5094a5c4","assets/cowshed/L20.webp":"8ad1f7f7","assets/cowshed/L21.webp":"008cc7d4","assets/cowshed/L26.webp":"643cbd05","assets/cowshed/L27.webp":"f463a894","assets/fence/fence.png":"482a4ab6","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"cfc050fe","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/evening.mp3":"8bdc2ab9","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign.webp":"cfa0cd37","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/river-0.webp":"906e734e","assets/river/river-1.webp":"b8b268e1","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"b0ab36be","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/river/water.webp":"2caa0be4","assets/rocks/crag-a1.webp":"5004a480","assets/rocks/crag-a2.webp":"7d3da2f5","assets/rocks/crag-a3.webp":"577b8f93","assets/rocks/crag-a4.webp":"40b6e632","assets/rocks/crag-a5.webp":"a2bf17ec","assets/rocks/crag-a6.webp":"45d61844","assets/rocks/crag-b1.webp":"b0a55520","assets/rocks/crag-b2.webp":"636ed38e","assets/rocks/crag-b3.webp":"6257df6c","assets/rocks/crag-b4.webp":"62122a9c","assets/rocks/crag-b5.webp":"1d5b2d7e","assets/rocks/crag-b6.webp":"369d62bc","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","icons/apple-touch-icon.png":"a1d54b7f","icons/icon-192.png":"ed5e3cfd","icons/icon-512.png":"83cfad1a","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"fdccc92a"}; // @@HASHES@@
 const A = p => p + '?h=' + (ASSET_HASH[p] || GAME_VERSION);
@@ -516,7 +516,7 @@ const freshState = () => ({
   time: { day: 1, phase: 'day' },
   // день 2: stage 0 — ещё не начался, 1 — дед попросил помочь в поле, 2 — героиня пришла в поле
   day3: { stage: 0, cartAt: 'cow', hint: 0 },   // v212: hint — сколько подсказок про Ольмара получено (0 Лейф → 1 жнецы → 2 Торфинн → 3 скалы)
-  day4: { stage: 0, pass: false },   // v308: pass — ночью Торгель пропустил домой
+  day4: { stage: 0, pass: false, herd: 0 },   // v312: herd — 1 позвать Торкеля, 2 «Кто больше загонит», 3 готово   // v308: pass — ночью Торгель пропустил домой
   day5: { stage: 0, pass: false, mate: null, berry: 0, bushes: [false, false, false, false], bearTold: false },   // v272: berry — черника для пирога: 1 собираем, 2 увидела медвежонка (хватит 4), 3 отдала Сверкелю   // v253: день 5 — мир с Торгелем: 1 ключ, 2 лавка, 3 тренировка, 4 амбар, 5 к Сверкелю, 6 вечер; pass — ночью пропустил домой
   thork: { stage: 0 },   // v213: Торкель (утро дня 4): 1 — на реку, 2 — веди к Кетилю, 3 — армрестлинг, 4 — канат, 5 — признание, 6 — готово   // день 4 — подарок для Арнхейнд (статуя): 1 Эйнар, 2 Торфинн, 3 камень, 4 шлифовка, 5 перевозка, 6 отвлечь, 7 открытие, 8 готово   // cartAt: 'cow' — у коровника (до первой поездки), 'field' — у поля, 'yard' — во дворе Кетиля   // cartAt — где стоит Змей с телегой: 'cow' (у коровника) | 'yard' (у Кетиля)   // день 3: 1 — найди Змея, 2 — приехали к Кетилю, 3 — задание у дома (скоро)
   day2: { stage: 0, visitedField: false, wheatUp: 40, plot: 0, plots: [{ cut: [], sheaves: [], stook: [] }, { cut: [], sheaves: [], stook: [] }],
@@ -578,6 +578,8 @@ function questTarget() {
   const d4 = state.day4.stage;                         // день 4: подарок для Арнхейнд
   if (d4 === 1) return 'nanamin';
   if (d4 === 2) return 'thorfinn';
+  if (d4 === 4 && state.day4.herd === 1) return 'thorkel';   // v312
+  if (d4 === 4 && state.day4.herd === 2) { const k = cows.find(c => state.nanamin.cows[c.idx] !== 2 && !c.following); return k && !followers.length ? 'cow' + k.idx : null; }
   if (d4 === 3 || d4 === 4) return 'd4';
   if (d4 === 6) return 'iro';
   if (d4 === 5 || d4 === 7) return null;
@@ -633,7 +635,7 @@ function updateHud() {
     : state.time.day >= 5 ? (state.time.phase === 'evening' ? 'Вечереет — пора домой' : (state.time.day === 5 ? (berryText() || (D5_TEXT || [])[state.day5.stage] || 'Задания пятого дня — скоро (подготовка к празднику)') : 'Задания шестого дня — скоро (праздник и финал)'))
     : TK > 0 && TK < 6 ? ['', 'С реки доносится громовой хохот — сходи посмотреть', 'Отведи Торкеля к дому Кетиля', 'Состязание: бросок камня с Торкелем', 'Поговори с Торкелем', 'Отведи Торкеля на пастбище к Эйнару'][TK]
     : state.wake === 'cowshed' ? 'Ночь в коровнике… Сходи к Сверкелю'
-    : d4 ? D4_TEXT[d4] || ''
+    : d4 ? (d4 === 4 && state.day4.herd ? herdText() : D4_TEXT[d4] || '')
     : d3 === 1 ? 'Найди Змея — он подвезёт тебя к Кетилю'
     : d3 === 2 ? 'Поговори с Кетилем у его дома'
     : d3 === 3 ? (thresh.active ? `Обмолот: ${thresh.hits} из ${THRESH_N}` : 'Помоги Кетилю с обмолотом — поговори с ним')
@@ -1395,9 +1397,9 @@ function repairPen(i) {
 }
 function callCow(i) {
   const nm = state.nanamin, c = cows[i];
-  if (nm.stage === 0) return showThought('Корова бродит одна… Наверное, чья-то потерялась.');
+  if (nm.stage === 0 && !d4Herding()) return showThought('Корова бродит одна… Наверное, чья-то потерялась.');
   if (nm.stage === 1) return showThought('Сначала нужно починить загон — вести коров пока некуда.');
-  if (nm.stage !== 2 || c.following || nm.cows[i] === 2) return;
+  if ((nm.stage !== 2 && !d4Herding()) || c.following || nm.cows[i] === 2) return;   // v312: и в «Кто больше загонит»
   scene.tweens.killTweensOf(c);
   c.moving = false;
   c.following = true;
@@ -1405,6 +1407,7 @@ function callCow(i) {
   toast('Корова идёт за тобой. Отведи её в загон', 'info');
 }
 function cowPenned(c) {
+  if (d4Herding()) return d4HerdPenned(c);   // v312
   const nm = state.nanamin;
   c.following = false;
   followers.splice(followers.indexOf(c), 1);
@@ -2419,7 +2422,7 @@ const d4Busy = () => { const st = state.day4.stage; return st >= 3 && st <= 7; }
 function d4Spot() {   // с кем говорить в квесте (облачко «Поговорить»): Эйнар у камня или статуя на шлифовку
   const st = state.day4.stage;
   if (st === 3) return d4.einar;
-  if (st === 4) return d4.statue;
+  if (st === 4 && !state.day4.herd) return d4.statue;   // v312: отшлифовали — идём за Торкелем
   return null;
 }
 function startDay4() {
@@ -2493,6 +2496,7 @@ function day4Act() {
     ['nanamin', 'Вот этот! Ровный, без трещин. Только тяжёлый…'],
     ['thorfinn', 'Вдвоём покатите — на «раз-два — взяли!». Я поддержу сзади.'],
   ], startPushGame);
+  if (st === 4 && state.day4.herd) return;
   if (st === 4) return showDialog([['thorfinn', 'Фигура готова. Осталось отшлифовать — сделаешь? У тебя рука лёгкая.']], startPolishGame);
 }
 // --- мини-игра «Раз-два — взяли!»: жми на «Взяли!» в такт с Эйнаром
@@ -3877,6 +3881,8 @@ function talkThorkel() {
   ], () => { state.thork.stage = 2; thk.follow = true; progress(); toast('Отведи Торкеля к дому Кетиля', 'info'); });
   if (st === 3) return showDialog([['thorkel', 'Ну что, ученица? Кто дальше кинет камень!']], startStoneThrow);
   if (st === 4) return thorkelReveal();
+  if (state.time.day === 4 && st === 6 && state.day4.herd === 1) return d4HerdTalk();   // v312
+  if (d4Herding()) return showDialog([['thorkel', 'Не мешай! Я почти поймал… вот эту… пятнистую!']]);
   if (state.time.day === 4 && st === 6 && state.day4.stage < 5) return showDialog([['thorkel', ['Эй, рогатая, постой! Я только поздороваться!', 'Коровы у вас пугливые. Наверное, это от вашего Железного Кулака.', 'Где этот бык прячется? Стеснительный, говорят…'][(talkThorkel.c = (talkThorkel.c || 0) + 1) % 3]]]);
   if (state.time.day === 5 && state.day5.berry >= 2 && !state.day5.bearTold) return showDialog([   // v272: реакция на медведя. ЗАГЛУШКА (кроме фраз Торкеля и Лейфа)
     ['hero', 'Торкель, а я сегодня медвежонка видела! У ручья, на камне — чернику ел.'],
@@ -4041,14 +4047,98 @@ function thorkelAtPasture() {
     d4Next(2, 'Новое задание: попроси Торфинна помочь');
   });
 }
+// ---------- v312: день 4 — Торкель на пастбище «знакомится» с коровами (1б) и «Кто больше загонит» перед переносом статуи (3б) ----------
+// Торкель подходит к ближайшей корове — она отбегает, он идёт к следующей. Над ним изредка реплики. ЗАГЛУШКИ: реплики — черновик.
+const TK_CHASE_LINES = ['Ну постой же, рогатая!', 'Да я только поздороваться!', 'Эй! Куда?! Я же ласково!', 'Пятнистая, иди сюда! Я — Торкель!', 'Что ж вы все такие пугливые?'];
+const HERD_COWS = [0, 5, 1];   // эти три коровы разбегаются из загона (ближе всего к загону)
+const tkc = { target: null, last: null, wait: 0, say: 2, bubble: null };
+const tkChasing = () => state.time.day === 4 && state.thork.stage === 6 && state.day4.stage >= 2 && state.day4.stage <= 4 && thk.char && thk.char.visible && !thk.follow && !ui.open;
+function updateThorkelChase(dt) {
+  if (!tkChasing()) { if (tkc.bubble && !ui.open) { tkc.bubble.destroy(); tkc.bubble = null; } return; }
+  const s = Math.min(dt, 100) / 1000, c = thk.char, herd = state.day4.herd === 2;
+  if (tkc.wait > 0) { tkc.wait -= s; c.bodyG.y = 0; }
+  else {
+    let T = tkc.target;
+    if (!T || T.following || (herd && state.nanamin.cows[T.idx] === 2)) {
+      let pool = cows.filter(k => !k.following && k !== tkc.last && (!herd || state.nanamin.cows[k.idx] !== 2));
+      if (!pool.length) pool = cows.filter(k => !k.following && k !== tkc.last);
+      pool.sort((a, b) => Math.hypot(a.x - c.x, a.y - c.y) - Math.hypot(b.x - c.x, b.y - c.y));
+      T = tkc.target = pool[Math.random() < 0.6 ? 0 : 1] || pool[0] || null;
+    }
+    if (T) {
+      const dx = T.x - c.x, dy = T.y + 10 - c.y, d = Math.hypot(dx, dy);
+      if (d > 80) { const st = Math.min(d, 125 * s); c.x += dx / d * st; c.y += dy / d * st; c.bodyG.scaleX = dx < 0 ? -1 : 1; c.bodyG.y = REDUCED ? 0 : -Math.abs(Math.sin(scene.time.now / 110)) * 3; }
+      else { cowFlee(T, c); tkc.last = T; tkc.target = null; tkc.wait = 1 + Math.random() * 1.4; c.bodyG.y = 0; }
+    }
+  }
+  c.setDepth(c.y); thk.lab.setPosition(c.x, c.y - 118); Object.assign(ANCHORS.thorkel, { x: c.x, y: c.y });
+  if ((tkc.say -= s) <= 0 && Math.hypot(player.x - c.x, player.y - c.y) < 700) {
+    tkc.say = 6 + Math.random() * 5;
+    if (tkc.bubble) tkc.bubble.destroy();
+    const b = tkc.bubble = scene.add.text(c.x, c.y - 140, TK_CHASE_LINES[Math.floor(Math.random() * TK_CHASE_LINES.length)], { fontFamily: 'Nunito, system-ui, sans-serif', fontStyle: '800', fontSize: '17px', color: '#2E2418',
+      backgroundColor: '#FFFDF4', padding: { x: 10, y: 6 }, resolution: 3 }).setOrigin(0.5, 1).setDepth(6000);
+    scene.time.delayedCall(2600, () => { if (tkc.bubble === b) { b.destroy(); tkc.bubble = null; } });
+  }
+  if (tkc.bubble) tkc.bubble.setPosition(c.x, c.y - 140);
+}
+function cowFlee(k, from) {   // корова отбегает от Торкеля (в загоне — не выходя за забор)
+  scene.tweens.killTweensOf(k); k.moving = true;
+  const a = Math.atan2(k.y - from.y, k.x - from.x) + (Math.random() - 0.5) * 0.9, penned = state.nanamin.cows[k.idx] === 2;
+  let nx = k.x + Math.cos(a) * 210, ny = k.y + Math.sin(a) * 150;
+  if (penned) { nx = Math.max(PEN.x + 60, Math.min(PEN.x + PEN.w - 60, nx)); ny = Math.max(PEN.y + 60, Math.min(PEN.y + PEN.h - 20, ny)); }
+  else { nx = Math.max(-300, Math.min(2650, nx)); ny = Math.max(1060, Math.min(1980, ny)); }
+  if (Math.abs(nx - k.x) > 4) setCowFace(k, nx < k.x ? -1 : 1);
+  scene.tweens.add({ targets: k, x: nx, y: ny, duration: 900, ease: 'Sine.easeOut', onComplete: () => {
+    k.moving = false; scene.time.delayedCall(2500 + Math.random() * 4000, () => { if (!k.following && !k.moving) cowWander(k); });
+  } });
+}
+const d4Herding = () => state.time.day === 4 && state.day4.herd === 2;
+function herdCount() { return HERD_COWS.filter(i => state.nanamin.cows[i] === 2).length; }
+function herdText() {
+  return state.day4.herd === 1 ? 'Позови Торкеля нести статую — он на пастбище' : `Кто больше загонит в загон: ты — ${herdCount()} из ${HERD_COWS.length}, Торкель — 0`;
+}
+function d4HerdStart() {   // после шлифовки: Эйнар просит позвать Торкеля; тем временем три коровы удрали из загона
+  state.day4.herd = 1;
+  HERD_COWS.forEach(i => {
+    const k = cows[i]; if (!k) return;
+    state.nanamin.cows[i] = 1; scene.tweens.killTweensOf(k); k.moving = true; if (Math.abs(COW_HOMES[i].x - k.x) > 4) setCowFace(k, COW_HOMES[i].x < k.x ? -1 : 1);
+    scene.tweens.add({ targets: k, x: COW_HOMES[i].x, y: COW_HOMES[i].y, duration: 1600, onComplete: () => { k.moving = false; cowWander(k); } });
+  });
+  progress(); placeDay4();
+  toast('Новое задание: позови Торкеля — он на пастбище', 'info');
+}
+function d4HerdTalk() {
+  showDialog([   // ЗАГЛУШКА: реплики — черновик
+    ['hero', 'Торкель! Нужна твоя сила — отнести статую в сад.'],
+    ['thorkel', 'Статую? Сейчас! Только тут… э-э… коровы разбежались. Сами! Ну, может, я немного помог.'],
+    ['thorkel', 'Давай так: кто больше загонит обратно в загон! Победишь — понесу хоть гору!'],
+    ['thought', 'Коровы-то от него шарахаются… Попробую спокойно — как в первый день: подойти и позвать.'],
+  ], () => { state.day4.herd = 2; progress(); toast('Подойди к корове и позови — она пойдёт за тобой в загон', 'info'); });
+}
+function d4HerdPenned(c) {
+  c.following = false; followers.splice(followers.indexOf(c), 1);
+  state.nanamin.cows[c.idx] = 2; cowWander(c); progress();
+  const n = herdCount();
+  if (n < HERD_COWS.length) return toast(`Ты — ${n}, Торкель — 0`, 'info');
+  state.day4.herd = 3; progress(); stopWalking();
+  showDialog([   // ЗАГЛУШКА: реплики — черновик
+    ['thorkel', 'Три?! У тебя три, а у меня… ноль?! Они от меня бегают, а за тобой — хвостиком!'],
+    ['thorkel', 'Ладно! Сила — не всё. Что там нести?'],
+    ['hero', 'Статую. Только осторожно!'],
+    ['thorkel', 'Торкель нежен, как ягнёнок. Пошли!'],
+  ], () => {
+    const fade = $('fade'), text = $('fadeText'); ui.open = true;
+    text.textContent = 'Торкель в три шага доходит до скал, где ждут Эйнар и Торфинн…'; text.style.opacity = ''; fade.classList.add('show');
+    if (tkc.bubble) { tkc.bubble.destroy(); tkc.bubble = null; }
+    setTimeout(() => { text.style.opacity = 0; fade.classList.remove('show'); ui.open = false; startStatueRide(); }, 2200);
+  });
+}
 function afterPolish() {
   showDialog([
     ['nanamin', 'Она… прекрасна. Спасибо вам. Правда.'],
     ['thorfinn', 'Тяжёлая… На тележке растрясём. Позовём Торкеля — он и лошадь на руках унесёт.'],
-    ['thorkel', 'Кто звал Торкеля? Эту каменную красавицу — в сад? Ха! Да она легче моего топора!'],
-    ['nanamin', 'Только осторожно! Пожалуйста…'],
-    ['thorkel', 'Торкель нежен, как ягнёнок. Иди за мной, малая, — дорогу покажешь!'],
-  ], startStatueRide);
+    ['nanamin', 'Он у меня на пастбище… с коровами знакомится. Сходишь за ним? Только — про статую никому!'],
+  ], d4HerdStart);   // v312: сначала «Кто больше загонит»
 }
 // --- перенос (v218): Торкель несёт статую под покрывалом над головой, героиня идёт следом
 const D4_CARRY_JOKES = ['Раз-два, раз-два! Эй, статуя, не щекочись!', 'Это что — тяжело? Я в Англии бочку эля так нёс. Полную!', 'Расступись, гуси! Груз идёт!'];
@@ -4417,7 +4507,7 @@ function actionLabel(id) {
   if (id.startsWith('cs:')) return csLabel(id);
   if (id === 'chop') return 'Колоть дрова';
   if (id === 'barn') return 'Войти в амбар';
-  if (id.startsWith('cow')) return state.nanamin.stage === 2 ? 'Позвать' : 'Осмотреть';
+  if (id.startsWith('cow')) return state.nanamin.stage === 2 || d4Herding() ? 'Позвать' : 'Осмотреть';
   if (id === 'well' && state.day2.lunch.on && !state.day2.lunch.water && !state.day2.lunch.done) return 'Набрать воды';
   if (id === 'well') return state.step === 1 ? 'Взять лейку' : 'Осмотреть';
   if (id.startsWith('bed') && VEG_BEDS[+id.slice(3)]) return 'Сорвать ' + VEG_NAMES[VEG_BEDS[+id.slice(3)]];
@@ -8288,7 +8378,7 @@ function updateGuide() {
   const el = $('guide');
   const id = questTarget();
   if (!id || ui.open) { el.hidden = true; return; }
-  const a = id.startsWith('reaper') ? anchorOf(id) : ANCHORS[id], cam = scene.cameras.main, z = cam.zoom / DPR, wv = cam.worldView;   // v190: жнецы ходят — берём их текущее место
+  const a = id.startsWith('reaper') || id.startsWith('cow') ? anchorOf(id) : ANCHORS[id], cam = scene.cameras.main, z = cam.zoom / DPR, wv = cam.worldView;   // v190: жнецы ходят — берём их текущее место
   const sx = (a.x - wv.x) * z, sy = (a.y - 40 - wv.y) * z;
   // стрелка нужна, только если цель за краем экрана; держим её ниже карточки задания
   const W = app.clientWidth, H = app.clientHeight, m = 34, top = 140;
@@ -8552,7 +8642,7 @@ class FarmScene extends Phaser.Scene {
     updateDay4(dt);
     updateThresh(dt);
     updateCartRide(dt); d3Tick(dt); foxTick(dt); csTick(dt);
-    updateThorkelFollow(dt);
+    updateThorkelFollow(dt); updateThorkelChase(dt);
     updateNight(time);
     updateFireflies(time);
     updateHunt(dt);
@@ -8563,7 +8653,7 @@ class FarmScene extends Phaser.Scene {
 
     const id = questTarget();
     if (id && id !== nearId) { // когда над целью облачко, «!» прячем
-      const a = id.startsWith('reaper') ? anchorOf(id) : ANCHORS[id];
+      const a = id.startsWith('reaper') || id.startsWith('cow') ? anchorOf(id) : ANCHORS[id];   // v312: и корова (метка над ней едет вместе с ней)
       marker.setVisible(true).setPosition(a.x, a.y + a.mark + (REDUCED ? 0 : Math.sin(time / 220) * 5));
     } else marker.setVisible(false);
 
