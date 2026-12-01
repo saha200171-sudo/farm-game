@@ -15,6 +15,8 @@
 <style>
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 [hidden]{display:none!important}
+/* v313: байки */
+.tale { text-align: left; background: #F6EEDC; border-radius: 12px; padding: 10px 12px; margin: 8px 0; font-size: 15px; line-height: 1.35; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -390,7 +392,7 @@ body.overview .hud, body.overview .stick-zone, body.overview .guide, body.overvi
 <script>
 // ===================== Общие настройки =====================
 const DPR = Math.min(window.devicePixelRatio || 1, 3);
-const GAME_VERSION = 312;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
+const GAME_VERSION = 313;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
 // v293: отпечатки файлов (tools/update_hashes.py) — картинки просим с ?h=отпечаток: новая версия докачивает только изменённые
 const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/zmey.webp":"32cff47a","assets/coop-ladder.webp":"2f29d75d","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/cowshed/L00.webp":"d77b1191","assets/cowshed/L01.webp":"3ca15287","assets/cowshed/L02.webp":"732e6024","assets/cowshed/L03.webp":"c7aba583","assets/cowshed/L04.webp":"462edff6","assets/cowshed/L05.webp":"1757df9f","assets/cowshed/L06.webp":"1757df9f","assets/cowshed/L07.webp":"18204b7b","assets/cowshed/L08.webp":"8e3696ae","assets/cowshed/L09.webp":"9113807b","assets/cowshed/L10.webp":"aaf94161","assets/cowshed/L11.webp":"cb26f7ff","assets/cowshed/L12.webp":"dc1ce424","assets/cowshed/L13.webp":"5484a595","assets/cowshed/L14.webp":"19d13975","assets/cowshed/L15.webp":"70c552d9","assets/cowshed/L16.webp":"117fad88","assets/cowshed/L17.webp":"5094a5c4","assets/cowshed/L18.webp":"5094a5c4","assets/cowshed/L19.webp":"5094a5c4","assets/cowshed/L20.webp":"8ad1f7f7","assets/cowshed/L21.webp":"008cc7d4","assets/cowshed/L26.webp":"643cbd05","assets/cowshed/L27.webp":"f463a894","assets/fence/fence.png":"482a4ab6","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"cfc050fe","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/evening.mp3":"8bdc2ab9","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign.webp":"cfa0cd37","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/river-0.webp":"906e734e","assets/river/river-1.webp":"b8b268e1","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"b0ab36be","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/river/water.webp":"2caa0be4","assets/rocks/crag-a1.webp":"5004a480","assets/rocks/crag-a2.webp":"7d3da2f5","assets/rocks/crag-a3.webp":"577b8f93","assets/rocks/crag-a4.webp":"40b6e632","assets/rocks/crag-a5.webp":"a2bf17ec","assets/rocks/crag-a6.webp":"45d61844","assets/rocks/crag-b1.webp":"b0a55520","assets/rocks/crag-b2.webp":"636ed38e","assets/rocks/crag-b3.webp":"6257df6c","assets/rocks/crag-b4.webp":"62122a9c","assets/rocks/crag-b5.webp":"1d5b2d7e","assets/rocks/crag-b6.webp":"369d62bc","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","icons/apple-touch-icon.png":"a1d54b7f","icons/icon-192.png":"ed5e3cfd","icons/icon-512.png":"83cfad1a","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"fdccc92a"}; // @@HASHES@@
 const A = p => p + '?h=' + (ASSET_HASH[p] || GAME_VERSION);
@@ -516,7 +518,7 @@ const freshState = () => ({
   time: { day: 1, phase: 'day' },
   // день 2: stage 0 — ещё не начался, 1 — дед попросил помочь в поле, 2 — героиня пришла в поле
   day3: { stage: 0, cartAt: 'cow', hint: 0 },   // v212: hint — сколько подсказок про Ольмара получено (0 Лейф → 1 жнецы → 2 Торфинн → 3 скалы)
-  day4: { stage: 0, pass: false, herd: 0 },   // v312: herd — 1 позвать Торкеля, 2 «Кто больше загонит», 3 готово   // v308: pass — ночью Торгель пропустил домой
+  day4: { stage: 0, pass: false, herd: 0, tale: 0 },   // v313: tale — 1 вечер у реки, 2 готово   // v312: herd — 1 позвать Торкеля, 2 «Кто больше загонит», 3 готово   // v308: pass — ночью Торгель пропустил домой
   day5: { stage: 0, pass: false, mate: null, berry: 0, bushes: [false, false, false, false], bearTold: false },   // v272: berry — черника для пирога: 1 собираем, 2 увидела медвежонка (хватит 4), 3 отдала Сверкелю   // v253: день 5 — мир с Торгелем: 1 ключ, 2 лавка, 3 тренировка, 4 амбар, 5 к Сверкелю, 6 вечер; pass — ночью пропустил домой
   thork: { stage: 0 },   // v213: Торкель (утро дня 4): 1 — на реку, 2 — веди к Кетилю, 3 — армрестлинг, 4 — канат, 5 — признание, 6 — готово   // день 4 — подарок для Арнхейнд (статуя): 1 Эйнар, 2 Торфинн, 3 камень, 4 шлифовка, 5 перевозка, 6 отвлечь, 7 открытие, 8 готово   // cartAt: 'cow' — у коровника (до первой поездки), 'field' — у поля, 'yard' — во дворе Кетиля   // cartAt — где стоит Змей с телегой: 'cow' (у коровника) | 'yard' (у Кетиля)   // день 3: 1 — найди Змея, 2 — приехали к Кетилю, 3 — задание у дома (скоро)
   day2: { stage: 0, visitedField: false, wheatUp: 40, plot: 0, plots: [{ cut: [], sheaves: [], stook: [] }, { cut: [], sheaves: [], stook: [] }],
@@ -564,6 +566,8 @@ const ui = { open: false };
 
 function questTarget() {
   if (barn.active || house.active) return null;   // в доме подсказок нет — ищем сами
+  if (state.time.day === 4 && state.day4.tale === 1) return 'kale';   // v313: вечер дня 4 — к реке, на байки
+  if (state.time.day === 5 && state.day5.stage === 7) return null;   // v313: выбор попутчика — сами (раньше перебивалось «домой»)
   if (state.time.phase === 'evening') return 'door';   // вечером ведём героиню домой спать
   if (state.wake === 'cowshed') return 'grandpa';   // v197–199: проснулась в коровнике
   if (state.time.day === 5 && state.day5.stage === 5 && state.day5.berry === 1) { const i = berryNext(); return i < 0 ? null : 'berry' + i; }   // v272: черника
@@ -578,6 +582,7 @@ function questTarget() {
   const d4 = state.day4.stage;                         // день 4: подарок для Арнхейнд
   if (d4 === 1) return 'nanamin';
   if (d4 === 2) return 'thorfinn';
+  if (d4 === 8 && state.day4.tale === 1 && state.time.day === 4) return 'kale';   // v313
   if (d4 === 4 && state.day4.herd === 1) return 'thorkel';   // v312
   if (d4 === 4 && state.day4.herd === 2) { const k = cows.find(c => state.nanamin.cows[c.idx] !== 2 && !c.following); return k && !followers.length ? 'cow' + k.idx : null; }
   if (d4 === 3 || d4 === 4) return 'd4';
@@ -635,7 +640,7 @@ function updateHud() {
     : state.time.day >= 5 ? (state.time.phase === 'evening' ? 'Вечереет — пора домой' : (state.time.day === 5 ? (berryText() || (D5_TEXT || [])[state.day5.stage] || 'Задания пятого дня — скоро (подготовка к празднику)') : 'Задания шестого дня — скоро (праздник и финал)'))
     : TK > 0 && TK < 6 ? ['', 'С реки доносится громовой хохот — сходи посмотреть', 'Отведи Торкеля к дому Кетиля', 'Состязание: бросок камня с Торкелем', 'Поговори с Торкелем', 'Отведи Торкеля на пастбище к Эйнару'][TK]
     : state.wake === 'cowshed' ? 'Ночь в коровнике… Сходи к Сверкелю'
-    : d4 ? (d4 === 4 && state.day4.herd ? herdText() : D4_TEXT[d4] || '')
+    : d4 ? (d4 === 4 && state.day4.herd ? herdText() : d4 === 8 && state.day4.tale === 1 ? 'Вечер: у реки спорят Лейф и Торкель — сходи послушать' : D4_TEXT[d4] || '')
     : d3 === 1 ? 'Найди Змея — он подвезёт тебя к Кетилю'
     : d3 === 2 ? 'Поговори с Кетилем у его дома'
     : d3 === 3 ? (thresh.active ? `Обмолот: ${thresh.hits} из ${THRESH_N}` : 'Помоги Кетилю с обмолотом — поговори с ним')
@@ -700,7 +705,7 @@ function updateHud() {
         'Вернись к Сверкелю', 'Забери ящик с инструментами из амбара'][nm.tools === 5 || !nm.tools ? 0 : nm.tools],
     2: `Загони коров Эйнара: ${nm.cows.filter(c => c === 2).length} из ${COW_HOMES.length}`,
     3: 'Поговори с Эйнаром',
-  }[nm.stage] || (state.time.phase === 'evening' && !(d3st() >= 12 && d3st() <= 17 && d3st() !== 15) ? 'Вечереет: вернись домой и ложись спать' : null);   // v298: в дозоре — не «домой»
+  }[nm.stage] || (state.time.phase === 'evening' && !(d3st() >= 12 && d3st() <= 17 && d3st() !== 15) && !(state.time.day === 4 && state.day4.tale === 1) && !(state.time.day === 5 && state.day5.stage === 7) ? 'Вечереет: вернись домой и ложись спать' : null);   // v298: в дозоре — не «домой»
   if (barn.active) sideText = barn.carry ? 'Вынеси ящик из амбара — к двери внизу' : 'Прокрадись к ящику у дальней стены';
   side.hidden = !sideText;
   if (sideText) side.textContent = sideText;
@@ -986,6 +991,7 @@ function interact(id) {
   const s = state;
   if (shellTime() && SHELL_WHO[id]) return shellOffer(id);   // v309: вечер дня 5 — позвать с собой
   if (shellTime() && id === 'kale') return showDialog([['kale', 'Решай сердцем. Отдай ракушку тому, с кем хочешь начать новую жизнь.']]);
+  if (id === 'door' && state.time.day === 4 && state.day4.tale === 1) return toast('С реки доносится спор Лейфа и Торкеля… Сначала схожу послушать', 'info');   // v313
   if (shellTime() && id === 'door') return toast('Сначала реши, кого позвать с собой, — отдай ракушку', 'info');
   if (id === 'door' && state.time.day === 5 && state.day5.stage === 6) return shellStart();   // старое сохранение: вечер без выбора
   if (id === 'grandpa') return askGrandpa();
@@ -1186,6 +1192,7 @@ function leifMend() {
   });
 }
 function talkKale() {
+  if (state.time.day === 4 && state.day4.tale === 1) return talesStart();   // v313
   if (state.time.day === 2 && state.day2.fish.stage === 1 && !state.day2.fish.mend) return leifMend();   // v310
   if (!state.day2.leifMet) { state.day2.leifMet = true; leifTalks = 1; progress(); return showDialog([
     ['kale', 'О, новое лицо на моём берегу! Я Лейф. Когда-то я ходил за край моря, а теперь вот — сижу у реки да чиню лодку.'],
@@ -3872,6 +3879,7 @@ function startThorkel() {
 }
 function talkThorkel() {
   const st = state.thork.stage;
+  if (state.time.day === 4 && state.day4.tale === 1) return talesStart();   // v313
   if (st === 1) return showDialog([   // ЗАГЛУШКИ: реплики — черновик
     ['kale', 'О нет… Только не он. Здравствуй, Торкель.'],
     ['thorkel', 'Лейф, старый морской сухарь! Ха-ха! Но я не к тебе. Говорят, на этой ферме живёт ЖЕЛЕЗНЫЙ КУЛАК!'],
@@ -4262,12 +4270,62 @@ function startUnveil() {
         ['nanamin', 'Я… рад, что тебе нравится.'],
         ['thought', 'Как он на неё смотрит… Пусть это останется его тайной.'],
       ], () => {
-        d4Next(8); toast('День 4 завершён');
-        state.time.night = true; progress();   // v199: плавно темнеет — домой с фонарём (можно наткнуться на Торгеля)
-        setTimeout(() => showThought(state.items.lantern ? 'Совсем стемнело… Хорошо, что у меня есть лампадка Змея. Пора домой.' : 'Совсем стемнело… Пора домой.'), 2600);
+        d4Next(8); state.day4.tale = 1; progress();   // v313: вечер — у реки «Байка против байки», потом ночь
+        setTimeout(() => showThought('С реки доносится хохот Торкеля и голос Лейфа… Опять спорят? Надо сходить послушать.', () => toast('Новое задание: сходи к реке — там спорят Лейф и Торкель', 'info')), 1600);
       }), 1100);
     });
   }, 2900);
+}
+// ===================== День 4, вечер (v313): «Байка против байки» у реки =====================
+// После открытия статуи, пока не стемнело: Лейф и Торкель спорят, кто видел больше чудес. Каждый рассказывает байку —
+// героиня решает, кто приукрасил. Проиграть нельзя. ЗАГЛУШКИ: тексты — черновик.
+const TALES = [
+  { leif: 'Однажды кит принял мою лодку за подругу и три дня плыл рядом. Пришлось петь ему песни!',
+    thor: 'А я переплыл фьорд с бочкой эля на спине — и не пролил ни капли!',
+    fib: 'thor', leifSays: 'Кит был! Правда, не три дня, а полдня… Но пели мы оба.', thorSays: 'Ну… бочка была пустая. Эль я выпил ещё на том берегу.' },
+  { leif: 'В Винланде виноград растёт прямо на деревьях — лозы до самых макушек!',
+    thor: 'А я поборол медведя голыми руками! Огромного, как сарай!',
+    fib: 'thor', leifSays: 'Это чистая правда — сам рвал, прямо с лодки.', thorSays: 'Ладно… Медвежонка. И, кажется, победил он.' },
+  { leif: 'Однажды туман был такой густой, что я повесил на него шапку. Так и висела!',
+    thor: 'А я сегодня проиграл девчонке! В коровьих бегах! Три — ноль!',
+    fib: 'leif', leifSays: 'Ну… шапку я потерял в тумане. Но звучит же лучше!', thorSays: 'Чистая правда! Вон она стоит — победительница. Ха-ха!' },
+];
+function talesStart() {
+  showDialog([
+    ['thorkel', 'А ну, малая, рассуди! Этот старый сухарь говорит, что видел больше чудес, чем я!'],
+    ['kale', 'Не «говорю», а видел. Давай так: каждый расскажет байку — а она решит, кто приукрасил.'],
+    ['thorkel', 'Идёт! Торкель никогда не врёт. Ну… почти никогда.'],
+  ], () => talesRound(0, 0));
+}
+function talesRound(i, score) {
+  const T = TALES[i];
+  openModal(`<div class="card mg"><div class="badge">Байка против байки · ${i + 1} из ${TALES.length}</div><h2>Кто приукрасил?</h2>
+    <div class="tale"><b>Лейф:</b> «${T.leif}»</div>
+    <div class="tale"><b>Торкель:</b> «${T.thor}»</div>
+    <div class="row"><button class="btn" id="tlL" type="button">Лейф приукрасил</button></div>
+    <div class="row"><button class="btn" id="tlT" type="button">Торкель приукрасил</button></div></div>`);
+  const pick = who => {
+    const ok = who === T.fib;
+    openModal(`<div class="card mg"><div class="badge">Байка против байки · ${i + 1} из ${TALES.length}</div><h2>${ok ? 'В точку!' : 'Не угадала!'}</h2>
+      <div class="tale"><b>Лейф:</b> «${T.leifSays}»</div>
+      <div class="tale"><b>Торкель:</b> «${T.thorSays}»</div>
+      <div class="row"><button class="btn" id="tlN" type="button">${i + 1 < TALES.length ? 'Следующая байка' : 'Ну и кто победил?'}</button></div></div>`);
+    $('tlN').addEventListener('click', e => { e.stopPropagation(); if (i + 1 < TALES.length) talesRound(i + 1, score + (ok ? 1 : 0)); else { closeModal(); talesEnd(score + (ok ? 1 : 0)); } });
+  };
+  $('tlL').addEventListener('click', e => { e.stopPropagation(); pick('leif'); });
+  $('tlT').addEventListener('click', e => { e.stopPropagation(); pick('thor'); });
+}
+function talesEnd(score) {
+  showDialog([
+    ['hero', score >= 2 ? `Я угадала ${score} из ${TALES.length}! По-моему, вы оба немного приукрашиваете.` : 'По-моему, вы оба немного приукрашиваете…'],
+    ['thorkel', 'Ха! Ладно, старый сухарь. Твой кит был больше моего медведя.'],
+    ['kale', 'А твоя бочка — пустее моей шапки. Ничья!'],
+    ['thorkel', 'Ничья! За это надо… завтра. Эх, где мой эль.'],
+    ['kale', 'Беги домой, малая. Темнеет — а у реки по ночам туман. Тот самый, для шапок.'],
+  ], () => {
+    state.day4.tale = 2; state.time.night = true; progress();   // плавно темнеет — домой с лампадкой (у двери Торгель — пропустит)
+    setTimeout(() => showThought(state.items.lantern ? 'Совсем стемнело… Хорошо, что у меня есть лампадка Змея. Пора домой.' : 'Совсем стемнело… Пора домой.'), 2200);
+  });
 }
 // ===================== Игровой мир (Phaser) =====================
 let scene, game, player, klara, klaraLabel, marker, lockLayers = {}, bedG = [], gateG, zmeyChar, zmeyLabel, zmeyZzz;
