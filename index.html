@@ -392,7 +392,7 @@ body.overview .hud, body.overview .stick-zone, body.overview .guide, body.overvi
 <script>
 // ===================== Общие настройки =====================
 const DPR = Math.min(window.devicePixelRatio || 1, 3);
-const GAME_VERSION = 315;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
+const GAME_VERSION = 316;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
 // v293: отпечатки файлов (tools/update_hashes.py) — картинки просим с ?h=отпечаток: новая версия докачивает только изменённые
 const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/zmey.webp":"32cff47a","assets/coop-ladder.webp":"2f29d75d","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/cowshed/L00.webp":"d77b1191","assets/cowshed/L01.webp":"3ca15287","assets/cowshed/L02.webp":"732e6024","assets/cowshed/L03.webp":"c7aba583","assets/cowshed/L04.webp":"462edff6","assets/cowshed/L05.webp":"1757df9f","assets/cowshed/L06.webp":"1757df9f","assets/cowshed/L07.webp":"18204b7b","assets/cowshed/L08.webp":"8e3696ae","assets/cowshed/L09.webp":"9113807b","assets/cowshed/L10.webp":"aaf94161","assets/cowshed/L11.webp":"cb26f7ff","assets/cowshed/L12.webp":"dc1ce424","assets/cowshed/L13.webp":"5484a595","assets/cowshed/L14.webp":"19d13975","assets/cowshed/L15.webp":"70c552d9","assets/cowshed/L16.webp":"117fad88","assets/cowshed/L17.webp":"5094a5c4","assets/cowshed/L18.webp":"5094a5c4","assets/cowshed/L19.webp":"5094a5c4","assets/cowshed/L20.webp":"8ad1f7f7","assets/cowshed/L21.webp":"008cc7d4","assets/cowshed/L26.webp":"643cbd05","assets/cowshed/L27.webp":"f463a894","assets/fence/fence.png":"482a4ab6","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"cfc050fe","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/evening.mp3":"8bdc2ab9","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign.webp":"cfa0cd37","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/river-0.webp":"906e734e","assets/river/river-1.webp":"b8b268e1","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"b0ab36be","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/river/water.webp":"2caa0be4","assets/rocks/crag-a1.webp":"5004a480","assets/rocks/crag-a2.webp":"7d3da2f5","assets/rocks/crag-a3.webp":"577b8f93","assets/rocks/crag-a4.webp":"40b6e632","assets/rocks/crag-a5.webp":"a2bf17ec","assets/rocks/crag-a6.webp":"45d61844","assets/rocks/crag-b1.webp":"b0a55520","assets/rocks/crag-b2.webp":"636ed38e","assets/rocks/crag-b3.webp":"6257df6c","assets/rocks/crag-b4.webp":"62122a9c","assets/rocks/crag-b5.webp":"1d5b2d7e","assets/rocks/crag-b6.webp":"369d62bc","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","icons/apple-touch-icon.png":"a1d54b7f","icons/icon-192.png":"ed5e3cfd","icons/icon-512.png":"83cfad1a","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"fdccc92a"}; // @@HASHES@@
 const A = p => p + '?h=' + (ASSET_HASH[p] || GAME_VERSION);
@@ -519,7 +519,7 @@ const freshState = () => ({
   // день 2: stage 0 — ещё не начался, 1 — дед попросил помочь в поле, 2 — героиня пришла в поле
   day3: { stage: 0, cartAt: 'cow', hint: 0 },   // v212: hint — сколько подсказок про Ольмара получено (0 Лейф → 1 жнецы → 2 Торфинн → 3 скалы)
   day4: { stage: 0, pass: false, herd: 0, tale: 0 },   // v313: tale — 1 вечер у реки, 2 готово   // v312: herd — 1 позвать Торкеля, 2 «Кто больше загонит», 3 готово   // v308: pass — ночью Торгель пропустил домой
-  day5: { stage: 0, pass: false, mate: null, ff: 0, deco: 0, decoDone: [], berry: 0, bushes: [false, false, false, false], bearTold: false },   // v272: berry — черника для пирога: 1 собираем, 2 увидела медвежонка (хватит 4), 3 отдала Сверкелю   // v253: день 5 — мир с Торгелем: 1 ключ, 2 лавка, 3 тренировка, 4 амбар, 5 к Сверкелю, 6 вечер; pass — ночью пропустил домой
+  day5: { stage: 0, pass: false, mate: null, ff: 0, deco: 0, decoDone: [], skir: 0, berry: 0, bushes: [false, false, false, false], bearTold: false },   // v272: berry — черника для пирога: 1 собираем, 2 увидела медвежонка (хватит 4), 3 отдала Сверкелю   // v253: день 5 — мир с Торгелем: 1 ключ, 2 лавка, 3 тренировка, 4 амбар, 5 к Сверкелю, 6 вечер; pass — ночью пропустил домой
   thork: { stage: 0 },   // v213: Торкель (утро дня 4): 1 — на реку, 2 — веди к Кетилю, 3 — армрестлинг, 4 — канат, 5 — признание, 6 — готово   // день 4 — подарок для Арнхейнд (статуя): 1 Эйнар, 2 Торфинн, 3 камень, 4 шлифовка, 5 перевозка, 6 отвлечь, 7 открытие, 8 готово   // cartAt: 'cow' — у коровника (до первой поездки), 'field' — у поля, 'yard' — во дворе Кетиля   // cartAt — где стоит Змей с телегой: 'cow' (у коровника) | 'yard' (у Кетиля)   // день 3: 1 — найди Змея, 2 — приехали к Кетилю, 3 — задание у дома (скоро)
   day2: { stage: 0, visitedField: false, wheatUp: 40, plot: 0, plots: [{ cut: [], sheaves: [], stook: [] }, { cut: [], sheaves: [], stook: [] }],
     // v190: «Обед для жнецов» (после жатвы, stage 6): хлеб у Сверкеля, вода из колодца, травяной отвар у Арнхейнд → раздать каждому жнецу его кружку
@@ -574,6 +574,7 @@ function questTarget() {
   if (state.time.day === 5 && state.day5.stage === 5 && !state.day5.berry && state.day5.deco === 1) return 'iro';   // v315
   if (state.time.day === 5 && state.day5.stage === 5 && !state.day5.berry && state.day5.deco === 2) { const i = DECO.findIndex((d, k) => !(state.day5.decoDone || [])[k]); return i < 0 ? null : 'deco' + i; }
   if (state.time.day === 5 && state.day5.stage === 5 && state.day5.berry === 2) return 'iro';
+  if (skirMode()) return 'door';   // v316: в дом Сверкеля
   if (state.time.day === 5 && state.day5.stage === 5 && state.day5.berry === 1) { const i = berryNext(); return i < 0 ? null : 'berry' + i; }   // v272: черника
   if (state.time.day === 5 && state.day5.stage === 7) return null;   // v309: выбор — сами
   if (state.time.day === 5 && state.day5.stage === 8) return 'door';
@@ -2209,6 +2210,7 @@ function enterHouse() {
   const cam = scene.cameras.main; cam.stopFollow(); cam.removeBounds(); document.body.classList.add('in-house');
   ['recipe', 'shelf', 'houseExit'].forEach(id => $(id).hidden = false);
   fitCamera(); updateHouse(0, true); updateHud(); renderCook();
+  if (skirMode()) skirHouse();   // v316
 }
 function leaveHouse() {
   house.active = false; house.serving = false; house.guests.forEach(g => g.destroy()); house.guests = [];
@@ -2347,6 +2349,7 @@ function flyToShelf(slot) {   // предмет вылетает из рук г�
 }
 function cookLabel(id) {
   const c = cookS(), I = state.items, st = id.slice(2);
+  if (skirMode()) return st === 'table' ? 'Готовить скир' : st === 'hearth' ? 'Поговорить' : 'Осмотреть';   // v316
   if (st === 'barrel') return !c.water && c.stage === 0 ? 'Набрать воды' : 'Осмотреть';
   if (st === 'shelf') return c.stage <= 2 && !c.barley ? 'Взять ячмень' : c.stage <= 4 && !c.herbs ? 'Взять травы' : 'Осмотреть';
   if (st === 'dinner') return c.stage >= 7 && state.step === 71 && !house.serving ? 'Поставить на стол' : 'Осмотреть';
@@ -2355,6 +2358,11 @@ function cookLabel(id) {
 }
 function cookAction(id) {
   const c = cookS(), I = state.items, st = id.slice(2), done = () => { save(); renderCook(); updateHud(); };
+  if (skirMode()) {   // v316: день 5 — скир
+    if (st === 'table') return startSkir();
+    if (st === 'hearth') return showDialog([['iro', 'Лепёшки — на мне! А скир — на тебе. Стол — вон там.']]);
+    return showThought('Сейчас главное — скир. Стол — там, где режут овощи.');
+  }
   if (st === 'barrel') { if (c.stage === 0 && !c.water) { c.water = true; toast('Ведро воды'); return done(); } return showThought('Вода в бочке ледяная и чистая.'); }
   if (st === 'shelf') {
     if (c.stage <= 2 && !c.barley) { c.barley = true; toast('Взят ячмень'); return done(); }
@@ -4547,7 +4555,7 @@ function nearest() {
     if (id === 'gate' && state.open.kuryatnik) continue;
     if (id.startsWith('pen') && (nm.stage !== 1 || nm.fixed[+id[3]])) continue;
     if (id.startsWith('bed') && !VEG_BEDS[+id.slice(3)] && !(+id.slice(3) < QUEST_BEDS && state.items.can && !state.watered[+id.slice(3)])) continue;   // v198: без тестового меню грядок
-    if (id === 'door' && state.time.phase !== 'evening' && state.step !== 71) continue;
+    if (id === 'door' && state.time.phase !== 'evening' && state.step !== 71 && !skirMode()) continue;
     if (id === 'fieldGate') continue;
     if (id === 'torgel' && hunt.active) continue;
     if (id === 'thorfinn' && (thor.mode !== 'idle' || !thorfinnChar || !thorfinnChar.visible)) continue;
@@ -7774,10 +7782,11 @@ function berriesToArnheid() {   // v315: черника — Арнхейнд (г
     ['iro', 'Вот это черника! Полная корзинка. А у меня — мёд, целый горшочек!'],
     ['hero', 'Там был ещё пятый куст, за ручьём… но возле него сидел медвежонок. Я туда не полезла.'],
     ['iro', 'И правильно! Где медвежонок — там и медведица. Только Торкелю не рассказывай — побежит бороться.'],
+    ['iro', 'Пойдём к Сверкелю — у него стол большой и очаг горячий. Там и приготовим!'],
   ], () => {
     state.day5.berry = 3; berryMarks(); placeBear();
-    state.items.decor = false; state.day5.stage = 6; state.day5.ff = 1; progress();
-    ffIro();
+    state.items.decor = false; state.day5.skir = 1; progress();   // v316: готовим в доме Сверкеля
+    toast('Новое задание: приготовь скир в доме Сверкеля — подойди к столу');
   });
 }
 function decoDone() {
@@ -7796,7 +7805,94 @@ const DECO_BOX_SVG = '<svg viewBox="0 0 200 150" width="200" height="150"><path 
   + [30, 52, 74, 96, 118, 140, 162].map((x, j) => { const y = 80 + 50 * 4 * ((x - 20) / 160) * (1 - (x - 20) / 160) * 0.5; return j % 2 ? `<circle cx="${x}" cy="${y + 6}" r="5" fill="#C93A2A"/>` : `<path d="M${x - 7} ${y} L${x + 7} ${y} L${x} ${y + 15}Z" fill="#D9682E"/>`; }).join('')
   + '<rect x="45" y="70" width="110" height="70" rx="6" fill="#9A6A3C" stroke="#5A3A20" stroke-width="4"/><rect x="45" y="70" width="110" height="16" fill="#7A5230"/>'
   + '<circle cx="132" cy="62" r="24" fill="#5A3A20"/><path d="M110 62 A22 22 0 0 1 154 62Z" fill="#C0482E"/><path d="M110 62 A22 22 0 0 0 154 62Z" fill="#F2EAD6"/><circle cx="132" cy="62" r="5" fill="#BFC3C6"/></svg>';
+// ===================== День 5 (v316): готовим скир с черникой и мёдом в доме Сверкеля =====================
+// Героиня у стола: 1) растолочь чернику в ступке — круговые движения пальцем; 2) ягоды — в скир (само); 3) полить мёдом — держать палец,
+// отпустить, когда в меру. Арнхейнд тем временем печёт лепёшки на камне у очага. Проиграть нельзя. Рисовано кодом, схематично.
+const skirMode = () => state.time.day === 5 && state.day5.stage === 5 && state.day5.skir === 1;
+function skirHouse() {   // при входе в дом: Арнхейнд у очага; рецепт и полку прячем
+  ['recipe', 'shelf'].forEach(id => $(id).hidden = true);
+  const a = makeChar(ARNHEID_LOOK); a.setPosition(HOUSE_STATIONS.hearth.x + 70, HY + 425).setScale(1.35).setDepth(HY + 425); a.bodyG.scaleX = -1; house.guests.push(a);
+  setTimeout(() => { if (house.active && skirMode()) showDialog([['iro', 'Я — за лепёшки, у очага. А ты — к столу: скир с черникой и мёдом на тебе!']]); }, 500);
+}
+function startSkir() {
+  openModal(`<div class="card mg chop"><div class="badge">Готовим угощение</div><h2 id="skH">Растолочь чернику</h2>
+    <canvas id="skCv" width="300" height="300" style="touch-action:none"></canvas>
+    <div class="fish-bar" id="skBar"><i></i></div>
+    <div class="chop-msg" id="skMsg">Води пальцем по кругу внутри ступки — толки ягоды!</div></div>`);
+  const cv = $('skCv'), ctx = cv.getContext('2d'), C = 150;
+  const S = { phase: 'mash', mash: 0, ang: null, honey: 0, pour: false, mix: 0, t: 0, last: 0, done: false, raf: 0, berries: [] };
+  window.__skir = S;
+  for (let i = 0; i < 22; i++) { const a = Math.random() * 6.28, r = Math.random() * 70; S.berries.push([C + Math.cos(a) * r, C + Math.sin(a) * r, 7 + Math.random() * 3]); }
+  const msg = m => { $('skMsg').textContent = m; }, bar = v => { $('skBar').firstChild.style.width = Math.round(v * 100) + '%'; };
+  function draw() {
+    ctx.fillStyle = '#E9DCC0'; ctx.fillRect(0, 0, 300, 300);
+    if (S.phase === 'mash') {
+      ctx.fillStyle = '#8E8A82'; ctx.beginPath(); ctx.arc(C, C, 120, 0, 6.28); ctx.fill();   // каменная ступка сверху
+      ctx.fillStyle = '#6E6A62'; ctx.beginPath(); ctx.arc(C, C, 100, 0, 6.28); ctx.fill();
+      ctx.fillStyle = `rgba(74,42,110,${0.25 + S.mash * 0.7})`; ctx.beginPath(); ctx.arc(C, C, 96, 0, 6.28); ctx.fill();   // пюре
+      for (const [x, y, r] of S.berries) { const k = Math.max(0, 1 - S.mash * 1.1); if (k <= 0) continue; ctx.fillStyle = '#2E3F78'; ctx.beginPath(); ctx.arc(x, y, r * k, 0, 6.28); ctx.fill(); ctx.fillStyle = 'rgba(180,200,255,0.5)'; ctx.beginPath(); ctx.arc(x - r * k * 0.3, y - r * k * 0.3, r * k * 0.25, 0, 6.28); ctx.fill(); }
+      if (S.pestle) { ctx.fillStyle = '#A98A62'; ctx.beginPath(); ctx.arc(S.pestle.x, S.pestle.y, 16, 0, 6.28); ctx.fill(); ctx.strokeStyle = '#6B4A2C'; ctx.lineWidth = 3; ctx.stroke(); }
+    } else {
+      ctx.fillStyle = '#7A5230'; ctx.beginPath(); ctx.ellipse(C, 190, 118, 60, 0, 0, 6.28); ctx.fill();   // деревянная миска
+      ctx.fillStyle = '#F4F1E8'; ctx.beginPath(); ctx.ellipse(C, 176, 104, 46, 0, 0, 6.28); ctx.fill();   // скир
+      ctx.fillStyle = '#5B3A8A'; for (let i = 0; i < 7; i++) { const a = i * 0.9 + S.mix * 3; ctx.globalAlpha = 0.55 * Math.min(1, S.mix * 2); ctx.beginPath(); ctx.ellipse(C + Math.cos(a) * 50, 176 + Math.sin(a) * 20, 26, 9, a, 0, 6.28); ctx.fill(); }   // черничные разводы
+      ctx.globalAlpha = 1;
+      if (S.honey > 0) { ctx.fillStyle = 'rgba(232,168,40,0.85)'; ctx.beginPath(); ctx.ellipse(C, 172, 18 + S.honey * 80, 6 + S.honey * 30, 0, 0, 6.28); ctx.fill(); }
+      if (S.phase === 'honey') {
+        ctx.fillStyle = '#B5772A'; ctx.beginPath(); ctx.ellipse(C + 20, 40, 34, 22, 0.5, 0, 6.28); ctx.fill();   // горшочек с мёдом
+        ctx.fillStyle = '#6B4A2C'; ctx.fillRect(C + 6, 18, 24, 10);
+        if (S.pour) { ctx.strokeStyle = '#E8A828'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(C + 4, 56); ctx.quadraticCurveTo(C - 2, 110, C, 168); ctx.stroke(); }
+      }
+    }
+  }
+  function tick(now) {
+    if (S.done) return;
+    const dt = Math.min(0.05, (now - (S.last || now)) / 1000); S.last = now; S.t += dt;
+    if (S.phase === 'mix') { S.mix = Math.min(1, S.mix + dt * 0.8); if (S.mix >= 1) { S.phase = 'honey'; $('skH').textContent = 'Полить мёдом'; msg('Держи палец — мёд льётся. Отпусти, когда в самый раз!'); bar(0); } }
+    if (S.phase === 'honey' && S.pour) { S.honey = Math.min(1, S.honey + dt * 0.45); bar(S.honey); $('skBar').firstChild.style.background = S.honey > 0.82 ? '#C0482E' : S.honey > 0.5 ? '#5E9E57' : ''; if (S.honey >= 1) release(); }
+    draw(); S.raf = requestAnimationFrame(tick);
+  }
+  const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * 300 / r.width, y: (e.clientY - r.top) * 300 / r.height }; };
+  function grind(p) {   // сколько оборотов сделал палец вокруг центра ступки
+    S.pestle = p; const a = Math.atan2(p.y - C, p.x - C), d = Math.hypot(p.x - C, p.y - C);
+    if (d > 20 && d < 115 && S.ang !== null) { let da = a - S.ang; if (da > Math.PI) da -= 6.28; if (da < -Math.PI) da += 6.28; S.mash = Math.min(1, S.mash + Math.abs(da) / (6.28 * 4)); bar(S.mash);
+      if (S.mash > 0.5 && S.mash < 0.52) msg('Получается! Ещё немного…');
+      if (S.mash >= 1) { S.phase = 'mix'; S.pestle = null; $('skH').textContent = 'В скир!'; msg('Черничное пюре — в миску со скиром. Перемешиваем…'); bar(1); } }
+    S.ang = a;
+  }
+  function release() {
+    if (!S.pour) return; S.pour = false; const h = S.honey;
+    if (h < 0.5) return msg('Маловато мёда — ещё капельку!');
+    S.done = true; draw(); msg(h <= 0.82 ? 'В самый раз! Сладко, но не приторно.' : 'Ой, сладковато… Ничего — Торкель съест!');
+    setTimeout(() => { closeModal(); skirDone(); }, 1500);
+  }
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (_) {} if (S.phase === 'mash') { S.ang = null; grind(pos(e)); } else if (S.phase === 'honey') S.pour = true; });
+  cv.addEventListener('pointermove', e => { if (S.phase === 'mash' && e.buttons) grind(pos(e)); });
+  ['pointerup', 'pointercancel'].forEach(t => cv.addEventListener(t, () => { S.pestle = null; S.ang = null; if (S.phase === 'honey') release(); }));
+  window.__skirRelease = release;
+  S.raf = requestAnimationFrame(tick);
+}
+const SKIR_SVG = '<svg viewBox="0 0 200 130" width="200" height="130"><ellipse cx="100" cy="82" rx="86" ry="40" fill="#7A5230"/><ellipse cx="100" cy="70" rx="76" ry="30" fill="#F4F1E8"/>'
+  + '<ellipse cx="80" cy="66" rx="22" ry="7" fill="#5B3A8A" opacity=".6"/><ellipse cx="122" cy="74" rx="20" ry="6" fill="#5B3A8A" opacity=".6"/><ellipse cx="100" cy="64" rx="26" ry="10" fill="#E8A828" opacity=".85"/>'
+  + '<circle cx="70" cy="60" r="6" fill="#2E3F78"/><circle cx="132" cy="62" r="6" fill="#2E3F78"/><circle cx="104" cy="78" r="6" fill="#2E3F78"/></svg>';
+function skirDone() {
+  openModal(`<div class="card cook-done"><div class="badge">Угощение готово!</div><div style="align-self:center">${SKIR_SVG}</div>
+    <h2>Скир с черникой и мёдом</h2><p>Нежный, кисленький, с черничными разводами и мёдом. Вся ферма оближет ложки!</p>
+    <div class="row"><button class="btn" id="skOk" type="button">Ура!</button></div></div>`);
+  $('skOk').onclick = () => {
+    closeModal();
+    showDialog([   // ЗАГЛУШКА: реплики — черновик
+      ['iro', 'Ммм, пахнет-то как! А у меня — лепёшки, прямо с горячего камня. Попробуй — пока никто не видит.'],
+      ['hero', 'Вкусно! Хрустящие…'],
+      ['iro', 'Угощение готово. Отнесём всё в сад — а там и светлячками займёмся.'],
+    ], () => {
+      state.day5.skir = 2; state.day5.stage = 6; state.day5.ff = 1; progress();
+      leaveHouse(); ffIro();
+    });
+  };
+}
 function berryText() {
+  if (skirMode()) return house.active ? 'Приготовь скир с черникой и мёдом — подойди к столу' : 'Приготовь скир в доме Сверкеля — зайди в дом';   // v316
   if (state.time.day === 5 && state.day5.stage === 5 && state.day5.deco >= 1 && state.day5.deco <= 2) return state.day5.deco === 1 ? 'Отнеси украшения Арнхейнд в сад' : `Украсьте сад вместе с Арнхейнд: ${(state.day5.decoDone || []).filter(Boolean).length} из ${DECO.length}`;   // v315
   if (state.time.day !== 5 || state.day5.stage !== 5) return '';
   const b = state.day5.berry, n = state.day5.bushes.filter(Boolean).length;
