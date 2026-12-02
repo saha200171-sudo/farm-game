@@ -395,9 +395,9 @@ body.overview .hud, body.overview .stick-zone, body.overview .guide, body.overvi
 <script>
 // ===================== Общие настройки =====================
 const DPR = Math.min(window.devicePixelRatio || 1, 3);
-const GAME_VERSION = 322;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
+const GAME_VERSION = 323;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
 // v293: отпечатки файлов (tools/update_hashes.py) — картинки просим с ?h=отпечаток: новая версия докачивает только изменённые
-const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/torgel.webp":"62493c7b","assets/chars/zmey.webp":"32cff47a","assets/coop-ladder.webp":"2f29d75d","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/cowshed/L00.webp":"d77b1191","assets/cowshed/L01.webp":"3ca15287","assets/cowshed/L02.webp":"732e6024","assets/cowshed/L03.webp":"c7aba583","assets/cowshed/L04.webp":"462edff6","assets/cowshed/L05.webp":"1757df9f","assets/cowshed/L06.webp":"1757df9f","assets/cowshed/L07.webp":"18204b7b","assets/cowshed/L08.webp":"8e3696ae","assets/cowshed/L09.webp":"9113807b","assets/cowshed/L10.webp":"aaf94161","assets/cowshed/L11.webp":"cb26f7ff","assets/cowshed/L12.webp":"dc1ce424","assets/cowshed/L13.webp":"5484a595","assets/cowshed/L14.webp":"19d13975","assets/cowshed/L15.webp":"70c552d9","assets/cowshed/L16.webp":"117fad88","assets/cowshed/L17.webp":"5094a5c4","assets/cowshed/L18.webp":"5094a5c4","assets/cowshed/L19.webp":"5094a5c4","assets/cowshed/L20.webp":"8ad1f7f7","assets/cowshed/L21.webp":"008cc7d4","assets/cowshed/L26.webp":"643cbd05","assets/cowshed/L27.webp":"f463a894","assets/fence/fence.png":"482a4ab6","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-2.webp":"1c3097dd","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"cfc050fe","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/evening.mp3":"8bdc2ab9","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign.webp":"cfa0cd37","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/river-0.webp":"906e734e","assets/river/river-1.webp":"b8b268e1","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"b0ab36be","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/river/water.webp":"2caa0be4","assets/rocks/crag-a1.webp":"5004a480","assets/rocks/crag-a2.webp":"7d3da2f5","assets/rocks/crag-a3.webp":"577b8f93","assets/rocks/crag-a4.webp":"40b6e632","assets/rocks/crag-a5.webp":"a2bf17ec","assets/rocks/crag-a6.webp":"45d61844","assets/rocks/crag-b1.webp":"b0a55520","assets/rocks/crag-b2.webp":"636ed38e","assets/rocks/crag-b3.webp":"6257df6c","assets/rocks/crag-b4.webp":"62122a9c","assets/rocks/crag-b5.webp":"1d5b2d7e","assets/rocks/crag-b6.webp":"369d62bc","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","icons/apple-touch-icon.png":"a1d54b7f","icons/icon-192.png":"ed5e3cfd","icons/icon-512.png":"83cfad1a","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"fdccc92a"}; // @@HASHES@@
+const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/sverkel.webp":"f9e41f8e","assets/chars/torgel.webp":"62493c7b","assets/chars/zmey.webp":"32cff47a","assets/coop-ladder.webp":"2f29d75d","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/cowshed/L00.webp":"d77b1191","assets/cowshed/L01.webp":"3ca15287","assets/cowshed/L02.webp":"732e6024","assets/cowshed/L03.webp":"c7aba583","assets/cowshed/L04.webp":"462edff6","assets/cowshed/L05.webp":"1757df9f","assets/cowshed/L06.webp":"1757df9f","assets/cowshed/L07.webp":"18204b7b","assets/cowshed/L08.webp":"8e3696ae","assets/cowshed/L09.webp":"9113807b","assets/cowshed/L10.webp":"aaf94161","assets/cowshed/L11.webp":"cb26f7ff","assets/cowshed/L12.webp":"dc1ce424","assets/cowshed/L13.webp":"5484a595","assets/cowshed/L14.webp":"19d13975","assets/cowshed/L15.webp":"70c552d9","assets/cowshed/L16.webp":"117fad88","assets/cowshed/L17.webp":"5094a5c4","assets/cowshed/L18.webp":"5094a5c4","assets/cowshed/L19.webp":"5094a5c4","assets/cowshed/L20.webp":"8ad1f7f7","assets/cowshed/L21.webp":"008cc7d4","assets/cowshed/L26.webp":"643cbd05","assets/cowshed/L27.webp":"f463a894","assets/fence/fence.png":"482a4ab6","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-2.webp":"1c3097dd","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"cfc050fe","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/evening.mp3":"8bdc2ab9","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign.webp":"cfa0cd37","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/river-0.webp":"906e734e","assets/river/river-1.webp":"b8b268e1","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"b0ab36be","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/river/water.webp":"2caa0be4","assets/rocks/crag-a1.webp":"5004a480","assets/rocks/crag-a2.webp":"7d3da2f5","assets/rocks/crag-a3.webp":"577b8f93","assets/rocks/crag-a4.webp":"40b6e632","assets/rocks/crag-a5.webp":"a2bf17ec","assets/rocks/crag-a6.webp":"45d61844","assets/rocks/crag-b1.webp":"b0a55520","assets/rocks/crag-b2.webp":"636ed38e","assets/rocks/crag-b3.webp":"6257df6c","assets/rocks/crag-b4.webp":"62122a9c","assets/rocks/crag-b5.webp":"1d5b2d7e","assets/rocks/crag-b6.webp":"369d62bc","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","icons/apple-touch-icon.png":"a1d54b7f","icons/icon-192.png":"ed5e3cfd","icons/icon-512.png":"83cfad1a","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"fdccc92a"}; // @@HASHES@@
 const A = p => p + '?h=' + (ASSET_HASH[p] || GAME_VERSION);
 // Слои земли (трава, дорожки, поля, тени) — глубже любых персонажей и деревьев, даже с отрицательной y
 const GROUND = -5000;
@@ -2188,7 +2188,7 @@ const REAPER_LOOKS = [
   { skin: 0xF2CBA8, dress: 0xB0583E, suspenders: 0x6B4A2E, legs: 0x6B6250, hairColor: 0xC8642E, hat: 0xD9BE70, sickle: true },
 ];
 const GRANDPA_LOOK = { skin: 0xE6B38C, dress: 0x667083, belly: true, belt: 0x2E2A28, buckle: 0x55504A, legs: 0x4E5560, scarf: 0xBDB8A2,
-  hair: 'bald', hairColor: 0xC4C0B6, goatee: true, heavyLids: true, handsBehind: true, noBlush: true, calm: true };
+  hair: 'bald', hairColor: 0xC4C0B6, goatee: true, heavyLids: true, handsBehind: true, noBlush: true, calm: true, painted: 'sverkel' };
 const HOUSE_FRAMES = {"h31":[0,0,108,912],"h33":[110,0,108,912],"hcold":[220,0,356,305],"h8":[578,0,356,305],"h1":[936,0,364,266],"h29":[1302,0,120,262],"h30":[1424,0,124,260],"h17":[1550,0,106,238],"h6":[1658,0,208,234],"h26":[0,914,260,226],"h28":[262,914,146,224],"h35":[410,914,382,220],"h24":[794,914,338,214],"h25":[1134,914,100,194],"h20":[1236,914,308,188],"h12":[1546,914,328,183],"h32":[0,1142,256,182],"h4":[258,1142,144,180],"h23":[404,1142,216,170],"h27":[622,1142,226,158],"h2":[850,1142,260,152],"h21":[1112,1142,308,144],"h22":[1422,1142,100,144],"h34":[1524,1142,188,144],"h14":[1714,1142,160,112],"h36":[1876,1142,104,104],"h18":[0,1326,276,76],"h7":[278,1326,339,49],"h19":[619,1326,172,44],"h15":[793,1326,335,41],"h5":[1130,1326,198,38],"h11":[1330,1326,312,34],"h9":[1644,1326,312,30],"h10":[0,1404,312,30],"h3":[314,1404,137,29],"h16":[453,1404,95,28],"h0":[550,1404,266,25],"h13":[818,1404,149,18]};
 const HOUSE_ITEMS = [["h0","тень лавка",647,364,133,12.3,0],["h1","лежанка",1051,265,182,133,0],["h2","furniture-1",775,313,130,76,0],["h3","тень бочка",35.8,377.2,68.4,14.3,0],["h4","бочка с водой",34,294.7,72,89.6,0],["h5","тень полка",118.6,371,98.8,18.7,0],["h6","полка",116,263.5,104,116.8,0],["h7","тень очаг",237.5,374.1,169.1,24.4,0],["h8","очаг",233,234.1,178,152.2,0],["h9","тень стол",412.1,381,155.8,14.6,0],["h10","тень",775,372,155.8,14.6,0],["h11","тень",642,362,156,17,0],["h12","стол с доской",408,297,164,91.3,0],["h13","тень дрова",563,380,74.1,8.6,0],["h14","дрова",563,340,80,56,0],["h15","тень лежанка",1041.4,374.1,167.2,20.4,0],["h16","тень метла",1226.3,381.5,47.5,13.7,0],["h17","метла с ведром",1230,271,53,119,0],["h18","тень стол ужин",826,384,138,38,0],["h19","тень",973,371,86,22,0],["h20","травы",91,0,154,94,1],["h21","травы",478,0,154,72,1],["h22","травы",826,0,50,72,1],["h23","травы",276,0,108,85,1],["h24","травы",973,0,169,107,1],["h25","лук",433,0,50,97,1],["h26","горшок",136,404,104,90,1],["h27","корзина",1199,377,113,79,1],["h28","лук2",1134,0,73,112,1],["h29","лампа",1196,0,60,131,1],["h30","рыба",910,0,62,130,1],["h31","столб",-46,0,54,456,1],["h32","лавка",647,286,128,91,0],["h33","резной столб",713,0,54,456,1],["h34","лаванда",13,0,94,72,1],["h35","стол для ужина",798,303,191,110,0],["h36","табурет",987,338,52,52,0]];
 const HOUSE_FLOOR = [HY + 392, HY + 448];                       // где можно ходить (по высоте)
@@ -2439,7 +2439,7 @@ function serveStew() {   // похлёбка на столе → ужин втр
   scene.time.delayedCall(900, () => {
     const g = makeChar(GRANDPA_LOOK), z = makeChar(ZMEY_LOOK);
     [[g, HX + 760, HY + 430], [z, HX + 1020, HY + 432]].forEach(([c, x, y]) => { c.setPosition(x, y).setScale(1.35).setDepth(y).setAlpha(0); scene.tweens.add({ targets: c, alpha: 1, duration: 500 }); house.guests.push(c); });
-    z.bodyG.scaleX = -1;
+    z.bodyG.scaleX = -1; if (g.setPose) g.setPose('sit');   // v323: Сверкель садится за стол
     scene.time.delayedCall(700, () => showDialog([
       ['grandpa', 'Ох, какой дух! Я с порога почуял.'],
       ['zmey', 'Я тоже. Пришлось бросить очень важное дело. Спал.'],
@@ -4658,6 +4658,7 @@ const chKeys = new Map();
 function makeChar(look) {
   if (look === ZMEY_LOOK || look.painted === 'zmey') return makeZmey();   // v219: Змей — рисованный
   if (look.painted === 'torgel') return makeTorgel();   // v322: Торгель — рисованный
+  if (look.painted === 'sverkel') return makeSverkel();   // v323: Сверкель — рисованный
   const c = scene.add.container(0, 0);
   if (!scene.textures.exists('chShadow')) { const g = scene.make.graphics({ add: false }); g.fillStyle(0x1d2a12, 0.22).fillEllipse(18 * CH_R, 6 * CH_R, 36 * CH_R, 12 * CH_R); g.generateTexture('chShadow', 36 * CH_R, 12 * CH_R); g.destroy(); }
   const shadow = scene.add.image(0, 0, 'chShadow').setScale(1 / CH_R);
@@ -5046,6 +5047,109 @@ function tUpdate(c, sec, now) {
     if (F) { P.blinkF.setVisible(blink && !mouth); P.mouthF.setVisible(mouth); }
   }
 }
+// ===================== Сверкель — рисованный (v323, Magnific + нарезка, PSD для правки: art/sverkel/sverkel-layers.psd) =====================
+// Обычно стоит вполоборота, руки за спиной (q); в разговоре поворачивается к героине лицом (qfront) и открывает рот; «Ха!» — смеётся, держась за живот.
+// Ходьба в 4 стороны (руки — отдельные части), сидит на табуретке (ужин, праздник), моргает и дышит.
+// Атлас assets/chars/sverkel.webp: части в 0.5 от исходных поз (art/sverkel/pack.py → SF/SA/SHEM/SP).
+const SF = {"side-body":[0,0,242,460,14,14],"front-body":[244,0,326,456,12,14],"back-body":[572,0,329,456,16,15],"laugh-body":[903,0,276,426,16,15],"q-body":[1181,0,248,418,16,15],"sit-body":[1431,0,281,410,12,15],"qfront-body":[1714,0,272,406,12,16],"side-arm":[0,462,106,149,206,455],"back-armL":[108,462,72,128,16,452],"back-armR":[182,462,72,128,530,452],"front-armL":[256,462,72,126,16,452],"front-armR":[330,462,72,126,520,452],"back-legR":[404,462,86,113,348,701],"side-leg":[492,462,94,105,172,721],"front-legR":[588,462,72,104,367,718],"front-legL":[662,462,72,102,170,721],"back-legL":[736,462,86,102,170,724],"back-fill":[824,462,186,86,160,710],"side-fill":[1012,462,112,80,146,730],"front-fill":[1126,462,180,71,160,727],"sit-blink":[1308,462,83,23,129,249],"q-blink":[1393,462,82,20,44,249],"front-blink":[1477,462,118,16,219,253],"front-mouth":[1597,462,29,16,323,376],"qfront-blink":[1628,462,104,16,160,253],"q-mouth":[1734,462,27,15,113,380],"qfront-mouth":[1763,462,29,15,248,361],"side-blink":[1794,462,20,12,95,259],"side-mouth":[1816,462,15,12,67,365]};
+const SA = {"front":[341,926],"back":[346,926],"side":[250,930],"q":[296,849],"qfront":[280,826],"sit":[324,835],"laugh":[388,863]}, SHEM = {"front":918,"back":920,"side":920,"q":849,"qfront":826,"sit":835,"laugh":863};
+const SP = {"front":{"armL":[128,500],"armR":[552,500],"hand":[[62,650],[618,650]]},"back":{"armL":[126,505],"armR":[564,505],"hand":[[60,660],[630,660]]},"side":{"arm":[300,500],"leg":[250,800],"hand":[252,700]}};
+const SK = 0.092;   // мир на исходный пиксель: рост ≈ 85 — старик пониже Торгеля
+const SV_WHOLE = { q: 1, qfront: 1, sit: 1, laugh: 1 };
+function sPart(view, name, piv) {
+  const tex = scene.textures.get('sverkelAtlas'), key = view + '-' + name, f = SF[key];
+  if (!tex.has(key)) tex.add(key, 0, f[0], f[1], f[2], f[3]);
+  const [ax, ay] = SA[view], im = scene.add.image(0, 0, 'sverkelAtlas', key).setScale(1 / TS);
+  if (piv) { im.setOrigin((piv[0] - f[4]) / (f[2] / TS), (piv[1] - f[5]) / (f[3] / TS)); im.setPosition(piv[0] - ax, piv[1] - ay); }
+  else { im.setOrigin(0, 0); im.setPosition(f[4] - ax, f[5] - ay); }
+  im.bx = im.x; im.by = im.y; return im;
+}
+function sUpper(view, items) {   // верх тела — тянется от подола (дыхание)
+  const hem = SHEM[view] - SA[view][1], g = scene.add.container(0, hem);
+  for (const im of items) { im.y -= hem; im.by = im.y; g.add(im); }
+  g.by = hem; return g;
+}
+function makeSverkel() {
+  const c = scene.add.container(0, 0);
+  if (!scene.textures.exists('chShadow')) { const g = scene.make.graphics({ add: false }); g.fillStyle(0x1d2a12, 0.22).fillEllipse(18 * CH_R, 6 * CH_R, 36 * CH_R, 12 * CH_R); g.generateTexture('chShadow', 36 * CH_R, 12 * CH_R); g.destroy(); }
+  const shadow = scene.add.image(0, 0, 'chShadow').setScale(1.15 / CH_R);
+  const rig = scene.add.container(0, 0).setScale(SK), P = {}, G = {};
+  P.fillF = sPart('front', 'fill'); P.lLF = sPart('front', 'legL'); P.lRF = sPart('front', 'legR');
+  P.aLF = sPart('front', 'armL', SP.front.armL); P.aRF = sPart('front', 'armR', SP.front.armR);
+  P.blinkF = sPart('front', 'blink'); P.mouthF = sPart('front', 'mouth');
+  P.upF = sUpper('front', [P.aLF, P.aRF, sPart('front', 'body'), P.blinkF, P.mouthF]);
+  G.front = scene.add.container(0, 0, [P.fillF, P.lLF, P.lRF, P.upF]);
+  P.fillB = sPart('back', 'fill'); P.lLB = sPart('back', 'legL'); P.lRB = sPart('back', 'legR');
+  P.aLB = sPart('back', 'armL', SP.back.armL); P.aRB = sPart('back', 'armR', SP.back.armR);
+  P.upB = sUpper('back', [P.aLB, P.aRB, sPart('back', 'body')]);
+  G.back = scene.add.container(0, 0, [P.fillB, P.lLB, P.lRB, P.upB]);
+  // сбоку и вполоборота картинки смотрят влево — разворачиваем вправо, как у остальных (bodyG.scaleX = 1 → смотрит вправо)
+  P.fillS = sPart('side', 'fill'); P.legB = sPart('side', 'leg', SP.side.leg).setTint(0xA8A4AC); P.legF = sPart('side', 'leg', SP.side.leg);
+  P.blinkS = sPart('side', 'blink'); P.mouthS = sPart('side', 'mouth'); P.armS = sPart('side', 'arm', SP.side.arm);
+  P.upS = sUpper('side', [sPart('side', 'body'), P.blinkS, P.mouthS, P.armS]);
+  G.side = scene.add.container(0, 0, [P.legB, P.fillS, P.legF, P.upS]).setScale(-1, 1);
+  P.blink = {}; P.mouth = {};
+  for (const v in SV_WHOLE) {
+    const items = [sPart(v, 'body')];
+    if (SF[v + '-blink']) items.push(P.blink[v] = sPart(v, 'blink'));
+    if (SF[v + '-mouth']) items.push(P.mouth[v] = sPart(v, 'mouth'));
+    G[v] = scene.add.container(0, 0, items); if (v !== 'laugh') G[v].setScale(-1, 1);
+  }
+  for (const k in G) rig.add(G[k]);
+  const body = scene.add.container(0, 0, [rig]);
+  c.add([shadow, body]); c.bodyG = body; c.painted = true;
+  c.zp = { kind: 'sverkel', who: 'grandpa', P, G, rig, pose: 'stand', view: 'q', lx: null, ly: null, moveT: 0, mdx: 0, mdy: 0, spd: 0, ph: 0, t: Math.random() * 5, blinkAt: 0, blinkEnd: 0, armsUp: 0 };
+  c.setPose = p => { Object.assign(c.zp, { pose: p, lx: null, ly: null, moveT: 0 }); zShow(c); return c; };
+  c.setArmsUp = on => { c.zp.armsWant = on ? 1 : 0; return c; };
+  zShow(c); PAINTED.push(c);
+  return c;
+}
+function sUpdate(c, sec, now) {
+  const z = c.zp, P = z.P, R = REDUCED ? 0 : 1;
+  const dx = z.lx === null ? 0 : c.x - z.lx, dy = z.ly === null ? 0 : c.y - z.ly, d = Math.hypot(dx, dy); z.lx = c.x; z.ly = c.y;
+  if (d > 0.05 && d < 60) { z.moveT = 0.14; z.mdx = dx; z.mdy = dy; } else z.moveT -= sec;
+  const walking = !c.parentContainer && z.moveT > 0;
+  if (walking && z.pose !== 'stand') z.pose = 'stand';   // пошёл — значит, встал
+  if (now > z.blinkAt) { z.blinkEnd = now + 110; z.blinkAt = now + (Math.random() < 0.25 ? 280 : 2600 + Math.random() * 3500); }
+  const blink = now < z.blinkEnd, open = !$('sheet').hidden, line = open && dlg.lines && dlg.lines[dlg.i];
+  const talk = !!line && line[0] === 'grandpa' && !dlg.choice;
+  const laugh = talk && /^(Ха|Хе|Хо)[!,.\s-]|Ха-ха|Хе-хе|Хо-хо/.test(line[1]);
+  const convo = open && player && player.visible !== false && Math.hypot(player.x - c.x, player.y - c.y) < 420 &&
+    (dlg.choice ? dlg.who === 'grandpa' : (dlg.lines || []).some(l => l[0] === 'grandpa'));
+  let view;
+  if (z.pose === 'sit') view = 'sit';
+  else if (walking) view = Math.abs(z.mdy) > Math.abs(z.mdx) * 1.3 ? (z.mdy > 0 ? 'front' : 'back') : 'side';
+  else view = laugh ? 'laugh' : convo ? 'qfront' : 'q';
+  if (walking && view === 'side' && Math.abs(z.mdx) > 0.05) c.bodyG.scaleX = z.mdx > 0 ? 1 : -1;
+  if (!walking && convo && z.pose !== 'sit') c.bodyG.scaleX = player.x > c.x ? 1 : -1;   // в разговоре — к героине
+  if (z.shown !== view) { z.view = view; z.shown = view; for (const k in z.G) z.G[k].setVisible(k === view); }
+  const mouth = talk && Math.sin(z.t * 15) > -0.2;
+  if (SV_WHOLE[view]) {   // позы целиком: дыхание, моргание, рот
+    const g = z.G[view];
+    g.scaleY = 1 + 0.014 * Math.sin(z.t * 2 * Math.PI / 2.8) * R; g.y = view === 'laugh' ? -Math.abs(Math.sin(z.t * 9)) * 10 * R : 0;
+    if (P.blink[view]) P.blink[view].setVisible(blink && !(mouth && P.mouth[view]));
+    if (P.mouth[view]) P.mouth[view].setVisible(mouth);
+    return;
+  }
+  const amp = 0.85;   // стариковский шаг: короче и медленнее
+  if (walking) z.ph += sec * 2 * Math.PI / 0.85; else z.ph = 0;
+  const s = Math.sin(z.ph), cs = Math.cos(z.ph), bob = walking ? -Math.abs(s) * 10 * R : 0;
+  z.armsUp += ((z.armsWant || 0) - z.armsUp) * Math.min(1, sec * 4);
+  if (view === 'side') {
+    P.legF.setPosition(P.legF.bx - 18 * s * amp, P.legF.by - 12 * amp * Math.max(0, cs)); P.legF.angle = 7 * s * amp;
+    P.legB.setPosition(P.legB.bx - 10 + 18 * s * amp, P.legB.by - 12 * amp * Math.max(0, -cs)); P.legB.angle = -7 * s * amp;
+    P.fillS.y = P.fillS.by + bob; P.upS.y = P.upS.by + bob;
+    P.armS.angle = -18 * s * amp; P.blinkS.setVisible(blink && !mouth); P.mouthS.setVisible(mouth);
+  } else {
+    const F = view === 'front', up = F ? P.upF : P.upB, lL = F ? P.lLF : P.lLB, lR = F ? P.lRF : P.lRB, fl = F ? P.fillF : P.fillB;
+    lL.y = lL.by - Math.max(0, s) * 26 * amp; lR.y = lR.by - Math.max(0, -s) * 26 * amp;
+    fl.y = fl.by + bob; up.y = up.by + bob;
+    const sw = (F ? 12 : -12) * s * amp, up62 = 62 * z.armsUp;
+    (F ? P.aLF : P.aLB).angle = sw - up62; (F ? P.aRF : P.aRB).angle = sw + up62;
+    z.G[view].angle = walking ? 1.4 * s : 0;
+    if (F) { P.blinkF.setVisible(blink && !mouth); P.mouthF.setVisible(mouth); }
+  }
+}
 function zShow(c) {
   const z = c.zp, v = z.pose === 'stand' ? z.view : z.pose;
   for (const k in z.G) z.G[k].setVisible(k === v);
@@ -5065,6 +5169,7 @@ function updatePainted(dt) {
     if (!c.visible) continue;
     const z = c.zp, P = z.P; z.t += sec;
     if (z.kind === 'torgel') { tUpdate(c, sec, now); continue; }   // v322: рисованный Торгель
+    if (z.kind === 'sverkel') { sUpdate(c, sec, now); continue; }   // v323: рисованный Сверкель
     if (!z.blinkAt) { z.blinkAt = now + 1500 + Math.random() * 3000; z.peekAt = now + 2000 + Math.random() * 3000; }
     const dx = z.lx === null ? 0 : c.x - z.lx, dy = z.ly === null ? 0 : c.y - z.ly, d = Math.hypot(dx, dy); z.lx = c.x; z.ly = c.y;
     if (d > 0.05 && d < 60) { z.moveT = 0.14; z.mdx = dx; z.mdy = dy; } else z.moveT -= sec;
@@ -8184,6 +8289,7 @@ function festPlace() {   // все жители — в саду; ANCHORS пер�
     if (ANCHORS[id]) Object.assign(ANCHORS[id], { x, y });
   }
   if (torgelZzz) { torgelZzz.forEach(z => { scene.tweens.killTweensOf(z); z.destroy(); }); torgelZzz = null; }
+  if (grandpaChar && grandpaChar.setPose) grandpaChar.setPose('sit');   // v323: на празднике Сверкель сидит у стола
   festBuild();
   Object.assign(ANCHORS.festfire, state.day5.fest === 1 ? { x: FEST.fire.x, y: FEST.fire.y + 20 } : { x: -99999, y: -99999 });
 }
@@ -9350,6 +9456,7 @@ class FarmScene extends Phaser.Scene {
     this.load.image('fence', 'assets/fence/fence.png');
     this.load.image('zmeyAtlas', 'assets/chars/zmey.webp');
     this.load.image('torgelAtlas', 'assets/chars/torgel.webp');   // v322
+    this.load.image('sverkelAtlas', 'assets/chars/sverkel.webp');   // v323
     this.load.image('horseAtlas', 'assets/chars/horse.webp');
     for (const k of Object.keys(CRAG_SRC)) this.load.image('crag-' + k, 'assets/rocks/crag-' + k + '.webp');
     for (const k of new Set([...[...GARDEN, ...ROCK_SCENE, ...MEADOW].map(g => g[0]).filter(k => k.startsWith('g-')), 'g-pond', ...DECOR_KINDS.map(d => d[0])])) this.load.image(k, 'assets/garden/' + k.slice(2) + '.webp');
@@ -9435,7 +9542,7 @@ class FarmScene extends Phaser.Scene {
     placeOlmar();   // v212: в день 3, пока Ольмар «в походе», у курятника его нет
     Object.assign(thk, { char: null, follow: false }); placeThorkel();   // v213: Торкель
     // Змей: тёмные волнистые волосы, щетина, туника сливового цвета, серые штаны, высокие сапоги, меч на поясе
-    PAINTED.length = 0;   // после «Заново» старые рисованные персонажи уничтожены вместе со сценой
+    PAINTED.length = 0; PAINTED.push(grandpaChar);   // после «Заново» старые рисованные персонажи уничтожены вместе со сценой (v323: Сверкель создан выше — оставляем)
     const zmey = zmeyChar = makeChar(ZMEY_LOOK);   // v219: рисованный Змей
     zmeyLabel = nameLabel('Змей', 228, 510);
     placeZmey.napShadow = null;   // после «Заново» старая тень уничтожена вместе со сценой
