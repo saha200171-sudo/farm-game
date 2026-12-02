@@ -395,9 +395,9 @@ body.overview .hud, body.overview .stick-zone, body.overview .guide, body.overvi
 <script>
 // ===================== Общие настройки =====================
 const DPR = Math.min(window.devicePixelRatio || 1, 3);
-const GAME_VERSION = 319;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
+const GAME_VERSION = 320;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
 // v293: отпечатки файлов (tools/update_hashes.py) — картинки просим с ?h=отпечаток: новая версия докачивает только изменённые
-const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/zmey.webp":"32cff47a","assets/coop-ladder.webp":"2f29d75d","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/cowshed/L00.webp":"d77b1191","assets/cowshed/L01.webp":"3ca15287","assets/cowshed/L02.webp":"732e6024","assets/cowshed/L03.webp":"c7aba583","assets/cowshed/L04.webp":"462edff6","assets/cowshed/L05.webp":"1757df9f","assets/cowshed/L06.webp":"1757df9f","assets/cowshed/L07.webp":"18204b7b","assets/cowshed/L08.webp":"8e3696ae","assets/cowshed/L09.webp":"9113807b","assets/cowshed/L10.webp":"aaf94161","assets/cowshed/L11.webp":"cb26f7ff","assets/cowshed/L12.webp":"dc1ce424","assets/cowshed/L13.webp":"5484a595","assets/cowshed/L14.webp":"19d13975","assets/cowshed/L15.webp":"70c552d9","assets/cowshed/L16.webp":"117fad88","assets/cowshed/L17.webp":"5094a5c4","assets/cowshed/L18.webp":"5094a5c4","assets/cowshed/L19.webp":"5094a5c4","assets/cowshed/L20.webp":"8ad1f7f7","assets/cowshed/L21.webp":"008cc7d4","assets/cowshed/L26.webp":"643cbd05","assets/cowshed/L27.webp":"f463a894","assets/fence/fence.png":"482a4ab6","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"cfc050fe","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/evening.mp3":"8bdc2ab9","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign.webp":"cfa0cd37","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/river-0.webp":"906e734e","assets/river/river-1.webp":"b8b268e1","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"b0ab36be","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/river/water.webp":"2caa0be4","assets/rocks/crag-a1.webp":"5004a480","assets/rocks/crag-a2.webp":"7d3da2f5","assets/rocks/crag-a3.webp":"577b8f93","assets/rocks/crag-a4.webp":"40b6e632","assets/rocks/crag-a5.webp":"a2bf17ec","assets/rocks/crag-a6.webp":"45d61844","assets/rocks/crag-b1.webp":"b0a55520","assets/rocks/crag-b2.webp":"636ed38e","assets/rocks/crag-b3.webp":"6257df6c","assets/rocks/crag-b4.webp":"62122a9c","assets/rocks/crag-b5.webp":"1d5b2d7e","assets/rocks/crag-b6.webp":"369d62bc","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","icons/apple-touch-icon.png":"a1d54b7f","icons/icon-192.png":"ed5e3cfd","icons/icon-512.png":"83cfad1a","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"fdccc92a"}; // @@HASHES@@
+const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/zmey.webp":"32cff47a","assets/coop-ladder.webp":"2f29d75d","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/cowshed/L00.webp":"d77b1191","assets/cowshed/L01.webp":"3ca15287","assets/cowshed/L02.webp":"732e6024","assets/cowshed/L03.webp":"c7aba583","assets/cowshed/L04.webp":"462edff6","assets/cowshed/L05.webp":"1757df9f","assets/cowshed/L06.webp":"1757df9f","assets/cowshed/L07.webp":"18204b7b","assets/cowshed/L08.webp":"8e3696ae","assets/cowshed/L09.webp":"9113807b","assets/cowshed/L10.webp":"aaf94161","assets/cowshed/L11.webp":"cb26f7ff","assets/cowshed/L12.webp":"dc1ce424","assets/cowshed/L13.webp":"5484a595","assets/cowshed/L14.webp":"19d13975","assets/cowshed/L15.webp":"70c552d9","assets/cowshed/L16.webp":"117fad88","assets/cowshed/L17.webp":"5094a5c4","assets/cowshed/L18.webp":"5094a5c4","assets/cowshed/L19.webp":"5094a5c4","assets/cowshed/L20.webp":"8ad1f7f7","assets/cowshed/L21.webp":"008cc7d4","assets/cowshed/L26.webp":"643cbd05","assets/cowshed/L27.webp":"f463a894","assets/fence/fence.png":"482a4ab6","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-2.webp":"1c3097dd","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"cfc050fe","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/evening.mp3":"8bdc2ab9","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign.webp":"cfa0cd37","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/river-0.webp":"906e734e","assets/river/river-1.webp":"b8b268e1","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"b0ab36be","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/river/water.webp":"2caa0be4","assets/rocks/crag-a1.webp":"5004a480","assets/rocks/crag-a2.webp":"7d3da2f5","assets/rocks/crag-a3.webp":"577b8f93","assets/rocks/crag-a4.webp":"40b6e632","assets/rocks/crag-a5.webp":"a2bf17ec","assets/rocks/crag-a6.webp":"45d61844","assets/rocks/crag-b1.webp":"b0a55520","assets/rocks/crag-b2.webp":"636ed38e","assets/rocks/crag-b3.webp":"6257df6c","assets/rocks/crag-b4.webp":"62122a9c","assets/rocks/crag-b5.webp":"1d5b2d7e","assets/rocks/crag-b6.webp":"369d62bc","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","icons/apple-touch-icon.png":"a1d54b7f","icons/icon-192.png":"ed5e3cfd","icons/icon-512.png":"83cfad1a","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"fdccc92a"}; // @@HASHES@@
 const A = p => p + '?h=' + (ASSET_HASH[p] || GAME_VERSION);
 // Слои земли (трава, дорожки, поля, тени) — глубже любых персонажей и деревьев, даже с отрицательной y
 const GROUND = -5000;
@@ -651,7 +651,7 @@ function updateHud() {
   $('questText').textContent = hunt.active ? 'Проберись домой — не попадись Торгелю'
     : state.time.day === 5 && state.day5.stage >= 7 ? (state.day5.stage === 7 ? 'Отдай ракушку тому, кого позовёшь с собой в Винланд' : `${(SHELL_WHO[state.day5.mate] || ['Попутчик'])[0]} плывёт с тобой. Пора домой спать — на рассвете в путь`)
     : state.time.day === 5 && state.day5.fest === 1 && state.day5.stage === 6 ? 'Праздник! Поговори с гостями — а когда будешь готова, подойди к костру: хоровод'
-    : state.time.day === 5 && state.day5.fest === 2 && state.day5.stage === 6 ? 'Праздник урожая в саду Арнхейнд'
+    : state.time.day === 5 && state.day5.fest === 2 && state.day5.stage === 6 ? 'Праздник урожая на поляне у реки'
     : state.time.day === 5 && state.day5.stage === 6 && state.day5.ff === 1 ? 'Сходи к Арнхейнд в сад — она поможет со светлячками для праздника'
     : state.time.day >= 5 ? (state.time.phase === 'evening' ? 'Вечереет — пора домой' : (state.time.day === 5 ? (berryText() || (D5_TEXT || [])[state.day5.stage] || 'Задания пятого дня — скоро (подготовка к празднику)') : (state.day6 && state.day6.stage === 1 ? 'Иди к мосткам — Лейф ждёт' : state.day6 && state.day6.stage >= 3 ? 'Конец истории — можно гулять по ферме' : 'Рассвет')))
     : TK > 0 && TK < 6 ? ['', 'С реки доносится громовой хохот — сходи посмотреть', 'Отведи Торкеля к дому Кетиля', 'Состязание: бросок камня с Торкелем', 'Поговори с Торкелем', 'Отведи Торкеля на пастбище к Эйнару'][TK]
@@ -6373,7 +6373,25 @@ function inForest(x, y) {
   for (const [sx, sy, sw, sh] of FOREST_TRUNKS) if (x > sx - 10 && x < sx + sw + 10 && y > sy - 10 && y < sy + sh + 10) return true;
   return false;
 }
+// v320: поляна у реки между стоянкой Лейфа и лесом — место праздника (раскладка — Figma, вкладка «Праздник»)
+const MEADOW = [   // [картинка, x, y (левый верх), ширина, высота, глубина, вид: t — дерево (с тенью), o — предмет, f — плоско на земле]
+  ['f-8b_bank-6', 1196, -1119, 88, 57, 0, 'f'], ['f-8b_bank-6', 1352, -1318, 119, 77, 0, 'f'], ['g-pebbles-b', 1322, -1062, 30, 20, 0, 'f'],
+  ['f-8a_bank-6', 2118, -1584, 72, 51, 0, 'f'], ['g-pebbles-a', 2160, -1543, 27, 20, 0, 'f'], ['f-8b_bank-2', 2505, -1084, 33, 21, 0, 'f'],
+  ['s1-grove-1', 1631, -1297, 263, 251, -1046, 't'], ['s2-branchy-2', 2229, -1337, 276, 274, -1063, 't'],
+  ['g-rock-moss-flowers', 1423, -1344, 143, 105, -1239, 'o'], ['g-rock-poppies-a', 1410, -1291, 103, 75, -1216, 'o'], ['g-rock-long', 1369, -1279, 93, 58, -1221, 'o'],
+  ['g-rock-flat-daisies', 1657, -1384, 71, 40, -1344, 'o'], ['g-rock-flat-daisies', 1171, -1087, 88, 50, -1037, 'o'], ['g-rock-poppies-a', 1236, -1107, 96, 70, -1037, 'o'],
+  ['f-6b_boulder-5', 2575, -1099, 31, 27, -1072, 'o'], ['f-6b_boulder-1', 1595, -1088, 62, 42, -1046, 'o'], ['f-6b_boulder-1', 2386, -1112, 73, 47, -1065, 'o'],
+  ['f-6a_boulder-1', 2339, -1106, 86, 57, -1049, 'o'], ['f-6b_boulder-4', 2095, -1548, 65, 36, -1512, 'o'],
+];
+function drawMeadow() {
+  MEADOW.forEach(([key, x, y, w, h, d, kind], z) => {
+    if (!scene.textures.exists(key)) return;
+    scene.add.image(x, y, key).setOrigin(0, 0).setDisplaySize(w, h).setDepth(kind === 'f' ? GROUND - 7 + z * 0.001 : d);
+    if (kind === 't') scene.add.image(x + w / 2, y + h * 0.95, 'plantShadow').setDisplaySize(w * 0.8, w * 0.28).setDepth(GROUND - 8);
+  });
+}
 function drawForest() {
+  drawMeadow();
   FOREST.forEach(([key, x, y, w, h, d, kind], z) => {
     scene.add.image(x, y, key).setOrigin(0, 0).setDisplaySize(w, h).setDepth(kind === 'f' ? GROUND - 7 + z * 0.001 : d);
     if (kind === 't') scene.add.image(x + w / 2, y + h * 0.95, 'plantShadow').setDisplaySize(w * 0.8, w * 0.28).setDepth(GROUND - 8);
@@ -6387,7 +6405,7 @@ function drawForest() {
   buildingShadow(3840, -612, ww, wh);
   scene.add.image(3840, -612, 'prop-well').setOrigin(0.5, 1).setDisplaySize(ww, wh).setDepth(-612);
 }
-const FOREST_FILES = [...new Set([...FOREST, ...FOREST_EXTRA].map(r => r[0]).filter(k => k.startsWith('f-')))];
+const FOREST_FILES = [...new Set([...FOREST, ...FOREST_EXTRA, ...MEADOW].map(r => r[0]).filter(k => k.startsWith('f-')))];
 const seaShoreY = x => -1255 + 20 * Math.sin(x / 150) + 10 * Math.sin(x / 53 + 2);   // (старое море — больше не рисуется)
 const SEA_PIER = { x: 588, w: 50, top: -1540 };
 function onSeaPier(x, y) { return Math.abs(x - SEA_PIER.x) < SEA_PIER.w / 2 && y > SEA_PIER.top + 6 && y < seaShoreY(x) + 40; }
@@ -7383,7 +7401,7 @@ function day5Grandpa() {
     ['grandpa', 'Ого, целая коробка! И ключ раздобыла? Неужто Торгель отдал сам?'],
     ['hero', 'Пришлось с ним потренироваться…'],
     ['grandpa', 'Ха! Тогда понятно, откуда шишка на лбу. Молодец, внучка.'],
-    ['grandpa', 'Праздник будет в саду у Арнхейнд, у статуи. Развешивать вдвоём сподручнее — она обещала помочь. Неси коробку к ней!'],
+    ['grandpa', 'Праздник будет на большой поляне у реки, за полем. Развешивать вдвоём сподручнее — Арнхейнд обещала помочь. Неси коробку к ней в сад!'],
   ], () => { state.day5.deco = 1; progress(); toast('Новое задание: отнеси украшения Арнхейнд в сад'); });
   if (d === 5 && state.day5.deco < 3) return showDialog([['grandpa', 'Арнхейнд ждёт тебя в саду — развешивайте украшения!']]);
   if (d === 5 && b === 2) return showDialog([['grandpa', 'Черника? Неси Арнхейнд — она с мёдом ждёт.']]);
@@ -7657,7 +7675,7 @@ function startFireflies(onDone) {
   openModal(`<div class="card mg chop"><div class="badge">Украшаем двор</div><h2>Светлячки к плошкам</h2>
     <canvas id="ffCv" width="300" height="380" style="touch-action:none"></canvas>
     <div class="chop-msg" id="ffMsg">Веди пальцем — светлячки полетят за ним. Приведи их к плошкам с мёдом!</div>
-    <div class="mg-stats"><span>Сумерки в саду</span><span id="ffN">У плошек: 0 из ${FF.n}</span></div></div>`);
+    <div class="mg-stats"><span>Сумерки у реки</span><span id="ffN">У плошек: 0 из ${FF.n}</span></div></div>`);
   const cv = $('ffCv'), ctx = cv.getContext('2d');
   const S = { flies: [], f: null, last: 0, t: 0, done: false, raf: 0, n: 0 };
   window.__ff = S;
@@ -7717,12 +7735,12 @@ function startFireflies(onDone) {
 function ffIro() {   // Арнхейнд даёт плошки с мёдом и цветами → сумерки во дворе Кетиля → мини-игра → праздник
   showDialog([   // ЗАГЛУШКА: реплики — черновик
     ['iro', 'Угощение готово, венки висят. А теперь — светлячки! Они обожают цветы и сладкое.'],
-    ['iro', 'Вот — плошки, мёд и цветы. Расставим их по саду, а как стемнеет — помоги светлячкам найти дорогу.'],
+    ['iro', 'Вот — плошки, мёд и цветы. Расставим их по поляне, а как стемнеет — помоги светлячкам найти дорогу.'],
     ['hero', 'А ловить их не надо?'],
     ['iro', 'Зачем ловить? Позови — сами прилетят. Ну… почти сами.'],
   ], () => {
     const fade = $('fade'), text = $('fadeText'); ui.open = true; stopWalking();
-    text.textContent = 'Сумерки. По саду Арнхейнд расставлены плошки с мёдом и цветами…'; text.style.opacity = ''; fade.classList.add('show');
+    text.textContent = 'Сумерки. По поляне у реки расставлены плошки с мёдом и цветами…'; text.style.opacity = ''; fade.classList.add('show');
     setTimeout(() => {
       state.time.phase = 'evening'; progress(); applyTime(true);
       fade.classList.remove('show');
@@ -7733,12 +7751,15 @@ function ffIro() {   // Арнхейнд даёт плошки с мёдом и 
 // ===================== День 5 (v315): украшаем сад Арнхейнд — гирлянды и расписные щиты =====================
 // Праздник — в саду Арнхейнд. Героиня встаёт на метку и жмёт «Украсить». Гирлянда (верёвка с листьями рябины и клёна, ягодами и цветами)
 // разворачивается между двумя высокими предметами; Арнхейнд держит другой конец. Щиты вешаются на забор. Проиграть нельзя. Рисовано кодом.
-const DECO = [   // kind, точки гирлянды / щита, где стоит героиня, куда встаёт Арнхейнд, реплика
-  { kind: 'garland', a: [1578, 570], b: [1782, 572], stand: [1600, 702], ar: [1760, 706], say: 'Над статуей! Чуть левее… Вот! Красота.' },
-  { kind: 'garland', a: [1033, 452], b: [1131, 452], stand: [1060, 540], ar: [1110, 540], say: 'Над калиткой — чтобы гостей встречала!' },
-  { kind: 'garland', a: [792, 944], b: [1154, 946], stand: [980, 912], ar: [1150, 912], say: 'Вдоль забора — пусть весь сад будет нарядным.' },
-  { kind: 'shield', a: [1748, 944], stand: [1748, 912], say: 'Красный с белым — как паруса Лейфа!' },
-  { kind: 'shield', a: [981, 458], stand: [980, 526], say: 'А этот — с солнцем. Торкель будет завидовать.' },
+const FENCE_G = [819, 910, 1001, 1096, 1191, 1279, 1646, 1737, 1828, 1919, 2201, 2292, 2383, 2474, 2565, 2656].map(x => [[x, -1037], [x + 75, -1037]]);
+const DECO = [   // v320: поляна у реки. segs — отрезки гирлянды; stand — где стоит героиня; ar — куда встаёт Арнхейнд
+  { kind: 'garland', segs: [[[1164, -1333], [1257, -1419]], [[1257, -1419], [1407, -1419]], [[1407, -1419], [1486, -1340]]], stand: [1330, -1212], ar: [1480, -1222], say: 'На старом дубе — как бусы! Красота.' },
+  { kind: 'garland', segs: [[[2387, -1227], [2538, -1227]]], stand: [2420, -1138], ar: [2532, -1138], say: 'Между деревьями — будто арка!' },
+  { kind: 'garland', segs: [[[2030, -1672], [2306, -1672]]], stand: [2120, -1560], ar: [2290, -1560], say: 'Над столами — пусть все видят!' },
+  { kind: 'garland', segs: FENCE_G, sag: 0.32, stand: [1100, -1074], ar: [2480, -1074], say: 'Вдоль всего забора! Издалека видно — праздник.' },
+  { kind: 'shield', a: [1410, -1025], stand: [1410, -1070], say: 'Красный с белым — как паруса Лейфа!' },
+  { kind: 'shield', a: [1501, -1025], stand: [1501, -1070], say: 'А этот — с солнцем. Торкель будет завидовать.' },
+  { kind: 'shield', a: [1595, -1025], stand: [1595, -1070], say: 'Три щита в ряд — как на корабле!' },
 ];
 DECO.forEach((d, i) => { ANCHORS['deco' + i] = { x: -99999, y: -99999, reach: 70, mark: -90 }; });
 const deco = { g: [] };
@@ -7748,10 +7769,11 @@ function placeDecoMarks() {
   DECO.forEach((d, i) => Object.assign(ANCHORS['deco' + i], on && !done[i] ? { x: d.stand[0], y: d.stand[1] } : { x: -99999, y: -99999 }));
   DECO.forEach((d, i) => { if (done[i] && !deco.g[i]) drawDeco(i, 1); });
 }
-function garlandPt(d, t) { const [x1, y1] = d.a, [x2, y2] = d.b, sag = Math.hypot(x2 - x1, y2 - y1) * 0.14 + 10; return [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t + sag * 4 * t * (1 - t)]; }
+function segPt(a, b, t, k) { const [x1, y1] = a, [x2, y2] = b, sag = Math.hypot(x2 - x1, y2 - y1) * (k || 0.14) + (k ? 0 : 10); return [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t + sag * 4 * t * (1 - t)]; }
+function garlandPt(d, t) { const sg = d.segs[Math.min(d.segs.length - 1, Math.floor(t * d.segs.length))], f = t * d.segs.length - Math.min(d.segs.length - 1, Math.floor(t * d.segs.length)); return segPt(sg[0], sg[1], f, d.sag); }
 function drawDeco(i, k) {   // k — сколько гирлянды уже развернулось (0…1)
   const d = DECO[i];
-  let g = deco.g[i]; if (!g) { g = deco.g[i] = scene.add.graphics(); g.setDepth(d.kind === 'shield' ? d.a[1] + 4 : Math.max(d.stand[1], d.ar ? d.ar[1] : 0) + 120);   /* гирлянда висит высоко — поверх стволов, к которым привязана */ }
+  let g = deco.g[i]; if (!g) { g = deco.g[i] = scene.add.graphics(); g.setDepth(d.kind === 'shield' ? d.a[1] + 4 : d.segs.length > 4 ? -990 : Math.max(d.stand[1], d.ar ? d.ar[1] : 0) + 120);   /* гирлянда висит высоко — поверх стволов, к которым привязана */ }
   g.clear();
   if (d.kind === 'shield') {
     const [x, y] = d.a, s = 0.4 + 0.6 * k, r = 22 * s, red = i % 2 === 1;
@@ -7762,24 +7784,29 @@ function drawDeco(i, k) {   // k — сколько гирлянды уже ра
     g.fillStyle(0xBFC3C6, 1).fillCircle(x, y, 4 * s);
     return;
   }
-  const L = Math.hypot(d.b[0] - d.a[0], d.b[1] - d.a[1]), N = Math.max(6, Math.round(L / 18)), M = Math.round(N * k), z = 1.6;
-  g.lineStyle(3, 0x6B4A2C, 1).beginPath(); const p0 = garlandPt(d, 0); g.moveTo(p0[0], p0[1]);
-  for (let j = 1; j <= M; j++) { const p = garlandPt(d, j / N); g.lineTo(p[0], p[1]); }
-  g.strokePath();
-  for (let j = 0; j <= M; j++) {
-    const [x, y] = garlandPt(d, j / N), kind = j % 4;
-    if (kind === 0) g.fillStyle(0xD9682E, 1).fillTriangle(x - 5 * z, y, x + 5 * z, y, x, y + 11 * z);
-    else if (kind === 1) { g.fillStyle(0xC93A2A, 1).fillCircle(x - 3 * z, y + 4 * z, 2.6 * z).fillCircle(x + 2 * z, y + 5 * z, 2.6 * z).fillCircle(x, y + 8 * z, 2.6 * z); }
-    else if (kind === 2) g.fillStyle(0xB8452A, 1).fillTriangle(x - 4 * z, y, x + 4 * z, y, x, y + 10 * z);
-    else { g.fillStyle(0xF2F0E6, 1); for (let a = 0; a < 6.28; a += 1.256) g.fillCircle(x + Math.cos(a) * 3 * z, y + 4 * z + Math.sin(a) * 3 * z, 2 * z); g.fillStyle(0xE8C850, 1).fillCircle(x, y + 4 * z, 1.8 * z); }
-  }
-  for (const p of [d.a, d.b]) g.fillStyle(0x6B4A2C, 1).fillCircle(p[0], p[1], 3);   // узелки на концах
+  const n = d.segs.length, z = d.segs.length > 4 ? 1.1 : 1.6;
+  d.segs.forEach(([a, b], si) => {
+    const kk = Math.max(0, Math.min(1, k * n - si)); if (kk <= 0) return;
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]), N = Math.max(4, Math.round(L / 18)), M = Math.round(N * kk);
+    g.lineStyle(3, 0x6B4A2C, 1).beginPath(); const p0 = segPt(a, b, 0, d.sag); g.moveTo(p0[0], p0[1]);
+    for (let j = 1; j <= M; j++) { const p = segPt(a, b, j / N, d.sag); g.lineTo(p[0], p[1]); }
+    g.strokePath();
+    for (let j = 0; j <= M; j++) {
+      const [x, y] = segPt(a, b, j / N, d.sag), kind = (j + si) % 4;
+      if (kind === 0) g.fillStyle(0xD9682E, 1).fillTriangle(x - 5 * z, y, x + 5 * z, y, x, y + 11 * z);
+      else if (kind === 1) { g.fillStyle(0xC93A2A, 1).fillCircle(x - 3 * z, y + 4 * z, 2.6 * z).fillCircle(x + 2 * z, y + 5 * z, 2.6 * z).fillCircle(x, y + 8 * z, 2.6 * z); }
+      else if (kind === 2) g.fillStyle(0xB8452A, 1).fillTriangle(x - 4 * z, y, x + 4 * z, y, x, y + 10 * z);
+      else { g.fillStyle(0xF2F0E6, 1); for (let a2 = 0; a2 < 6.28; a2 += 1.256) g.fillCircle(x + Math.cos(a2) * 3 * z, y + 4 * z + Math.sin(a2) * 3 * z, 2 * z); g.fillStyle(0xE8C850, 1).fillCircle(x, y + 4 * z, 1.8 * z); }
+    }
+    for (const p of [a, b]) g.fillStyle(0x6B4A2C, 1).fillCircle(p[0], p[1], 3);
+  });
 }
 function decoStart() {   // Арнхейнд в саду: развешиваем вдвоём
   showDialog([   // ЗАГЛУШКА: реплики — черновик
     ['iro', 'Ой, целая коробка! Гирлянды из листьев, ягоды рябины… и щиты расписные! Сверкель говорил, ты придёшь.'],
-    ['iro', 'Праздник будет здесь, у статуи. Давай так: ты встаёшь у одного конца — я держу другой. А щиты повесим на забор.'],
-  ], () => { state.day5.deco = 2; state.day5.decoDone = state.day5.decoDone || []; progress(); placeDecoMarks(); toast('Встань у метки и нажми «Украсить»', 'info'); });
+    ['iro', 'Праздник будет на большой поляне у реки, за полем — там места на всех хватит. Бежим туда!'],
+    ['iro', 'Ты встаёшь у одного конца гирлянды — я держу другой. А щиты повесим на забор.'],
+  ], () => { if (arnheidChar) { arnheidChar.setPosition(1460, -1160).setDepth(-1160); if (arnheidLabel) arnheidLabel.setPosition(1460, -1252); } state.day5.deco = 2; state.day5.decoDone = state.day5.decoDone || []; progress(); placeDecoMarks(); toast('Встань у метки и нажми «Украсить»', 'info'); });
 }
 function decoAct(i) {
   const d = DECO[i], A = arnheidChar; ui.open = true; stopWalking();
@@ -7797,7 +7824,7 @@ function decoAct(i) {
     A.bodyG.scaleX = d.ar[0] < A.x ? -1 : 1;
     scene.tweens.add({ targets: A, x: d.ar[0], y: d.ar[1], duration: Math.min(2600, 300 + Math.hypot(A.x - d.ar[0], A.y - d.ar[1]) * 3), ease: 'Sine.easeInOut',
       onUpdate: () => { A.setDepth(A.y); if (arnheidLabel) arnheidLabel.setPosition(A.x, A.y - 92); A.bodyG.y = REDUCED ? 0 : -Math.abs(Math.sin(scene.time.now / 90)) * 3; },
-      onComplete: () => { A.bodyG.y = 0; A.bodyG.scaleX = d.a[0] < A.x ? -1 : 1; unroll(); } });
+      onComplete: () => { A.bodyG.y = 0; A.bodyG.scaleX = d.stand[0] < A.x ? -1 : 1; unroll(); } });
   } else unroll();
 }
 function berriesToArnheid() {   // v315: черника — Арнхейнд (готовка в доме Сверкеля — позже; пока сразу светлячки)
@@ -7907,7 +7934,7 @@ function skirDone() {
     showDialog([   // ЗАГЛУШКА: реплики — черновик
       ['iro', 'Ммм, пахнет-то как! А у меня — лепёшки, прямо с горячего камня. Попробуй — пока никто не видит.'],
       ['hero', 'Вкусно! Хрустящие…'],
-      ['iro', 'Угощение готово! Осталось последнее — венки из колосьев. Колосья — у Торфинна в поле.'],
+      ['iro', 'Угощение готово! Отнесём его на поляну. Осталось последнее — венки из колосьев. Колосья — у Торфинна в поле.'],
     ], () => {
       state.day5.skir = 2; state.day5.wr = 1; progress();   // v317: дальше — венки
       leaveHouse(); toast('Новое задание: попроси у Торфинна колосья для венков');
@@ -7919,10 +7946,10 @@ function skirDone() {
 // Торфинн учит плести «косичку»: смахивать пальцем влево и вправо по очереди. Три венка: васильки, рябина, маки.
 // Вешаем в саду Арнхейнд: на статую (на голову), на калитку (под гирляндой), на дуб (в середину гирлянды над статуей). Проиграть нельзя.
 const WR_TRIM = [['васильки', 0x4E6FD0, 0x8EA8F0], ['рябина', 0xC93A2A, 0xE06A4A], ['маки', 0xD8342A, 0x2A1A14]];
-const WREATHS = [   // где висит (центр венка), где стоит героиня, какой венок
-  { name: 'статую', at: () => [D4.ped.x, D4.ped.y - 104], stand: [D4.ped.x - 40, D4.ped.y + 50], trim: 0, r: 9 },
-  { name: 'калитку', at: () => garlandPt(DECO[1], 0.5).map((v, k) => v + (k ? 22 : 0)), stand: [1084, 546], trim: 1, r: 17 },
-  { name: 'дуб', at: () => garlandPt(DECO[0], 0.5).map((v, k) => v + (k ? 24 : 0)), stand: [1680, 708], trim: 2, r: 19 },
+const WREATHS = [   // v320: поляна у реки — центр венка, где стоит героиня, отделка
+  { name: 'старый дуб', at: () => [1328, -1321], stand: [1330, -1212], trim: 0, r: 15 },
+  { name: 'дерево у забора', at: () => [1775, -1112], stand: [1700, -1072], trim: 1, r: 13 },
+  { name: 'дерево над столами', at: () => [2006, -1672], stand: [2010, -1580], trim: 2, r: 17 },
 ];
 WREATHS.forEach((w, i) => { ANCHORS['wr' + i] = { x: -99999, y: -99999, reach: 70, mark: -100 }; });
 const wr = { g: [] };
@@ -7941,7 +7968,7 @@ function wreathGfx(g, x, y, r, trim, k) {   // венок: кольцо из к�
 }
 function drawWreath(i, k) {
   const w = WREATHS[i], [x, y] = w.at();
-  let g = wr.g[i]; if (!g) { g = wr.g[i] = scene.add.graphics(); g.setDepth(i === 0 ? D4.ped.y + 1 : Math.max(...(i === 1 ? [DECO[1].stand[1]] : [DECO[0].stand[1], DECO[0].ar[1]])) + 121); }
+  let g = wr.g[i]; if (!g) { g = wr.g[i] = scene.add.graphics(); g.setDepth(w.stand[1] + 6); }
   g.clear(); wreathGfx(g, x, y, w.r, w.trim, k);
 }
 function wrThorfinn() {   // Торфинн: последний сноп → плетём три венка
@@ -7952,8 +7979,8 @@ function wrThorfinn() {   // Торфинн: последний сноп → п�
     ['thorfinn', 'Плетём косичкой: левый пучок — через середину, потом правый. По очереди. Давай покажу.'],
   ], () => startWeave(() => {
     state.day5.wr = 2; state.day5.wrDone = []; progress(); placeWreathMarks();
-    showDialog([['thorfinn', 'Три венка — и все разные. Неси в сад: на статую, на калитку и на дуб над праздником.']],
-      () => toast('Повесь венки в саду Арнхейнд: на статую, на калитку и на дуб', 'info'));
+    showDialog([['thorfinn', 'Три венка — и все разные. Неси на поляну у реки: на старый дуб, на молодое дерево у забора и на дерево над столами.']],
+      () => toast('Повесь венки на поляне у реки', 'info'));
   }));
 }
 function startWeave(onDone) {
@@ -8017,8 +8044,8 @@ function wrAct(i) {
   scene.tweens.add({ targets: o, k: 1, duration: REDUCED ? 10 : 600, ease: 'Back.easeOut', onUpdate: () => drawWreath(i, o.k), onComplete: () => {
     ui.open = false; state.day5.wrDone[i] = true; progress(); placeWreathMarks();
     const n = state.day5.wrDone.filter(Boolean).length;
-    const say = i === 0 ? [['iro', 'Венок — на голову… Теперь она настоящая королева урожая. Эйнару понравится.']]
-      : i === 1 ? [['thought', 'Венок с рябиной — прямо под гирляндой. Гостей встречает!']] : [['thought', 'Над праздником — венок с маками. Красиво!']];
+    const say = i === 0 ? [['thought', 'Венок с васильками — на старый дуб. Пусть стоит ещё сто лет!']]
+      : i === 1 ? [['thought', 'Венок с рябиной — на молодое дерево у забора. Гостей встречает!']] : [['thought', 'Над столами — венок с маками. Красиво!']];
     showDialog(say, () => { if (n < WREATHS.length) return toast(`Венков повешено: ${n} из ${WREATHS.length}`, 'info'); wrAllDone(); });
   } });
 }
@@ -8031,11 +8058,12 @@ function wrAllDone() {
 // у костра «Хоровод» (ритм-игра) → светлячки взлетают от плошек → Лейф: «На рассвете отчаливаю» → ракушка (кандидаты рядом).
 // ЗАГЛУШКИ: стол и костёр — рисованы кодом; реплики — черновик.
 let grandpaChar = null, grandpaLab = null;
-const FEST = { table: { x: 1610, y: 772 }, fire: { x: 1362, y: 784 }, hero: { x: 1600, y: 818 } };   // поляна между прудом и статуей (ниже и над прудом — кроны деревьев)
+const FEST = { tables: [{ x: 2306, y: -1414 }, { x: 2306, y: -1240 }], tw: 324, fire: { x: 1946, y: -1316 }, hero: { x: 2080, y: -1178 } };   // v320: поляна у реки (Figma «Праздник»)
+FEST.table = FEST.tables[0];
 const FEST_POS = {   // [x, y, взгляд, отступ подписи]
-  grandpa: [1530, 730, 1, -78], ketil: [1602, 746, 1, -92], iro: [1672, 730, -1, -92], nanamin: [1746, 734, -1, -78],
-  zmey: [1792, 806, -1, -78], kale: [1428, 816, -1, -92], thorkel: [1318, 850, 1, -118], thorfinn: [1524, 822, -1, -78],
-  torgel: [1232, 764, 1, -94], klara: [1462, 758, -1, -78],
+  grandpa: [2190, -1470, 1, -78], ketil: [2272, -1474, 1, -92], iro: [2352, -1470, -1, -92], nanamin: [2432, -1466, -1, -78],
+  klara: [2196, -1296, 1, -78], thorfinn: [2300, -1294, -1, -78], zmey: [2420, -1292, -1, -78],
+  kale: [1806, -1318, 1, -92], thorkel: [1880, -1240, 1, -118], torgel: [2014, -1240, -1, -94],
 };
 ANCHORS.festfire = { x: -99999, y: -99999, reach: 62, mark: -80 };
 const festOn = () => state.time.day === 5 && (state.day5.fest || 0) >= 1;
@@ -8052,7 +8080,7 @@ function festPlace() {   // все жители — в саду; ANCHORS пер�
   thor.mode = 'idle';
   for (const [id, [c, lab]] of Object.entries(festChars())) {
     if (!c) continue; const [x, y, f, ly] = FEST_POS[id];
-    scene.tweens.killTweensOf(c); c.setPosition(x, y).setDepth(y).setVisible(true).setAlpha(1); if (c.bodyG) { c.bodyG.scaleX = f; c.bodyG.angle = 0; c.bodyG.y = 0; }
+    scene.tweens.killTweensOf(c); c.setPosition(x, y).setDepth(y > -1300 && y < -1280 ? -999 : y).setVisible(true).setAlpha(1); if (c.bodyG) { c.bodyG.scaleX = f; c.bodyG.angle = 0; c.bodyG.y = 0; }   /* за вторым столом — поверх кроны молодого дерева, как и сам стол */
     if (lab) lab.setPosition(x, y + ly).setVisible(true);
     if (ANCHORS[id]) Object.assign(ANCHORS[id], { x, y });
   }
@@ -8062,18 +8090,20 @@ function festPlace() {   // все жители — в саду; ANCHORS пер�
 }
 function festBuild() {   // длинный стол с угощением и костёр (схематично)
   if (fest.g) return;
-  const g = fest.g = scene.add.graphics(), { x, y } = FEST.table, w = 220;
-  g.setDepth(y);
-  g.fillStyle(0x1d2a12, 0.25).fillEllipse(x, y + 4, w + 30, 22);
-  g.fillStyle(0x5A3A20, 1).fillRect(x - w / 2 + 8, y - 30, 8, 30).fillRect(x + w / 2 - 16, y - 30, 8, 30);   // ножки
-  g.fillStyle(0x8A5E34, 1).fillRect(x - w / 2, y - 44, w, 18).fillStyle(0x6E4A2C, 1).fillRect(x - w / 2, y - 28, w, 4);   // столешница
-  g.fillStyle(0xEFE6D0, 1).fillRect(x - w / 2 + 20, y - 46, w - 40, 6);   // полотняная дорожка
-  const top = y - 50;
-  g.fillStyle(0x7A5230, 1).fillEllipse(x - 70, top, 34, 14).fillStyle(0xF4F1E8, 1).fillEllipse(x - 70, top - 3, 26, 9).fillStyle(0x5B3A8A, 0.7).fillEllipse(x - 72, top - 3, 12, 4);   // скир
-  g.fillStyle(0x7A5230, 1).fillEllipse(x + 60, top, 34, 14).fillStyle(0xF4F1E8, 1).fillEllipse(x + 60, top - 3, 26, 9).fillStyle(0xE8A828, 0.8).fillEllipse(x + 60, top - 4, 12, 4);
-  g.fillStyle(0xC99A5A, 1).fillCircle(x - 22, top - 2, 9).fillCircle(x - 8, top - 4, 9).fillStyle(0xB8874A, 1).fillCircle(x - 15, top - 8, 8);   // лепёшки
-  g.fillStyle(0x9AA4AA, 1).fillEllipse(x + 18, top - 2, 30, 9).fillTriangle(x + 32, top - 2, x + 40, top - 8, x + 40, top + 4);   // рыба
-  g.fillStyle(0xA8723C, 1).fillRect(x + 88, top - 18, 12, 18).fillStyle(0x8A5A2C, 1).fillRect(x + 86, top - 20, 16, 4);   // кувшин
+  const g = fest.g = scene.add.graphics(), w = FEST.tw;
+  g.setDepth(-1000);   // столы — поверх кроны молодого дерева у второго стола (как в макете)
+  FEST.tables.forEach(({ x, y }, ti) => {
+    const t2 = scene.add.graphics(); t2.setDepth(ti ? -1000 : y);
+    t2.fillStyle(0x1d2a12, 0.25).fillEllipse(x, y + 4, w + 30, 22);
+    t2.fillStyle(0x5A3A20, 1).fillRect(x - w / 2 + 8, y - 30, 8, 30).fillRect(x + w / 2 - 16, y - 30, 8, 30);
+    t2.fillStyle(0x8A5E34, 1).fillRect(x - w / 2, y - 44, w, 18).fillStyle(0x6E4A2C, 1).fillRect(x - w / 2, y - 28, w, 4);
+    t2.fillStyle(0xEFE6D0, 1).fillRect(x - w / 2 + 20, y - 46, w - 40, 6);
+    const top = y - 50;
+    [-110, 70].forEach(dx => t2.fillStyle(0x7A5230, 1).fillEllipse(x + dx, top, 34, 14).fillStyle(0xF4F1E8, 1).fillEllipse(x + dx, top - 3, 26, 9).fillStyle(dx < 0 ? 0x5B3A8A : 0xE8A828, 0.75).fillEllipse(x + dx - 2, top - 3, 12, 4));   // скир
+    t2.fillStyle(0xC99A5A, 1).fillCircle(x - 40, top - 2, 9).fillCircle(x - 26, top - 4, 9).fillStyle(0xB8874A, 1).fillCircle(x - 33, top - 8, 8);   // лепёшки
+    t2.fillStyle(0x9AA4AA, 1).fillEllipse(x + 10, top - 2, 30, 9).fillTriangle(x + 24, top - 2, x + 32, top - 8, x + 32, top + 4);   // рыба
+    t2.fillStyle(0xA8723C, 1).fillRect(x + 120, top - 18, 12, 18).fillStyle(0x8A5A2C, 1).fillRect(x + 118, top - 20, 16, 4);   // кувшин
+  });
   const f = fest.fire = scene.add.graphics(), F = FEST.fire; f.setDepth(F.y);
   f.fillStyle(0x6E6A62, 1); for (let a = 0; a < 6.28; a += 0.7) f.fillCircle(F.x + Math.cos(a) * 26, F.y + Math.sin(a) * 10, 7);
   f.fillStyle(0x5A3A20, 1).fillRect(F.x - 18, F.y - 6, 36, 6);
@@ -8085,11 +8115,11 @@ function festBuild() {   // длинный стол с угощением и к�
 }
 function festStart() {   // после светлячков: сумерки, гости в саду, тост Кетиля
   const fade = $('fade'), text = $('fadeText'); ui.open = true; stopWalking();
-  text.textContent = 'Вечером вся ферма собралась в саду Арнхейнд: гирлянды, светлячки над плошками, скир с черникой и лепёшки…'; text.style.opacity = ''; fade.classList.add('show');
+  text.textContent = 'Вечером вся ферма собралась на поляне у реки: гирлянды, венки, светлячки над плошками, скир с черникой и лепёшки…'; text.style.opacity = ''; fade.classList.add('show');
   setTimeout(() => {
     state.items.shell = true; state.day5.stage = 6; state.day5.fest = 1; state.time.phase = 'evening'; state.time.night = false; progress(); applyTime(true);
     festPlace(); player.setPosition(FEST.hero.x, FEST.hero.y); facing = 1;
-    const cam = scene.cameras.main; cam.startFollow(player, false, 1, 1); cam.centerOn(FEST.table.x - 60, FEST.table.y);
+    const cam = scene.cameras.main; cam.startFollow(player, false, 1, 1); cam.centerOn(FEST.tables[0].x - 120, FEST.tables[0].y + 60);
     text.style.opacity = 0;
   }, 2600);
   setTimeout(() => {
@@ -8168,7 +8198,7 @@ function festFireflies() {   // тишина: светлячки поднима�
   const cam = scene.cameras.main; cam.stopFollow(); cam.pan(FEST.table.x - 80, FEST.table.y - 120, 1200, 'Sine.easeInOut');
   const ff = [];
   for (let i = 0; i < 36; i++) {
-    const x = 1200 + Math.random() * 600, y = 700 + Math.random() * 220;
+    const x = 1800 + Math.random() * 760, y = -1500 + Math.random() * 380;
     const f = scene.add.image(x, y, 'firefly').setTint(0xE8FF9A).setBlendMode(Phaser.BlendModes.ADD).setScale(0.5 + Math.random() * 0.4).setAlpha(0).setDepth(6000);
     ff.push(f);
     scene.tweens.add({ targets: f, alpha: 0.9, duration: 600, delay: i * 70 });
@@ -8359,9 +8389,9 @@ function epiAfterSail() {   // «Остаться на ферме»: герои�
 }
 function berryText() {
   if (state.time.day === 5 && state.day5.stage === 5 && state.day5.wr === 1) return 'Венки: попроси у Торфинна колосья — он в поле';   // v317
-  if (wrHang()) return `Повесь венки в саду: ${(state.day5.wrDone || []).filter(Boolean).length} из 3 (статуя, калитка, дуб)`;
+  if (wrHang()) return `Повесь венки на поляне у реки: ${(state.day5.wrDone || []).filter(Boolean).length} из 3`;
   if (skirMode()) return house.active ? 'Приготовь скир с черникой и мёдом — подойди к столу' : 'Приготовь скир в доме Сверкеля — зайди в дом';   // v316
-  if (state.time.day === 5 && state.day5.stage === 5 && state.day5.deco >= 1 && state.day5.deco <= 2) return state.day5.deco === 1 ? 'Отнеси украшения Арнхейнд в сад' : `Украсьте сад вместе с Арнхейнд: ${(state.day5.decoDone || []).filter(Boolean).length} из ${DECO.length}`;   // v315
+  if (state.time.day === 5 && state.day5.stage === 5 && state.day5.deco >= 1 && state.day5.deco <= 2) return state.day5.deco === 1 ? 'Отнеси украшения Арнхейнд в сад' : `Украсьте поляну у реки вместе с Арнхейнд: ${(state.day5.decoDone || []).filter(Boolean).length} из ${DECO.length}`;   // v315
   if (state.time.day !== 5 || state.day5.stage !== 5) return '';
   const b = state.day5.berry, n = state.day5.bushes.filter(Boolean).length;
   if (b === 1) return `Собери чернику на опушке у ручья: ${n} из 5`;
@@ -9223,7 +9253,7 @@ class FarmScene extends Phaser.Scene {
     this.load.image('zmeyAtlas', 'assets/chars/zmey.webp');
     this.load.image('horseAtlas', 'assets/chars/horse.webp');
     for (const k of Object.keys(CRAG_SRC)) this.load.image('crag-' + k, 'assets/rocks/crag-' + k + '.webp');
-    for (const k of new Set([...[...GARDEN, ...ROCK_SCENE].map(g => g[0]).filter(k => k.startsWith('g-')), 'g-pond', ...DECOR_KINDS.map(d => d[0])])) this.load.image(k, 'assets/garden/' + k.slice(2) + '.webp');
+    for (const k of new Set([...[...GARDEN, ...ROCK_SCENE, ...MEADOW].map(g => g[0]).filter(k => k.startsWith('g-')), 'g-pond', ...DECOR_KINDS.map(d => d[0])])) this.load.image(k, 'assets/garden/' + k.slice(2) + '.webp');
     this.load.image('river-water', 'assets/river/water.webp');
     this.load.image('river-0', 'assets/river/river-0.webp');
     this.load.image('river-1', 'assets/river/river-1.webp');
