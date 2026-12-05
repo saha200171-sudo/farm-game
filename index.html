@@ -395,9 +395,9 @@ body.overview .hud, body.overview .stick-zone, body.overview .guide, body.overvi
 <script>
 // ===================== Общие настройки =====================
 const DPR = Math.min(window.devicePixelRatio || 1, 3);
-const GAME_VERSION = 337;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
+const GAME_VERSION = 338;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
 // v293: отпечатки файлов (tools/update_hashes.py) — картинки просим с ?h=отпечаток: новая версия докачивает только изменённые
-const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/chars/arnheid.webp":"1939ca75","assets/chars/einar.webp":"e0205748","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/ketil.webp":"80a5ab57","assets/chars/olmar.webp":"fb8c500b","assets/chars/sverkel.webp":"ae108ea0","assets/chars/thorfinn.webp":"2fdb3673","assets/chars/torgel.webp":"e174d70f","assets/chars/zmey.webp":"32cff47a","assets/coop-ladder.webp":"2f29d75d","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/cowshed/L00.webp":"d77b1191","assets/cowshed/L01.webp":"3ca15287","assets/cowshed/L02.webp":"732e6024","assets/cowshed/L03.webp":"c7aba583","assets/cowshed/L04.webp":"462edff6","assets/cowshed/L05.webp":"1757df9f","assets/cowshed/L06.webp":"1757df9f","assets/cowshed/L07.webp":"18204b7b","assets/cowshed/L08.webp":"8e3696ae","assets/cowshed/L09.webp":"9113807b","assets/cowshed/L10.webp":"aaf94161","assets/cowshed/L11.webp":"cb26f7ff","assets/cowshed/L12.webp":"dc1ce424","assets/cowshed/L13.webp":"5484a595","assets/cowshed/L14.webp":"19d13975","assets/cowshed/L15.webp":"70c552d9","assets/cowshed/L16.webp":"117fad88","assets/cowshed/L17.webp":"5094a5c4","assets/cowshed/L18.webp":"5094a5c4","assets/cowshed/L19.webp":"5094a5c4","assets/cowshed/L20.webp":"8ad1f7f7","assets/cowshed/L21.webp":"008cc7d4","assets/cowshed/L26.webp":"643cbd05","assets/cowshed/L27.webp":"f463a894","assets/fence/fence.png":"482a4ab6","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-2.webp":"1c3097dd","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"cfc050fe","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/evening.mp3":"8bdc2ab9","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign.webp":"cfa0cd37","assets/props/statue.webp":"a0c3abaf","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/river-0.webp":"906e734e","assets/river/river-1.webp":"b8b268e1","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"b0ab36be","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/river/water.webp":"2caa0be4","assets/rocks/crag-a1.webp":"5004a480","assets/rocks/crag-a2.webp":"7d3da2f5","assets/rocks/crag-a3.webp":"577b8f93","assets/rocks/crag-a4.webp":"40b6e632","assets/rocks/crag-a5.webp":"a2bf17ec","assets/rocks/crag-a6.webp":"45d61844","assets/rocks/crag-b1.webp":"b0a55520","assets/rocks/crag-b2.webp":"636ed38e","assets/rocks/crag-b3.webp":"6257df6c","assets/rocks/crag-b4.webp":"62122a9c","assets/rocks/crag-b5.webp":"1d5b2d7e","assets/rocks/crag-b6.webp":"369d62bc","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","icons/apple-touch-icon.png":"a1d54b7f","icons/icon-192.png":"ed5e3cfd","icons/icon-512.png":"83cfad1a","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"fdccc92a"}; // @@HASHES@@
+const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/chars/arnheid.webp":"1939ca75","assets/chars/einar.webp":"e0205748","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/ketil.webp":"80a5ab57","assets/chars/olmar.webp":"fb8c500b","assets/chars/sverkel.webp":"ae108ea0","assets/chars/thorfinn.webp":"2fdb3673","assets/chars/thorkel.webp":"d98381f6","assets/chars/torgel.webp":"e174d70f","assets/chars/zmey.webp":"32cff47a","assets/coop-ladder.webp":"2f29d75d","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/cowshed/L00.webp":"d77b1191","assets/cowshed/L01.webp":"3ca15287","assets/cowshed/L02.webp":"732e6024","assets/cowshed/L03.webp":"c7aba583","assets/cowshed/L04.webp":"462edff6","assets/cowshed/L05.webp":"1757df9f","assets/cowshed/L06.webp":"1757df9f","assets/cowshed/L07.webp":"18204b7b","assets/cowshed/L08.webp":"8e3696ae","assets/cowshed/L09.webp":"9113807b","assets/cowshed/L10.webp":"aaf94161","assets/cowshed/L11.webp":"cb26f7ff","assets/cowshed/L12.webp":"dc1ce424","assets/cowshed/L13.webp":"5484a595","assets/cowshed/L14.webp":"19d13975","assets/cowshed/L15.webp":"70c552d9","assets/cowshed/L16.webp":"117fad88","assets/cowshed/L17.webp":"5094a5c4","assets/cowshed/L18.webp":"5094a5c4","assets/cowshed/L19.webp":"5094a5c4","assets/cowshed/L20.webp":"8ad1f7f7","assets/cowshed/L21.webp":"008cc7d4","assets/cowshed/L26.webp":"643cbd05","assets/cowshed/L27.webp":"f463a894","assets/fence/fence.png":"482a4ab6","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-2.webp":"1c3097dd","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"cfc050fe","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/evening.mp3":"8bdc2ab9","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign.webp":"cfa0cd37","assets/props/statue.webp":"a0c3abaf","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/river-0.webp":"906e734e","assets/river/river-1.webp":"b8b268e1","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"b0ab36be","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/river/water.webp":"2caa0be4","assets/rocks/crag-a1.webp":"5004a480","assets/rocks/crag-a2.webp":"7d3da2f5","assets/rocks/crag-a3.webp":"577b8f93","assets/rocks/crag-a4.webp":"40b6e632","assets/rocks/crag-a5.webp":"a2bf17ec","assets/rocks/crag-a6.webp":"45d61844","assets/rocks/crag-b1.webp":"b0a55520","assets/rocks/crag-b2.webp":"636ed38e","assets/rocks/crag-b3.webp":"6257df6c","assets/rocks/crag-b4.webp":"62122a9c","assets/rocks/crag-b5.webp":"1d5b2d7e","assets/rocks/crag-b6.webp":"369d62bc","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","icons/apple-touch-icon.png":"a1d54b7f","icons/icon-192.png":"ed5e3cfd","icons/icon-512.png":"83cfad1a","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"fdccc92a"}; // @@HASHES@@
 const A = p => p + '?h=' + (ASSET_HASH[p] || GAME_VERSION);
 // Слои земли (трава, дорожки, поля, тени) — глубже любых персонажей и деревьев, даже с отрицательной y
 const GROUND = -5000;
@@ -3898,12 +3898,12 @@ function updateCartRide(dt) {
 // v311: по дороге к Кетилю узнаёт Торфинна → бросок камня (единственное состязание) → Кетиль признаётся про гусей →
 // «Где тут бык?» — ведём на пастбище (по дороге — Торгель) → Эйнар зовёт героиню (статуя). Торкель остаётся на пастбище, потом — у реки.
 const THORKEL_LOOK = { skin: 0xE6B48C, legs: 0xD9CDB2, boots: 0x7A5A3A, hair: 'spiky', hairColor: 0xE8C850, headband: 0xC0482E, goatee: true, brows: true, grin: true, noBlush: true,
-  scale: 1.28, belt: 0x4A3020, buckle: 0xBFC3C6, dress: 0x7A8A5A, tunic: true, sleeves: 0x8A9A66, mail: 0x9EA4AA, mailTrim: 0xC9A040, furSkirt: 0x6B4A30, axes: true };
+  scale: 1.28, belt: 0x4A3020, buckle: 0xBFC3C6, dress: 0x7A8A5A, tunic: true, sleeves: 0x8A9A66, mail: 0x9EA4AA, mailTrim: 0xC9A040, furSkirt: 0x6B4A30, axes: true, painted: 'thorkel' };   // v338 — рисованный
 const TK_RIVER = { x: 430, y: -1250 }, TK_HOME = { x: 470, y: -1170 };   // у мостков / после квеста — у реки, рядом с Лейфом
 const thk = { char: null, lab: null, follow: false };
 function thorkelPut(x, y) {
   if (!thk.char) { thk.char = makeChar(THORKEL_LOOK); thk.lab = nameLabel('Торкель', 0, 0); if (scene.npcs) scene.npcs.push(thk.char); }   // v228: при запуске список жителей ещё не готов — добавим позже
-  thk.char.setPosition(x, y).setDepth(y).setVisible(true); thk.lab.setPosition(x, y - 118).setVisible(true);
+  thk.char.setPosition(x, y).setDepth(y).setVisible(true); thk.lab.setPosition(x, y - 124).setVisible(true);
   Object.assign(ANCHORS.thorkel, { x, y });
 }
 function placeThorkel() {
@@ -3949,9 +3949,9 @@ function updateThorkelFollow(dt) {
   if (!thk.follow || !thk.char || (state.thork.stage !== 2 && state.thork.stage !== 5)) return;
   thorkelMeets();   // v311
   const c = thk.char, dx = player.x - 80 * facing - c.x, dy = player.y + 14 - c.y, d = Math.hypot(dx, dy);
-  if (d > 34) { const st = Math.min(d - 24, (d > 280 ? 380 : 235) * Math.min(dt, 100) / 1000); c.x += dx / d * st; c.y += dy / d * st; c.bodyG.scaleX = dx < 0 ? -1 : 1; c.bodyG.y = REDUCED ? 0 : -Math.abs(Math.sin(scene.time.now / 95)) * 3; }
+  if (d > 34) { const st = Math.min(d - 24, (d > 280 ? 380 : 235) * Math.min(dt, 100) / 1000); c.x += dx / d * st; c.y += dy / d * st; c.bodyG.scaleX = dx < 0 ? -1 : 1; c.bodyG.y = (REDUCED || c.painted) ? 0 : -Math.abs(Math.sin(scene.time.now / 95)) * 3; }
   else c.bodyG.y = 0;
-  c.setDepth(c.y); thk.lab.setPosition(c.x, c.y - 118); Object.assign(ANCHORS.thorkel, { x: c.x, y: c.y });
+  c.setDepth(c.y); thk.lab.setPosition(c.x, c.y - 124); Object.assign(ANCHORS.thorkel, { x: c.x, y: c.y });
 }
 function thorkelAtKetil() {   // героиня подходит к дому — Кетиль выглядывает
   thk.follow = false; thorkelPut(KETIL_HOME.x - 150, KETIL_HOME.y + 90); thk.char.bodyG.scaleX = 1;
@@ -4117,11 +4117,11 @@ function updateThorkelChase(dt) {
     }
     if (T) {
       const dx = T.x - c.x, dy = T.y + 10 - c.y, d = Math.hypot(dx, dy);
-      if (d > 80) { const st = Math.min(d, 125 * s); c.x += dx / d * st; c.y += dy / d * st; c.bodyG.scaleX = dx < 0 ? -1 : 1; c.bodyG.y = REDUCED ? 0 : -Math.abs(Math.sin(scene.time.now / 110)) * 3; }
+      if (d > 80) { const st = Math.min(d, 125 * s); c.x += dx / d * st; c.y += dy / d * st; c.bodyG.scaleX = dx < 0 ? -1 : 1; c.bodyG.y = (REDUCED || c.painted) ? 0 : -Math.abs(Math.sin(scene.time.now / 110)) * 3; }
       else { cowFlee(T, c); tkc.last = T; tkc.target = null; tkc.wait = 1 + Math.random() * 1.4; c.bodyG.y = 0; }
     }
   }
-  c.setDepth(c.y); thk.lab.setPosition(c.x, c.y - 118); Object.assign(ANCHORS.thorkel, { x: c.x, y: c.y });
+  c.setDepth(c.y); thk.lab.setPosition(c.x, c.y - 124); Object.assign(ANCHORS.thorkel, { x: c.x, y: c.y });
   if ((tkc.say -= s) <= 0 && Math.hypot(player.x - c.x, player.y - c.y) < 700) {
     tkc.say = 6 + Math.random() * 5;
     if (tkc.bubble) tkc.bubble.destroy();
@@ -4196,8 +4196,8 @@ const D4_CARRY_JOKES = ['Раз-два, раз-два! Эй, статуя, не 
 function startStatueRide() {
   const r = D4.route, seg = []; let L = 0;
   for (let i = 1; i < r.length; i++) { const d = Math.hypot(r[i][0] - r[i - 1][0], r[i][1] - r[i - 1][1]); seg.push(d); L += d; }
-  const tk = makeChar(THORKEL_LOOK);
-  const st = makeStatue(); d4Statue(st, 'covered'); st.setScale(0.75); st.sh.setVisible(false);
+  const tk = makeChar(THORKEL_LOOK); if (tk.setPose) tk.setPose('carry');   // v338: руки вверх, шагает
+  const st = makeStatue(); d4Statue(st, 'covered'); st.setScale(tk.painted ? TK_STATUE_S : 0.75); st.sh.setVisible(false);
   st.img.setCrop(0, 0, STATUE_F.covered[2], 640); st.img.y = (STATUE_F.covered[5] - 640) * STATUE_K;   // v331: несёт без высокой тумбы — только с плитой   // статуя под покрывалом — у Торкеля над головой
   if (thk.char) { thk.char.setVisible(false); thk.lab.setVisible(false); }
   d4.statue.setVisible(false); d4.einar.setVisible(false); d4.eLab.setVisible(false); d4.thor.setVisible(false); d4.tLab.setVisible(false);
@@ -4217,8 +4217,8 @@ function updateDay4(dt) {
   const [x, y, ddx] = d4RouteAt(r.s), c = r.tk;
   if (Math.abs(ddx) > 1) r.dir = ddx > 0 ? 1 : -1;
   const bob = REDUCED ? 0 : Math.abs(Math.sin(r.t * 7.5)) * 3;
-  c.setPosition(x, y).setDepth(y); c.bodyG.scaleX = r.dir; c.bodyG.y = -bob;
-  r.st.setPosition(x + r.dir * 2, y - 90 - bob + (REDUCED ? 0 : Math.sin(r.t * 3) * 1.5)).setDepth(y + 1).setAngle(REDUCED ? 0 : Math.sin(r.t * 2.2) * 3);   // чуть покачивается
+  c.setPosition(x, y).setDepth(y); c.bodyG.scaleX = r.dir; c.bodyG.y = c.painted ? 0 : -bob;
+  r.st.setPosition(x + (c.painted ? -r.dir * TK_STATUE_DX : r.dir * 2), y + (c.painted ? c.palmY + c.zp.bobW + TK_STATUE_DY : -90 - bob) + (REDUCED ? 0 : Math.sin(r.t * 3) * 1.5)).setDepth(y + (c.painted ? -1 : 1)).setAngle(REDUCED ? 0 : Math.sin(r.t * 2.2) * 3);   // чуть покачивается
   const [px, py, pdx] = d4RouteAt(Math.max(0, r.s - 95));   // героиня идёт следом
   player.setPosition(px, py + 6).setDepth(py + 6); if (Math.abs(pdx) > 1) { facing = pdx > 0 ? 1 : -1; if (player.bodyG) player.bodyG.scaleX = facing; }
   if (player.bodyG) player.bodyG.y = REDUCED || r.s - 95 <= 0 ? 0 : -Math.abs(Math.sin(r.t * 8)) * 3;
@@ -4228,12 +4228,12 @@ function updateDay4(dt) {
       backgroundColor: '#FFFDF4', padding: { x: 10, y: 6 }, resolution: 3 }).setOrigin(0.5, 1).setDepth(6000);
     const b = r.bubble; scene.time.delayedCall(2800, () => { if (r.bubble === b) { b.destroy(); r.bubble = null; } });
   }
-  if (r.bubble) r.bubble.setPosition(x, y - 200);
+  if (r.bubble) r.bubble.setPosition(x, y - (c.painted ? 222 : 200));
   if (r.s >= r.L) {
     d4.ride = null; if (r.bubble) r.bubble.destroy();
     if (player.bodyG) player.bodyG.y = 0;
     player.setPosition(1585, 795); facing = 1; if (player.bodyG) player.bodyG.scaleX = 1;
-    c.bodyG.y = 0; r.st.destroy();
+    c.bodyG.y = 0; r.st.destroy(); if (c.setPose) c.setPose('stand');   // v338: поставил — руки вниз
     d4Next(6);
     showDialog([
       ['thorkel', 'Доставлено! Ни царапинки. Ставлю аккуратно… вот так. Эх, даже жалко отпускать — хорошая девица, молчаливая.'],
@@ -4664,6 +4664,7 @@ function makeChar(look) {
   if (look.painted === 'olmar') return makeOlmar();   // v332: Ольмар — рисованный
   if (look.painted === 'einar') return makeEinar(look);   // v333: Эйнар — рисованный
   if (look.painted === 'ketil') return makeKetil();   // v337: Кетиль — рисованный
+  if (look.painted === 'thorkel') return makeThorkel();   // v338: Торкель — рисованный
   const c = scene.add.container(0, 0);
   if (!scene.textures.exists('chShadow')) { const g = scene.make.graphics({ add: false }); g.fillStyle(0x1d2a12, 0.22).fillEllipse(18 * CH_R, 6 * CH_R, 36 * CH_R, 12 * CH_R); g.generateTexture('chShadow', 36 * CH_R, 12 * CH_R); g.destroy(); }
   const shadow = scene.add.image(0, 0, 'chShadow').setScale(1 / CH_R);
@@ -5727,6 +5728,122 @@ function kUpdate(c, sec, now) {
   if (p.blink) p.blink.setVisible(blink && !mouth);
   if (p.mouth) p.mouth.setVisible(mouth);
 }
+// ===================== Торкель — рисованный (v338, Magnific + нарезка: art/thorkel: poses.py, rig.py, blink.py, mouth.py, pack.py) =====================
+// Великан-воин: светлые волосы торчком, полосатая повязка, бородка, кольчуга с золотой каймой, меховой фартук, два топора на поясе.
+// Обычно стоит вполоборота (q), в разговоре поворачивается к героине и говорит; когда хохочет в реплике («Ха-ха», «ХА!») — руки в боки (laugh).
+// Несёт статую над головой (setPose('carry')): руки вверх, ноги шагают, тело качается; c.palmY — высота ладоней (мир), c.zp.bobW — покачивание.
+// Ходит в 4 стороны: ноги шагают из-под кольчужной юбки, предплечья качаются от локтя (сбоку — кулак). Атлас assets/chars/thorkel.webp — части в 0.6.
+const TKF = {"laugh-body":[0,0,415,569,19,19],"side-body":[417,0,215,562,24,24],"lift-body":[634,0,416,535,21,21],"back-body":[1052,0,365,530,31,24],"front-body":[1419,0,353,524,26,24],"q-body":[0,571,279,524,30,24],"back-armL":[281,571,76,124,24,545],"back-armR":[359,571,76,124,516,545],"q-armR":[437,571,94,124,336,545],"lift-legL":[533,571,109,122,95,786],"front-armL":[644,571,91,117,24,545],"front-armR":[737,571,90,115,471,545],"lift-legR":[829,571,113,113,362,818],"side-arm":[944,571,99,109,115,570],"q-legR":[1045,571,71,105,234,792],"side-leg":[1118,571,89,101,117,792],"back-legL":[1209,571,74,97,185,806],"back-legR":[1285,571,73,97,360,806],"front-legR":[1360,571,68,90,347,810],"q-legL":[1430,571,69,90,112,792],"side-fill":[1501,571,99,90,109,781],"front-legL":[1602,571,68,89,188,810],"lift-fill":[1672,571,283,87,87,783],"q-armL":[1957,571,40,85,24,580],"front-fill":[0,1097,173,61,180,766],"q-fill":[175,1097,154,61,104,769],"back-fill":[331,1097,187,53,177,774],"front-blink":[520,1097,85,25,252,248],"q-blink":[607,1097,66,25,90,248],"lift-blink":[675,1097,70,25,236,248],"side-blink":[747,1097,16,22,73,248],"front-mouth":[765,1097,37,16,286,333],"q-mouth":[804,1097,30,14,128,335],"side-mouth":[836,1097,16,13,63,334]};
+const TKA = {"front":[324,959],"back":[332,965],"q":[299,966],"side":[187,960],"lift":[323,1006],"laugh":[344,964]}, TKP = {"front":{"armL":[95,560],"armR":[550,560]},"back":{"armL":[75,560],"armR":[590,560]},"q":{"armL":[55,575],"armR":[420,560]},"side":{"arm":[197,540],"leg":[190,820]}};
+const TKK = 0.118, TKS = 0.6;   // мир на исходный пиксель (рост ≈ 110 — великан), масштаб атласа
+const TK_PALM = 64;   // верх ладоней в позе lift (исходные px)
+const TK_STATUE_S = 1.25, TK_STATUE_DX = 7, TK_STATUE_DY = 12;   // статуя над головой: масштаб, сдвиг к середине между ладонями, ниже верха ладоней (за руками)
+const TK_WHOLE = { laugh: 1 };
+const TK_LEFT = { q: 1, side: 1, laugh: 1, lift: 1 };   // картинка смотрит влево
+const TK_LAUGH = /Ха-ха|ХА-ХА|ХА!|Ха!|ХА\?|Ха\?/;
+function tkPart(view, name, piv) {
+  const tex = scene.textures.get('thorkelAtlas'), key = view + '-' + name, f = TKF[key];
+  if (!tex.has(key)) tex.add(key, 0, f[0], f[1], f[2], f[3]);
+  const [ax, ay] = TKA[view], im = scene.add.image(0, 0, 'thorkelAtlas', key).setScale(1 / TKS);
+  if (piv) { im.setOrigin((piv[0] - f[4]) / (f[2] / TKS), (piv[1] - f[5]) / (f[3] / TKS)); im.setPosition(piv[0] - ax, piv[1] - ay); }
+  else { im.setOrigin(0, 0); im.setPosition(f[4] - ax, f[5] - ay); }
+  im.bx = im.x; im.by = im.y; return im;
+}
+function makeThorkel() {
+  const c = scene.add.container(0, 0);
+  if (!scene.textures.exists('chShadow')) { const g = scene.make.graphics({ add: false }); g.fillStyle(0x1d2a12, 0.22).fillEllipse(18 * CH_R, 6 * CH_R, 36 * CH_R, 12 * CH_R); g.generateTexture('chShadow', 36 * CH_R, 12 * CH_R); g.destroy(); }
+  const shadow = scene.add.image(0, 0, 'chShadow').setScale(1.5 / CH_R);
+  const rig = scene.add.container(0, 0).setScale(TKK), P = {}, G = {};
+  for (const v of ['front', 'back', 'q']) {   // ноги под юбкой, сверху тело и предплечья
+    const p = P[v] = { fill: tkPart(v, 'fill'), lL: tkPart(v, 'legL'), lR: tkPart(v, 'legR'), body: tkPart(v, 'body'), aL: tkPart(v, 'armL', TKP[v].armL), aR: tkPart(v, 'armR', TKP[v].armR) };
+    const up = [p.body, p.aL, p.aR];
+    if (TKF[v + '-blink']) up.push(p.blink = tkPart(v, 'blink'));
+    if (TKF[v + '-mouth']) up.push(p.mouth = tkPart(v, 'mouth'));
+    p.up = scene.add.container(0, 0, up);
+    G[v] = scene.add.container(0, 0, [p.fill, p.lL, p.lR, p.up]);
+  }
+  const s = P.side = { legB: tkPart('side', 'leg', TKP.side.leg).setTint(0xA8A4AC), fill: tkPart('side', 'fill'), legF: tkPart('side', 'leg', TKP.side.leg),
+    body: tkPart('side', 'body'), arm: tkPart('side', 'arm', TKP.side.arm), blink: tkPart('side', 'blink'), mouth: tkPart('side', 'mouth') };
+  s.up = scene.add.container(0, 0, [s.body, s.arm, s.blink, s.mouth]);
+  G.side = scene.add.container(0, 0, [s.legB, s.fill, s.legF, s.up]);
+  const L = P.lift = { fill: tkPart('lift', 'fill'), lL: tkPart('lift', 'legL'), lR: tkPart('lift', 'legR'), body: tkPart('lift', 'body'), blink: tkPart('lift', 'blink') };
+  L.up = scene.add.container(0, 0, [L.body, L.blink]);
+  G.lift = scene.add.container(0, 0, [L.fill, L.lL, L.lR, L.up]);
+  P.blinkW = {}; P.mouthW = {};
+  for (const v in TK_WHOLE) G[v] = scene.add.container(0, 0, [tkPart(v, 'body')]);
+  for (const k in G) { if (TK_LEFT[k]) G[k].setScale(-1, 1); rig.add(G[k]); G[k].setVisible(k === 'q'); }
+  const body = scene.add.container(0, 0, [rig]);
+  c.add([shadow, body]); c.bodyG = body; c.painted = true;
+  c.palmY = -(TKA.lift[1] - TK_PALM) * TKK;
+  c.zp = { kind: 'thorkel', who: 'thorkel', P, G, rig, pose: 'stand', view: 'q', shown: 'q', lx: null, ly: null, moveT: 0, mdx: 0, mdy: 0, spd: 0, ph: 0, t: Math.random() * 5, blinkAt: 0, blinkEnd: 0, armsUp: 0, bobW: 0 };
+  c.setPose = p => { Object.assign(c.zp, { pose: p, lx: null, ly: null, moveT: 0 }); return c; };   // перенос на место — не шаг
+  c.setArmsUp = on => { c.zp.armsWant = on ? 1 : 0; return c; };
+  PAINTED.push(c);
+  return c;
+}
+function tkUpdate(c, sec, now) {
+  const z = c.zp, P = z.P, R = REDUCED ? 0 : 1;
+  const dx = z.lx === null ? 0 : c.x - z.lx, dy = z.ly === null ? 0 : c.y - z.ly, d = Math.hypot(dx, dy); z.lx = c.x; z.ly = c.y;
+  if (d > 0.05 && d < 60) { z.moveT = 0.14; z.mdx = dx; z.mdy = dy; z.spd = z.spd * 0.8 + (d / Math.max(sec, 0.001)) * 0.2; } else z.moveT -= sec;
+  const walking = !c.parentContainer && z.moveT > 0, carry = z.pose === 'carry';
+  if (walking && z.pose !== 'stand' && !carry) z.pose = 'stand';
+  if (now > z.blinkAt) { z.blinkEnd = now + 110; z.blinkAt = now + (Math.random() < 0.25 ? 280 : 2600 + Math.random() * 3500); }
+  const blink = now < z.blinkEnd, open = !$('sheet').hidden, line = open && dlg.lines && dlg.lines[dlg.i];
+  const talk = !!line && line[0] === 'thorkel' && !dlg.choice;
+  const near = player && player.visible !== false && Math.hypot(player.x - c.x, player.y - c.y) < 420;
+  const convo = open && near && (dlg.choice ? dlg.who === 'thorkel' : (dlg.lines || []).some(l => l[0] === 'thorkel'));
+  let view;
+  if (carry) view = 'lift';
+  else if (walking) { const ax = Math.abs(z.mdx), ay = Math.abs(z.mdy);   // по диагонали вниз — вполоборота, вверх — спиной, строго вбок — профиль
+    view = ay > ax * 1.3 ? (z.mdy > 0 ? 'front' : 'back') : ay > ax * 0.35 ? (z.mdy > 0 ? 'q' : 'back') : 'side'; }
+  else if (talk && near && TK_LAUGH.test(line[1])) view = 'laugh';
+  else view = 'q';
+  if (walking && (view === 'side' || view === 'q') && Math.abs(z.mdx) > 0.05) c.bodyG.scaleX = z.mdx > 0 ? 1 : -1;
+  if (!walking && !carry && convo && player) c.bodyG.scaleX = player.x > c.x ? 1 : -1;   // смотрит на героиню
+  if (z.shown !== view) { z.view = view; z.shown = view; for (const k in z.G) z.G[k].setVisible(k === view); }
+  const mouth = talk && Math.sin(z.t * 13) > -0.2;
+  if (TK_WHOLE[view]) {   // хохочет: трясётся от смеха
+    z.G[view].scaleY = 1 + 0.02 * Math.abs(Math.sin(z.t * 2 * Math.PI * 2.2)) * R;
+    z.bobW = 0; return;
+  }
+  const run = walking && z.spd > 175, amp = run ? 1.5 : 1;
+  if (walking) z.ph += sec * 2 * Math.PI / (carry ? 0.9 : run ? 0.5 : 0.8); else z.ph = 0;
+  const s = Math.sin(z.ph), cs = Math.cos(z.ph), bob = walking ? -Math.abs(s) * (carry ? 9 : run ? 18 : 10) * R : 0;
+  const breath = walking ? 1 : 1 + 0.012 * Math.sin(z.t * 2 * Math.PI / 2.6) * R;
+  z.bobW = bob * TKK;
+  if (view === 'lift') {   // несёт над головой: тяжёлые широкие шаги, руки на месте
+    const p = P.lift;
+    p.up.y = bob; p.up.scaleY = walking ? 1 : 1 + 0.008 * Math.sin(z.t * 2 * Math.PI / 2.6) * R; p.fill.y = p.fill.by + bob;
+    p.lL.y = p.lL.by - Math.max(0, s) * 22; p.lR.y = p.lR.by - Math.max(0, -s) * 22;
+    p.blink.setVisible(blink);
+    return;
+  }
+  z.armsUp += ((z.armsWant || 0) - z.armsUp) * Math.min(1, sec * 4);
+  const up62 = 62 * z.armsUp, p = P[view];
+  p.up.y = bob; p.up.scaleY = breath; p.fill.y = p.fill.by + bob;
+  if (view === 'side') {   // дальняя нога темнее; картинка смотрит влево
+    p.legF.setPosition(p.legF.bx - 18 * s * amp, p.legF.by - 12 * amp * Math.max(0, cs)); p.legF.angle = 7 * s * amp;
+    p.legB.setPosition(p.legB.bx - 8 + 18 * s * amp, p.legB.by - 12 * amp * Math.max(0, -cs)); p.legB.angle = -7 * s * amp;
+    p.arm.angle = -12 * s * amp;
+    z.G.side.angle = run ? 5 : 0;
+  } else if (view === 'q') {
+    p.lL.setPosition(p.lL.bx + 5 * s * amp, p.lL.by - Math.max(0, s) * 24 * amp); p.lR.setPosition(p.lR.bx + 5 * s * amp, p.lR.by - Math.max(0, -s) * 24 * amp);
+    p.aL.angle = -10 * s * amp + up62; p.aR.angle = 10 * s * amp - up62;
+    z.G.q.angle = walking ? (run ? 4 : 1.2 * s) : 0;
+  } else {
+    const F = view === 'front';
+    p.lL.y = p.lL.by - Math.max(0, s) * 26 * amp; p.lR.y = p.lR.by - Math.max(0, -s) * 26 * amp;
+    const fL = walking ? Math.max(-1, Math.min(1, -s * amp)) : 0, rest = walking ? 8 : 0;
+    [[p.aL, fL, 1], [p.aR, -fL, -1]].forEach(([arm, f, side]) => {
+      const a = Math.abs(f), toward = F ? f : -f, k = 1 + 0.06 * toward, sy = 1 - 0.25 * a;
+      arm.setScale(k / TKS, k * sy / TKS); arm.angle = -side * (rest + 5 * a) + side * up62;
+      const dk = 1 - 0.12 * Math.max(0, -toward), tc = Math.round(255 * dk); arm.setTint(Phaser.Display.Color.GetColor(tc, tc, tc));
+    });
+    z.G[view].angle = walking ? 1.4 * s : 0;
+  }
+  if (p.blink) p.blink.setVisible(blink && !mouth);
+  if (p.mouth) p.mouth.setVisible(mouth);
+}
 function zShow(c) {
   const z = c.zp, v = z.pose === 'stand' ? z.view : z.pose;
   for (const k in z.G) z.G[k].setVisible(k === v);
@@ -5752,6 +5869,7 @@ function updatePainted(dt) {
     if (z.kind === 'olmar') { oUpdate(c, sec, now); continue; }   // v332: рисованный Ольмар
     if (z.kind === 'einar') { eUpdate(c, sec, now); continue; }   // v333: рисованный Эйнар
     if (z.kind === 'ketil') { kUpdate(c, sec, now); continue; }   // v337: рисованный Кетиль
+    if (z.kind === 'thorkel') { tkUpdate(c, sec, now); continue; }   // v338: рисованный Торкель
     if (!z.blinkAt) { z.blinkAt = now + 1500 + Math.random() * 3000; z.peekAt = now + 2000 + Math.random() * 3000; }
     const dx = z.lx === null ? 0 : c.x - z.lx, dy = z.ly === null ? 0 : c.y - z.ly, d = Math.hypot(dx, dy); z.lx = c.x; z.ly = c.y;
     if (d > 0.05 && d < 60) { z.moveT = 0.14; z.mdx = dx; z.mdy = dy; } else z.moveT -= sec;
@@ -8852,7 +8970,7 @@ FEST.table = FEST.tables[0];
 const FEST_POS = {   // [x, y, взгляд, отступ подписи]
   grandpa: [2190, -1470, 1, -78], ketil: [2272, -1474, 1, -104], iro: [2352, -1470, -1, -92], nanamin: [2432, -1466, -1, -98],
   klara: [1790, -1470, 1, -78], thorfinn: [1880, -1472, 1, -78], zmey: [1972, -1468, -1, -78],   /* второй стол — левее первого, на открытом месте (не под кроной) */
-  kale: [1806, -1318, 1, -92], thorkel: [1880, -1240, 1, -118], torgel: [2014, -1240, -1, -108],
+  kale: [1806, -1318, 1, -92], thorkel: [1880, -1240, 1, -124], torgel: [2014, -1240, -1, -108],
 };
 ANCHORS.festfire = { x: -99999, y: -99999, reach: 62, mark: -80 };
 const festOn = () => state.time.day === 5 && (state.day5.fest || 0) >= 1;
@@ -9054,7 +9172,7 @@ function epiPlace() {   // попутчик — у мостков рядом с 
     if (id === mate || epi.met[id]) continue;
     const [c, lab] = festChars()[id] || []; if (!c) continue;
     scene.tweens.killTweensOf(c); c.setPosition(x, y).setDepth(y).setVisible(true); if (c.bodyG) c.bodyG.angle = 0;
-    if (lab) lab.setPosition(x, y + (id === 'torgel' ? -108 : id === 'ketil' ? -104 : -78));
+    if (lab) lab.setPosition(x, y + (id === 'torgel' ? -108 : id === 'ketil' ? -104 : id === 'thorkel' ? -124 : -78));
   }
   if (E.stage === 1 && !epi.goose) { const g = epi.goose = makeGoose(); g.setPosition(player.x + 60, player.y + 40).setDepth(player.y + 40); }
 }
@@ -10047,7 +10165,8 @@ class FarmScene extends Phaser.Scene {
     this.load.image('arnheidAtlas', 'assets/chars/arnheid.webp');
     this.load.image('olmarAtlas', 'assets/chars/olmar.webp');
     this.load.image('einarAtlas', 'assets/chars/einar.webp');
-    this.load.image('ketilAtlas', 'assets/chars/ketil.webp');   // v337   // v333   // v332   // v328
+    this.load.image('ketilAtlas', 'assets/chars/ketil.webp');
+    this.load.image('thorkelAtlas', 'assets/chars/thorkel.webp');   // v338   // v337   // v333   // v332   // v328
     this.load.image('horseAtlas', 'assets/chars/horse.webp');
     for (const k of Object.keys(CRAG_SRC)) this.load.image('crag-' + k, 'assets/rocks/crag-' + k + '.webp');
     for (const k of new Set([...[...GARDEN, ...ROCK_SCENE, ...MEADOW].map(g => g[0]).filter(k => k.startsWith('g-')), 'g-pond', ...DECOR_KINDS.map(d => d[0])])) this.load.image(k, 'assets/garden/' + k.slice(2) + '.webp');
