@@ -90,7 +90,7 @@ body{height:100%;margin:0;background:var(--grass-deep);color:var(--ink);font-fam
   background:var(--tomato);border:3px solid var(--wood);border-radius:50%;display:grid;place-items:center;box-shadow:0 3px 0 rgba(46,36,24,.35)}
 .guide span{display:block;width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:13px solid #fff;margin-left:3px}
 
-.toast{position:absolute;left:50%;top:118px;transform:translate(-50%,-8px);max-width:calc(100% - 32px);text-align:center;
+.toast{position:absolute;left:50%;top:170px;transform:translate(-50%,-8px);max-width:calc(100% - 32px);text-align:center;
   background:var(--leaf);color:#fff;font-family:var(--display);font-weight:600;font-size:19px;padding:9px 18px;border-radius:14px;
   border:3px solid var(--wood);box-shadow:0 4px 0 rgba(46,36,24,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .toast.info{background:var(--paper);color:var(--ink)}
@@ -354,21 +354,117 @@ body.overview .hud, body.overview .stick-zone, body.overview .guide, body.overvi
 .dr-btns .btn { padding:12px 4px;font-size:17px;touch-action:manipulation }
 @keyframes dr-shake { 0%,100% { translate:0 } 25% { translate:-6px } 75% { translate:6px } }
 </style>
+<style>
+/* v355: меню «Дерево и лён» (Figma «Меню»): заставка, загрузка, кнопки в игре, пауза, вещи, мод-меню */
+:root{--w-wood:#6B4524;--w-dark:#3D2612;--w-brown:#5C3B1F;--w-linen:#F6EDD6;--w-cream:#FFF3D6;--w-ochre:#C98A3B;--w-track:#D1BD99}
+.hud-left{display:flex;flex-direction:column;gap:10px;align-items:flex-start;pointer-events:none;min-width:0}
+.hud-row{display:flex;gap:12px;align-items:center;pointer-events:auto}
+.rbtn{width:52px;height:52px;flex:none;border-radius:50%;padding:0;display:grid;place-items:center;cursor:pointer;pointer-events:auto;
+  background:var(--w-wood);border:2.5px solid var(--w-dark);box-shadow:0 3px 0 var(--w-dark)}
+.rbtn svg{width:30px;height:30px;display:block}
+.rbtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--w-dark)}
+.rbtn.on{border-color:var(--w-ochre)}
+.rbtn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.daychip{background:var(--w-wood);border:2px solid var(--w-dark);border-radius:999px;padding:5px 12px;font:800 13px/18px var(--body);color:var(--w-cream);white-space:nowrap}
+.quest{background:var(--w-linen);border:3px solid var(--w-brown);border-radius:14px;padding:10px 14px 12px;box-shadow:0 3px 0 var(--w-brown);max-width:min(294px,calc(100vw - 96px));gap:4px}
+.quest .label{font-size:13px;letter-spacing:.06em}
+.quest .qarrow{display:none}
+.quest.collapsed{display:none}
+.quest .text{font-size:17px;color:#2E2417}
+#devBtn.wchip{background:var(--w-wood);border:2px solid var(--w-dark);color:var(--w-cream);font-size:13px;padding:5px 12px}
+#devBtn,#devMenu{display:none!important}
+body.mod #devBtn{display:inline-block!important}
+body.mod #devMenu:not([hidden]){display:flex!important}
+#soundBtn,#volMenu,#resetBtn,#bag{display:none!important}
+/* заставка и загрузка */
+.intro{position:absolute;inset:0;z-index:9;overflow:hidden;background:#9fbfd8 center/cover no-repeat;display:block;color:#fff}
+.intro-rope{position:absolute;top:0;width:4px;background:#8C6B40}
+.intro-sign{position:absolute;left:50%;top:13.8%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.intro-sign .ropes{position:absolute;left:0;right:0;bottom:100%;height:100vh;pointer-events:none}
+.intro-sign .ropes i,.intro-load .ropes i{position:absolute;bottom:0;top:0;width:4px;background:#8C6B40}
+.sign{position:relative;width:240px;padding:14px 26px;background:var(--w-wood);border:3px solid var(--w-dark);border-radius:18px;box-shadow:0 6px 10px rgba(61,38,18,.6);
+  display:flex;flex-direction:column;align-items:center;text-align:center}
+.sign b{font:700 30px/.92 var(--display);color:var(--w-cream);text-shadow:0 3px 0 var(--w-dark)}
+.sign strong{font:700 48px/.92 var(--display);color:#FFDB80;text-shadow:0 4px 0 var(--w-dark)}
+.sign .runes{margin-top:16px;width:170px}
+.runes svg{display:block;width:100%;height:auto}
+.intro-load{position:relative;margin-top:30px;width:200px;padding:10px 16px 14px;background:var(--w-wood);border:3px solid var(--w-dark);border-radius:14px;box-shadow:0 6px 10px rgba(61,38,18,.6);
+  display:flex;flex-direction:column;align-items:center;gap:8px}
+.intro-load .ropes{position:absolute;left:0;right:0;bottom:100%;height:36px}
+.intro-load .ropes i:first-child{left:25px}.intro-load .ropes i:last-child{right:25px}
+.intro-sign .ropes i:first-child{left:48px}.intro-sign .ropes i:last-child{right:48px}
+.intro-load .t{font:800 14px var(--body);color:var(--w-cream)}
+.intro-load .bar{position:relative;width:168px;height:18px}
+.intro-load .bar::before{content:'';position:absolute;left:0;right:0;top:4px;height:10px;border-radius:5px;background:var(--w-dark)}
+.intro-load .bar i{position:absolute;left:0;top:4px;height:10px;border-radius:5px;background:#E0A84D;width:0;transition:width .2s}
+.intro-load .bar b{position:absolute;top:0;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--w-cream);border:2px solid var(--w-dark);left:0;transition:left .2s}
+.intro-btns{position:absolute;left:50%;bottom:calc(70px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:260px;display:flex;flex-direction:column;gap:10px}
+.intro-ver{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom,0px));text-align:center;font:700 13px var(--body);color:#fff;text-shadow:0 1px 3px rgba(46,28,10,.7)}
+.intro .err{position:absolute;left:5%;right:5%;bottom:4px;font-size:12px;opacity:.75;text-align:center;word-break:break-word}
+@media (max-height:640px){.intro-sign{top:8%}.intro-btns{bottom:calc(46px + env(safe-area-inset-bottom,0px))}.intro-ver{bottom:calc(14px + env(safe-area-inset-bottom,0px))}}
+/* кнопки «дерево» и «лён» */
+.wbtn,.cbtn{display:flex;align-items:center;justify-content:center;width:100%;height:56px;border-radius:14px;cursor:pointer;font-family:var(--display);font-weight:600;padding:0 12px}
+.wbtn{background:var(--w-wood);border:2.5px solid var(--w-dark);box-shadow:0 4px 0 var(--w-dark),inset 0 2px 0 rgba(255,217,153,.35);color:var(--w-cream);font-size:22px;text-shadow:0 2px 0 rgba(61,38,18,.9)}
+.cbtn{background:var(--w-linen);border:2.5px solid var(--w-brown);box-shadow:0 3px 0 rgba(92,59,31,.9);color:var(--w-brown);font-size:20px}
+.wbtn:active,.cbtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--w-dark)}
+.wbtn:focus-visible,.cbtn:focus-visible,.switch:focus-visible,.cell:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+/* окно: деревянная рамка, внутри лён */
+.modal:has(.wpanel){background:rgba(31,23,13,.6)}
+.modal.over{z-index:12}
+.wpanel{position:relative;width:min(330px,calc(100vw - 32px));max-height:100%;display:flex;flex-direction:column;padding:9px;background:var(--w-wood);border:3px solid var(--w-dark);border-radius:20px;
+  box-shadow:0 6px 14px rgba(61,38,18,.55);animation:pop .3s ease-out;text-align:left}
+.wpanel>h2{margin:0;padding:2px 0 8px;text-align:center;font:700 26px/31px var(--display);color:var(--w-cream);text-shadow:0 2px 0 var(--w-dark)}
+.linen{background:var(--w-linen);border:1.5px solid var(--w-dark);border-radius:12px;box-shadow:inset 0 2px 6px rgba(92,59,31,.35);padding:20px clamp(12px,6vw,28px);display:flex;flex-direction:column;gap:10px;overflow:auto;min-height:0}
+.linen .runes{width:100%;max-width:250px;align-self:center}
+.linen .runes.top{padding-bottom:10px}.linen .runes.bot{padding-top:10px}
+.wsl-group{display:flex;flex-direction:column;gap:10px;padding:8px 0}
+.wsl{display:flex;flex-direction:column;gap:6px}
+.wsl-top{display:flex;justify-content:space-between;align-items:center;font:800 16px/20px var(--body);color:var(--w-brown)}
+.wsl-top i{font:700 15px var(--body);font-style:normal}
+.wsl input{-webkit-appearance:none;appearance:none;width:100%;height:26px;margin:0;background:transparent;touch-action:pan-x;--p:50%}
+.wsl input::-webkit-slider-runnable-track{height:10px;border-radius:5px;border:1.5px solid var(--w-brown);background:linear-gradient(90deg,var(--w-ochre) var(--p),var(--w-track) var(--p))}
+.wsl input::-moz-range-track{height:10px;border-radius:5px;border:1.5px solid var(--w-brown);background:linear-gradient(90deg,var(--w-ochre) var(--p),var(--w-track) var(--p))}
+.wsl input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9.5px;border-radius:50%;background:var(--w-wood);border:2px solid var(--w-dark)}
+.wsl input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--w-wood);border:2px solid var(--w-dark)}
+.wtog{display:flex;justify-content:space-between;align-items:center;font:800 16px/20px var(--body);color:var(--w-brown)}
+.switch{position:relative;width:50px;height:28px;flex:none;border-radius:14px;background:var(--w-track);border:1.5px solid var(--w-brown);padding:0;cursor:pointer}
+.switch::after{content:'';position:absolute;left:1px;top:1px;width:22px;height:22px;border-radius:50%;background:var(--w-wood);border:2px solid var(--w-dark);transition:transform .2s}
+.switch[aria-checked=true]{background:var(--w-ochre)}
+.switch[aria-checked=true]::after{transform:translateX(21px)}
+.wclose{position:absolute;right:-12px;top:-12px;width:40px;height:40px;border-radius:50%;background:var(--w-wood);border:2.5px solid var(--w-dark);box-shadow:0 3px 0 var(--w-dark);display:grid;place-items:center;cursor:pointer;padding:0}
+.wclose svg{width:16px;height:16px}
+.wtext{margin:0;text-align:center;font:700 16px/1.4 var(--body);color:var(--w-brown)}
+.wrow{display:flex;gap:10px}
+/* вещи */
+.cells{display:grid;grid-template-columns:repeat(3,minmax(0,80px));gap:clamp(8px,2.5vw,10px);justify-content:center}
+.cell{position:relative;width:100%;height:94px;border-radius:14px;background:#FFFAED;border:2px solid var(--w-wood);box-shadow:0 3px 0 rgba(107,69,36,.8);padding:0 4px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:800 11px/1 var(--body);color:var(--w-wood);text-align:center}
+.cell.sel{border:3px solid var(--w-ochre)}
+.cell img,.cell .ic svg{width:48px;height:48px;object-fit:contain;display:block}
+.cell .ic{width:48px;height:48px;display:grid;place-items:center}
+.cell .tok{width:34px;height:34px;border-radius:50%;border:2.5px solid var(--w-wood);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.cell span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+.cell .cnt{position:absolute;right:-8px;top:-8px;min-width:26px;height:26px;padding:0 4px;border-radius:13px;background:var(--w-wood);border:1.5px solid var(--w-dark);box-shadow:0 2px 0 var(--w-dark);
+  font:700 12px/23px var(--display);color:var(--w-cream);display:block;-webkit-line-clamp:unset;max-width:none}
+.cell.empty{background:#E8DBBD;border:1.5px dashed #B89E75;box-shadow:none;cursor:default}
+.inv-hint{margin:0;min-height:18px;text-align:center;font:700 13px/18px var(--body);color:var(--w-wood)}
+</style>
 </head>
 <body>
 <div id="app">
   <div id="game"></div>
   <div class="stick-zone" id="stickZone"><div class="stick idle" id="stick"><div class="knob" id="knob"></div></div></div>
   <div class="hud">
+    <div class="hud-left"><div class="hud-row"><button class="rbtn" id="questBtn" type="button" aria-label="Задание" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4h11a2 2 0 0 1 2 2v1h-4" stroke="#FFF3D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1h10" stroke="#FFF3D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 4a2 2 0 0 0-2 2v11" stroke="#FFF3D6" stroke-width="2" stroke-linecap="round"/><path d="M8.5 9h4.5M8.5 12.5h4.5" stroke="#FFF3D6" stroke-width="1.8" stroke-linecap="round"/></svg></button><span class="daychip" id="dayChip"></span></div>
     <div class="quest collapsed" id="questBox" role="button" tabindex="0" aria-expanded="false"><div class="label"><span id="questLabel">Задание</span><span class="qarrow" aria-hidden="true"></span></div><div class="text" id="questText"></div><div class="sub" id="sideQuest" hidden></div></div>
-    <button class="ghost-btn house-exit" id="houseExit" type="button" hidden>Выйти из дома</button>
-    <div class="side"><button class="ghost-btn" id="soundBtn" type="button" aria-expanded="false" aria-controls="volMenu">Звук ▾</button><div class="dev-menu vol-menu" id="volMenu" hidden><div class="dev-title">Громкость: <span id="volVal">80%</span></div><input type="range" id="volRange" min="0" max="100" step="5" value="80" aria-label="Громкость"><button class="ghost-btn" id="muteBtn" type="button">Выключить звук</button></div><button class="ghost-btn" id="resetBtn" type="button">Заново</button><button class="ghost-btn" id="devBtn" type="button" aria-expanded="false" aria-controls="devMenu">Тест ▾</button>
+    <button class="ghost-btn house-exit" id="houseExit" type="button" hidden>Выйти из дома</button></div>
+    <div class="side"><button class="rbtn" id="menuBtn" type="button" aria-label="Меню"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M8 9.5h14M8 15h14M8 20.5h14" stroke="#FFF3D6" stroke-width="2.6" stroke-linecap="round"/></svg></button><button class="rbtn" id="bagBtn" type="button" aria-label="Вещи"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M11.5 8.5L9 4.5C11 5.5 13 5.73333 15 5.2C17 5.73333 19 5.5 21 4.5L18.5 8.5H11.5Z" fill="#FFF3D6"/><path d="M11.5 9.5C6.50001 12.5 4.26668 16.3333 4.80001 21C5.33334 25 8.73334 27 15 27C21.2667 27 24.6667 25 25.2 21C25.7333 16.3333 23.5 12.5 18.5 9.5H11.5Z" fill="#FFF3D6"/><path d="M18.2 7.8H11.8C11.082 7.8 10.5 8.38203 10.5 9.1C10.5 9.81797 11.082 10.4 11.8 10.4H18.2C18.918 10.4 19.5 9.81797 19.5 9.1C19.5 8.38203 18.918 7.8 18.2 7.8Z" fill="#C98A3A"/><path d="M17 10.2C18.6667 12.0667 19.2 13.8 18.6 15.4" stroke-width="1.6" stroke-linecap="round" stroke="#C98A3A"/><path opacity="0.5" d="M9 19C13 20.6667 17 20.6667 21 19" stroke-width="1.2" stroke-linecap="round" stroke="#6B4523"/></svg></button><button class="ghost-btn" id="soundBtn" type="button" aria-expanded="false" aria-controls="volMenu">Звук ▾</button><div class="dev-menu vol-menu" id="volMenu" hidden><div class="dev-title">Громкость: <span id="volVal">80%</span></div><input type="range" id="volRange" min="0" max="100" step="5" value="80" aria-label="Громкость"><button class="ghost-btn" id="muteBtn" type="button">Выключить звук</button></div><button class="ghost-btn" id="resetBtn" type="button">Заново</button><button class="ghost-btn wchip" id="devBtn" type="button" aria-expanded="false" aria-controls="devMenu">Тест ▾</button>
       <div class="dev-menu" id="devMenu" hidden>
         <div class="dev-title">Перейти к дню</div>
         <div class="dev-days"><button class="ghost-btn" type="button" data-day="1">День 1</button><button class="ghost-btn" type="button" data-day="2">День 2</button><button class="ghost-btn" type="button" data-day="3">День 3</button><button class="ghost-btn" type="button" data-day="4">День 4</button><button class="ghost-btn" type="button" data-day="5">День 5</button><button class="ghost-btn" type="button" data-day="6">День 6</button></div>
         <div class="dev-title">Быстрые тесты</div>
         <button class="ghost-btn" id="skipBtn" type="button" hidden>Пропустить квест Эйнара</button><button class="ghost-btn" id="barnBtn" type="button">Перейти к амбару</button><button class="ghost-btn" id="timeBtn" type="button">Вечер</button><button class="ghost-btn" id="houseBtn" type="button">Готовка в доме</button><button class="ghost-btn" id="herbsBtn" type="button">Травы Арнхейнд</button><button class="ghost-btn" id="foxBtn" type="button">День 3: лиса (у телеги)</button><button class="ghost-btn" id="shellBtn" type="button">День 5: праздник</button><button class="ghost-btn" id="ffBtn" type="button">День 5: светлячки</button><button class="ghost-btn" id="fishNetBtn" type="button">Рыбалка: бредень</button><button class="ghost-btn" id="fishTrapBtn" type="button">Рыбалка: верша</button><button class="ghost-btn" id="voiceBtn" type="button">Голоса: вкл</button><button class="ghost-btn" type="button" data-day="2.5">Обед для жнецов</button><button class="ghost-btn" type="button" data-day="2.7">Рыбалка</button><button class="ghost-btn" type="button" data-day="4.3">Статуя: у скал</button><button class="ghost-btn" type="button" data-day="4.5">Статуя</button><button class="ghost-btn" type="button" data-day="5.5">Черника</button>
-      </div><button class="ghost-btn" id="bagBtn" type="button" aria-expanded="false" hidden></button><div class="bag" id="bag" hidden></div></div>
+      </div><div class="bag" id="bag" hidden></div></div>
   </div>
   <div class="recipe" id="recipe" hidden></div>
   <div class="shelf" id="shelf" hidden></div>
@@ -385,20 +481,48 @@ body.overview .hud, body.overview .stick-zone, body.overview .guide, body.overvi
       <div class="actions"><button class="btn" id="nextBtn" type="button">Дальше</button></div>
     </div>
   </div>
+  <div class="intro" id="loading">
+    <div class="intro-sign"><div class="ropes"><i></i><i></i></div>
+      <div class="sign"><b>Ферма</b><strong>Кетиля</strong><div class="runes" data-runes="KETIL-KETIL" data-color="#FFFFFF"></div></div>
+      <div class="intro-load" id="introLoad"><div class="ropes"><i></i><i></i></div><div class="t">Загрузка · <span id="loadPct">0%</span></div><div class="bar"><i id="loadFill"></i><b id="loadKnob"></b></div></div>
+    </div>
+    <div class="intro-btns" id="introBtns" hidden></div>
+    <div class="intro-ver" id="introVer"></div>
+    <small class="err" id="loadErr"></small>
+  </div>
   <div class="modal" id="modal" hidden></div>
   <div class="fade" id="fade"><div class="fade-text" id="fadeText"></div></div>
   <div class="rotate"><div class="phone"></div><div>Поверни телефон вертикально</div></div>
-  <div class="loading" id="loading">Загружаем ферму…<small id="loadErr" style="display:block;font-size:13px;opacity:.7;margin-top:10px;max-width:90vw;word-break:break-word"></small></div>
+
 </div>
 
 <script src="lib/phaser.min.js"></script>
 <script>
 // ===================== Общие настройки =====================
 const DPR = Math.min(window.devicePixelRatio || 1, 3);
-const GAME_VERSION = 354;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
+const GAME_VERSION = 355;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
 // v293: отпечатки файлов (tools/update_hashes.py) — картинки просим с ?h=отпечаток: новая версия докачивает только изменённые
-const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/chars/arnheid.webp":"1939ca75","assets/chars/einar.webp":"e0205748","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/ketil.webp":"80a5ab57","assets/chars/olmar.webp":"fb8c500b","assets/chars/reapers.webp":"04b665c1","assets/chars/sverkel.webp":"ae108ea0","assets/chars/thorfinn.webp":"2fdb3673","assets/chars/thorkel.webp":"d98381f6","assets/chars/torgel.webp":"e174d70f","assets/chars/zmey.webp":"32cff47a","assets/coop-ladder.webp":"2f29d75d","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/cowshed/L00.webp":"d77b1191","assets/cowshed/L01.webp":"3ca15287","assets/cowshed/L02.webp":"732e6024","assets/cowshed/L03.webp":"c7aba583","assets/cowshed/L04.webp":"462edff6","assets/cowshed/L05.webp":"1757df9f","assets/cowshed/L06.webp":"1757df9f","assets/cowshed/L07.webp":"18204b7b","assets/cowshed/L08.webp":"8e3696ae","assets/cowshed/L09.webp":"9113807b","assets/cowshed/L10.webp":"aaf94161","assets/cowshed/L11.webp":"cb26f7ff","assets/cowshed/L12.webp":"dc1ce424","assets/cowshed/L13.webp":"5484a595","assets/cowshed/L14.webp":"19d13975","assets/cowshed/L15.webp":"70c552d9","assets/cowshed/L16.webp":"117fad88","assets/cowshed/L17.webp":"5094a5c4","assets/cowshed/L18.webp":"5094a5c4","assets/cowshed/L19.webp":"5094a5c4","assets/cowshed/L20.webp":"8ad1f7f7","assets/cowshed/L21.webp":"008cc7d4","assets/cowshed/L26.webp":"643cbd05","assets/cowshed/L27.webp":"f463a894","assets/fence/fence.png":"482a4ab6","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-2.webp":"1c3097dd","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"cfc050fe","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/evening.mp3":"8bdc2ab9","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign.webp":"cfa0cd37","assets/props/statue.webp":"a0c3abaf","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/river-0.webp":"906e734e","assets/river/river-1.webp":"b8b268e1","assets/river/river-paint-L.webp":"6325b65b","assets/river/river-paint-R.webp":"fda3ebb5","assets/river/river-water-L.webp":"1e025299","assets/river/river-water-R.webp":"870c99a6","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"b0ab36be","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/rocks/crag-a1.webp":"5004a480","assets/rocks/crag-a2.webp":"7d3da2f5","assets/rocks/crag-a3.webp":"577b8f93","assets/rocks/crag-a4.webp":"40b6e632","assets/rocks/crag-a5.webp":"a2bf17ec","assets/rocks/crag-a6.webp":"45d61844","assets/rocks/crag-b1.webp":"b0a55520","assets/rocks/crag-b2.webp":"636ed38e","assets/rocks/crag-b3.webp":"6257df6c","assets/rocks/crag-b4.webp":"62122a9c","assets/rocks/crag-b5.webp":"1d5b2d7e","assets/rocks/crag-b6.webp":"369d62bc","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","icons/apple-touch-icon.png":"656106e4","icons/icon-192.png":"717eb487","icons/icon-512.png":"87ee4575","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"2d945479"}; // @@HASHES@@
+const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/chars/arnheid.webp":"1939ca75","assets/chars/einar.webp":"e0205748","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/ketil.webp":"80a5ab57","assets/chars/olmar.webp":"fb8c500b","assets/chars/reapers.webp":"04b665c1","assets/chars/sverkel.webp":"ae108ea0","assets/chars/thorfinn.webp":"2fdb3673","assets/chars/thorkel.webp":"d98381f6","assets/chars/torgel.webp":"e174d70f","assets/chars/zmey.webp":"32cff47a","assets/coop-ladder.webp":"2f29d75d","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/cowshed/L00.webp":"d77b1191","assets/cowshed/L01.webp":"3ca15287","assets/cowshed/L02.webp":"732e6024","assets/cowshed/L03.webp":"c7aba583","assets/cowshed/L04.webp":"462edff6","assets/cowshed/L05.webp":"1757df9f","assets/cowshed/L06.webp":"1757df9f","assets/cowshed/L07.webp":"18204b7b","assets/cowshed/L08.webp":"8e3696ae","assets/cowshed/L09.webp":"9113807b","assets/cowshed/L10.webp":"aaf94161","assets/cowshed/L11.webp":"cb26f7ff","assets/cowshed/L12.webp":"dc1ce424","assets/cowshed/L13.webp":"5484a595","assets/cowshed/L14.webp":"19d13975","assets/cowshed/L15.webp":"70c552d9","assets/cowshed/L16.webp":"117fad88","assets/cowshed/L17.webp":"5094a5c4","assets/cowshed/L18.webp":"5094a5c4","assets/cowshed/L19.webp":"5094a5c4","assets/cowshed/L20.webp":"8ad1f7f7","assets/cowshed/L21.webp":"008cc7d4","assets/cowshed/L26.webp":"643cbd05","assets/cowshed/L27.webp":"f463a894","assets/fence/fence.png":"482a4ab6","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-2.webp":"1c3097dd","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"cfc050fe","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/menu/title-bg.webp":"b7173c23","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/evening.mp3":"8bdc2ab9","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign.webp":"cfa0cd37","assets/props/statue.webp":"a0c3abaf","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/river-0.webp":"906e734e","assets/river/river-1.webp":"b8b268e1","assets/river/river-paint-L.webp":"6325b65b","assets/river/river-paint-R.webp":"fda3ebb5","assets/river/river-water-L.webp":"1e025299","assets/river/river-water-R.webp":"870c99a6","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"b0ab36be","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/rocks/crag-a1.webp":"5004a480","assets/rocks/crag-a2.webp":"7d3da2f5","assets/rocks/crag-a3.webp":"577b8f93","assets/rocks/crag-a4.webp":"40b6e632","assets/rocks/crag-a5.webp":"a2bf17ec","assets/rocks/crag-a6.webp":"45d61844","assets/rocks/crag-b1.webp":"b0a55520","assets/rocks/crag-b2.webp":"636ed38e","assets/rocks/crag-b3.webp":"6257df6c","assets/rocks/crag-b4.webp":"62122a9c","assets/rocks/crag-b5.webp":"1d5b2d7e","assets/rocks/crag-b6.webp":"369d62bc","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","icons/apple-touch-icon.png":"656106e4","icons/icon-192.png":"717eb487","icons/icon-512.png":"87ee4575","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"2d945479"}; // @@HASHES@@
 const A = p => p + '?h=' + (ASSET_HASH[p] || GAME_VERSION);
+// v355: заставка — фон и руны сразу, до загрузки фермы; мод-меню (временные кнопки для тестов + все локации открыты) — настройка телефона, не сохранения
+document.getElementById('loading').style.backgroundImage = `url(${A('assets/menu/title-bg.webp')})`;
+const RUNE_G = { F: ['M0 12V0M0 4L5 .5M0 8L5 4.5', 5], E: ['M0 12V0L3 4L6 0V12', 6], R: ['M0 12V0L5 3L0 6L5 12', 5], M: ['M0 12V0L6 5M6 12V0L0 5', 6], A: ['M0 12V0L5 3M0 4.5L5 7.5', 5],
+  K: ['M4 1L0 6L4 11', 4], T: ['M3.5 12V0M7 3.5L3.5 0L0 3.5', 7], I: ['M0 0V12', 0], L: ['M0 12V0L4.5 3.5', 4.5] };
+function runesSvg(words, color) {   // ◆ слово ◆ слово ◆ — руны как в Figma
+  let x = 0, out = '';
+  const dia = () => { out += `<path d="M${x} 7L${x + 3.54} 3.46L${x + 7.07} 7L${x + 3.54} 10.54Z" fill="#E2553A"/>`; x += 7.07; };
+  dia();
+  words.split('-').forEach(w => {
+    x += 7;
+    [...w].forEach((ch, i) => { const [d, gw] = RUNE_G[ch]; if (i) x += ch === 'I' || w[i - 1] === 'I' ? 10 : 8; out += `<path transform="translate(${x.toFixed(2)} 1)" d="${d}"/>`; x += gw; });
+    x += 6; dia();
+  });
+  return `<svg viewBox="0 0 ${x.toFixed(2)} 14" fill="none" stroke="${color}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${out}</svg>`;
+}
+document.querySelectorAll('#loading [data-runes]').forEach(el => { el.innerHTML = runesSvg(el.dataset.runes, el.dataset.color); });
+const MOD = { on: false, changed: false };
+try { MOD.on = localStorage.getItem('farmMod') === 'on'; } catch (e) {}
+document.body.classList.toggle('mod', MOD.on);
 // Слои земли (трава, дорожки, поля, тени) — глубже любых персонажей и деревьев, даже с отрицательной y
 const GROUND = -5000;
 // Карта: y от −1000 до 2000. Верх (y < 0) — поле с пшеницей, низ (y > 1000) — пастбище Эйнара
@@ -566,6 +690,20 @@ function save() {
 
 // ===================== Интерфейс (HTML поверх игры) =====================
 const ui = { open: false };
+// v355: локации открываются по сюжету (курятник — калитка в день 1, сад — «Обед для жнецов», скалы — подкоп в день 3); с мод-меню открыто всё
+function isOpen(z) {
+  if (MOD.on) return true;
+  const s = state, d = s.time.day;
+  if (z === 'kuryatnik') return d >= 2 || s.step >= 5;
+  if (z === 'sad') return d >= 3 || !!s.day2.lunch.on;
+  if (z === 'skaly') return d >= 4 || (d === 3 && s.day3.stage >= 9);
+  return true;
+}
+function unlockZone(z) {
+  const lock = lockLayers[z];
+  if (lock) { delete lockLayers[z]; scene.tweens.add({ targets: lock, alpha: 0, duration: 700, onComplete: () => lock.destroy() }); }
+  if (z === 'sad') drawSadGate();
+}
 
 function questTarget() {
   if (barn.active || house.active) return null;   // в доме подсказок нет — ищем сами
@@ -697,20 +835,15 @@ function updateHud() {
     if (state.items.decor) chips.push(['Коробка с украшениями', '#D96B4A']);
     if (state.time.day === 5 && (state.day5.berry === 1 || state.day5.berry === 2)) chips.push([`Корзинка черники · ${state.day5.bushes.filter(Boolean).length} из ${state.day5.berry === 2 ? 4 : 5}`, '#4A5A9A']);
     if (state.items.grain && state.time.day === 3) chips.push(['Мешок зерна', '#D9B45A']); }
-  if (state.items.key && !state.open.kuryatnik) chips.push(['Ключ', '#E9B94A']);
+  if (state.items.key && !isOpen('kuryatnik')) chips.push(['Ключ', '#E9B94A']);
   if (state.step === 7 || state.step === 61) chips.push([`Яйца × ${state.items.eggs || 0}`, '#FFF6E3']);
-  // v203: вещи — под кнопкой «День N · Вещи (n)»; список открывается по нажатию
-  const dayTxt = state.time.day > 1 || state.time.phase !== 'day' ? `День ${state.time.day}` : '';
-  const html = chips.map(([t, c]) => `<span class="chip"><i style="background:${c}"></i>${t}</span>`).join('');
-  if ($('bag').innerHTML !== html) {
-    if (chips.length > hudBag.n) { const b = $('bagBtn'); b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); }
-    $('bag').innerHTML = html;
-  }
-  hudBag.n = chips.length;
-  const bb = $('bagBtn');
-  bb.hidden = !dayTxt && !chips.length;
-  bb.textContent = [dayTxt, chips.length ? `Вещи (${chips.length}) ${hudBag.open ? '▴' : '▾'}` : ''].filter(Boolean).join(' · ');
-  $('bag').hidden = !hudBag.open || !chips.length;
+  // v355: вещи — в окне «Вещи» (кнопка-мешочек); день и время суток — плашка рядом с кнопкой задания
+  if (chips.length > hudBag.n) { const b = $('bagBtn'); b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); }
+  hudBag.n = chips.length; hudBag.items = chips;
+  const ph = state.time.night ? 'ночь' : state.time.phase === 'evening' ? 'вечер' : state.time.phase === 'morning' ? 'утро' : 'день';
+  const dt = `День ${state.time.day} · ${ph}`;
+  if ($('dayChip').textContent !== dt) $('dayChip').textContent = dt;
+  if (!$('modal').hidden && $('modal').querySelector('.inv')) renderInv();
   // задание: при смене текста раскрывается на 5 с
   const qt = $('questText').textContent;
   if (qt !== hudQuest.last) { if (hudQuest.last !== null) questPeek(); hudQuest.last = qt; }
@@ -732,13 +865,15 @@ function updateHud() {
 }
 function progress() { save(); updateHud(); }
 // v203: сворачиваемые панели
-const hudBag = { open: false, n: 0 }, hudQuest = { last: null, pinned: false, timer: null };
-function questOpen(open) { $('questBox').classList.toggle('collapsed', !open); $('questBox').setAttribute('aria-expanded', open); }
+const hudBag = { open: false, n: 0, items: [] }, hudQuest = { last: null, pinned: false, timer: null };
+function questOpen(open) { $('questBox').classList.toggle('collapsed', !open); $('questBox').setAttribute('aria-expanded', open); $('questBtn').classList.toggle('on', open); $('questBtn').setAttribute('aria-expanded', open); }
 function questPeek() { if (hudQuest.pinned) return; questOpen(true); clearTimeout(hudQuest.timer); hudQuest.timer = setTimeout(() => { if (!hudQuest.pinned) questOpen(false); }, 5000); }
 function questToggle(e) { if (e) e.stopPropagation(); clearTimeout(hudQuest.timer); const open = $('questBox').classList.contains('collapsed'); hudQuest.pinned = open; questOpen(open); }
 $('questBox').addEventListener('click', questToggle);
 $('questBox').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); questToggle(e); } });
-$('bagBtn').addEventListener('click', e => { e.stopPropagation(); hudBag.open = !hudBag.open; $('bagBtn').setAttribute('aria-expanded', hudBag.open); updateHud(); });
+$('questBtn').addEventListener('click', questToggle);
+$('bagBtn').addEventListener('click', e => { e.stopPropagation(); if (!ui.open) openInv(); });
+$('menuBtn').addEventListener('click', e => { e.stopPropagation(); if (!ui.open) openPause(); });
 
 let toastTimer;
 function toast(msg, kind, ms) {
@@ -805,8 +940,8 @@ const VOICES = {
 let voicesOn = true;
 try { voicesOn = localStorage.getItem('farmVoices') !== 'off'; } catch (e) {}
 function voiceBlip(v, chunk, prog, text) {
-  if (!voicesOn || !music.ctx || music.ctx.state !== 'running' || !music.master) return;
-  const ctx = music.ctx, t = ctx.currentTime, d = v.dur / 1000;
+  if (!voicesOn || !music.sfx || !music.ctx || music.ctx.state !== 'running' || !music.master) return;
+  const ctx = music.ctx, t = ctx.currentTime, d = v.dur / 1000, sg = Math.pow(music.sfx / 100, 1.6);   // v355: громкость «Звуки» — отдельно от музыки
   let f = v.f * (1 + (Math.random() - 0.5) * 2 * v.wob);
   if (/[аеёиоуыэюяaeiouy]/i.test(chunk)) f *= 1.18;   // гласные чуть выше — похоже на слоги
   const end = text.trim().slice(-1);
@@ -814,8 +949,8 @@ function voiceBlip(v, chunk, prog, text) {
   const o = ctx.createOscillator(), flt = ctx.createBiquadFilter(), g = ctx.createGain();
   o.type = v.wave; o.frequency.setValueAtTime(f, t); o.frequency.linearRampToValueAtTime(f * 0.94, t + d);
   flt.type = 'lowpass'; flt.frequency.value = v.cut;
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.28 * v.vol, t + 0.006); g.gain.exponentialRampToValueAtTime(0.001, t + d);
-  o.connect(flt).connect(g).connect(music.master);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.28 * v.vol * sg, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0005, t + d);
+  o.connect(flt).connect(g).connect(ctx.destination);
   o.start(t); o.stop(t + d + 0.02);
 }
 // Мысли героини — отдельное окно (пунктир, курсив)
@@ -852,6 +987,127 @@ function advanceDialog() {
   } else renderLine();
 }
 $('sheet').addEventListener('click', advanceDialog);
+
+
+// ===================== Меню «Дерево и лён» (v355, Figma «Меню»): заставка, пауза, настройки, вещи, мод-меню =====================
+const ICON_SVG = {
+  horseshoe: '<svg viewBox="0 0 42 42" fill="none"><path d="M9.45 35.7V18.9C9.45 10.5 13.3 6.3 21 6.3C28.7 6.3 32.55 10.5 32.55 18.9V35.7H26.25V18.9C26.25 14.7 24.5 12.6 21 12.6C17.5 12.6 15.75 14.7 15.75 18.9V35.7H9.45Z" fill="#B9A27A" stroke-width="1.6" stroke-linejoin="round" stroke="#6B4523"/><g fill="#6B4523"><circle cx="12.6" cy="30.45" r="1.37"/><circle cx="12.6" cy="23.1" r="1.37"/><circle cx="14.7" cy="15.75" r="1.37"/><circle cx="29.4" cy="30.45" r="1.37"/><circle cx="29.4" cy="23.1" r="1.37"/><circle cx="27.3" cy="15.75" r="1.37"/></g></svg>',
+  shell: '<svg viewBox="0 0 42 42" fill="none"><path d="M21 34.65L6.3 18.9C7.7 11.2 12.6 7 21 6.3C29.4 7 34.3 11.2 35.7 18.9L21 34.65Z" fill="#F0CDB4" stroke-width="1.6" stroke-linejoin="round" stroke="#8A5A3A"/><g stroke="#8A5A3A" stroke-width="1.2" stroke-linecap="round"><path d="M21 34.65V7.35"/><path d="M21 34.65L13.65 8.93"/><path d="M21 34.65L28.35 8.93"/><path d="M21 34.65L8.93 13.65"/><path d="M21 34.65L33.08 13.65"/></g><path d="M24.15 32.55H17.85C16.69 32.55 15.75 33.49 15.75 34.65V35.7C15.75 36.86 16.69 37.8 17.85 37.8H24.15C25.31 37.8 26.25 36.86 26.25 35.7V34.65C26.25 33.49 25.31 32.55 24.15 32.55Z" fill="#E3B597" stroke-width="1.4" stroke="#8A5A3A"/></svg>',
+  lantern: '<svg viewBox="0 0 42 42" fill="none"><path d="M15 12a6 6 0 0 1 12 0" stroke="#3A2A1E" stroke-width="2.4"/><rect x="12.5" y="12" width="17" height="4" rx="1.5" fill="#3A2A1E"/><rect x="14" y="16" width="14" height="16" rx="3" fill="#FFD27A" stroke="#3A2A1E" stroke-width="2"/><circle cx="21" cy="24" r="3.5" fill="#FFF2C0"/><rect x="12.5" y="31" width="17" height="4" rx="1.5" fill="#3A2A1E"/></svg>',
+  key: '<svg viewBox="0 0 42 42" fill="none"><circle cx="14" cy="21" r="7" stroke="#8A6A1E" stroke-width="3" fill="#E9B94A"/><circle cx="14" cy="21" r="2.6" fill="#FFFAED"/><path d="M21 21H35M30 21V27M34.5 21V25.5" stroke="#8A6A1E" stroke-width="3" stroke-linecap="round"/></svg>',
+};
+const INV_LOOK = [   // [начало названия, короткая подпись, значок: картинка или svg]
+  ['Лейка', 'Лейка'], ['Ящик с инструментами', 'Инструменты'], ['Подкова', 'Подкова', 'svg:horseshoe'], ['Хлеб', 'Хлеб'],
+  ['Кувшин воды', 'Вода', 'assets/house/icons/water.webp'], ['Травы', 'Травы', 'assets/house/icons/herbs.webp'], ['Кружки отвара', 'Отвар', 'assets/house/icons/stew.webp'],
+  ['Старая сеть', 'Сеть'], ['Рыба', 'Рыба'], ['Ракушка', 'Ракушка', 'svg:shell'], ['Лампадка', 'Лампадка', 'svg:lantern'], ['Ключ от амбара', 'Ключ', 'svg:key'], ['Ключ', 'Ключ', 'svg:key'],
+  ['Коробка с украшениями', 'Украшения'], ['Корзинка черники', 'Черника'], ['Мешок зерна', 'Мешок зерна', 'assets/house/icons/barley.webp'], ['Яйца', 'Яйца', 'assets/house/icons/eggs.webp'],
+];
+const inv = { sel: 0 };
+function invItems() {
+  return hudBag.items.map(([t, color]) => {
+    const m = t.match(/^(.*?) × (\d+)$/), name = m ? m[1] : t, n = m ? +m[2] : 0;
+    const look = INV_LOOK.find(([k]) => name.startsWith(k)) || [name, name];
+    return { full: t, short: look[1], icon: look[2], color, n };
+  });
+}
+function invIcon(it) {
+  if (!it.icon) return `<div class="ic"><i class="tok" style="background:${it.color}"></i></div>`;
+  if (it.icon.startsWith('svg:')) return `<div class="ic">${ICON_SVG[it.icon.slice(4)]}</div>`;
+  return `<img src="${A(it.icon)}" alt="">`;
+}
+function renderInv() {
+  const box = $('invCells'); if (!box) return;
+  const items = invItems(), N = Math.max(9, Math.ceil(items.length / 3) * 3);
+  if (inv.sel >= items.length) inv.sel = 0;
+  let h = '';
+  for (let i = 0; i < N; i++) {
+    const it = items[i];
+    h += it ? `<button class="cell${i === inv.sel ? ' sel' : ''}" type="button" data-i="${i}" aria-label="${it.full}">${invIcon(it)}<span>${it.short}</span>${it.n > 1 ? `<span class="cnt">×${it.n}</span>` : ''}</button>` : '<div class="cell empty"></div>';
+  }
+  if (box.innerHTML !== h) box.innerHTML = h;
+  $('invHint').textContent = items.length ? items[inv.sel].full : 'Пока пусто';
+}
+const W_CLOSE = '<svg viewBox="0 0 16 16" fill="none"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="#FFF3D6" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const linenRunes = pos => `<div class="runes ${pos}">${runesSvg('FERMA-KETIL-FERMA', '#C98A3A')}</div>`;
+function openInv() {
+  inv.sel = 0;
+  openModal(`<div class="wpanel inv"><h2>Вещи</h2><button class="wclose" id="invClose" type="button" aria-label="Закрыть">${W_CLOSE}</button><div class="linen">${linenRunes('top')}<div class="cells" id="invCells"></div><p class="inv-hint" id="invHint"></p>${linenRunes('bot')}</div></div>`);
+  renderInv();
+  $('invClose').onclick = closeModal;
+  $('invCells').onclick = e => { const c = e.target.closest('.cell[data-i]'); if (c) { inv.sel = +c.dataset.i; renderInv(); } };
+}
+function sliderHtml(id, label, v) { return `<label class="wsl"><span class="wsl-top"><b>${label}</b><i id="${id}V">${v}%</i></span><input type="range" id="${id}" min="0" max="100" step="5" value="${v}" style="--p:${v}%" aria-label="${label}"></label>`; }
+function settingsBody() {
+  return `<div class="wsl-group">${sliderHtml('wMusic', 'Музыка', music.on ? music.vol : 0)}${sliderHtml('wSfx', 'Звуки', voicesOn ? music.sfx : 0)}
+    <div class="wtog"><b>Мод-меню</b><button class="switch" id="wMod" type="button" role="switch" aria-checked="${MOD.on}" aria-label="Мод-меню"></button></div></div>`;
+}
+function bindSettings() {
+  const sl = (id, set) => { const el = $(id); el.oninput = () => { const v = +el.value; el.style.setProperty('--p', v + '%'); $(id + 'V').textContent = v + '%'; set(v); }; };
+  sl('wMusic', v => { music.vol = v; music.on = v > 0; musicSave(); musicApply(0.08); });
+  sl('wSfx', v => { music.sfx = v; if (v > 0) voicesOn = true; try { localStorage.setItem('farmSfx', String(v)); localStorage.setItem('farmVoices', 'on'); } catch (e) {} });
+  $('wMod').onclick = () => {
+    MOD.on = !MOD.on; MOD.changed = !MOD.changed;
+    $('wMod').setAttribute('aria-checked', MOD.on);
+    try { localStorage.setItem('farmMod', MOD.on ? 'on' : 'off'); } catch (e) {}
+    document.body.classList.toggle('mod', MOD.on);
+    if (!MOD.on) devMenu(false);
+  };
+}
+function modApply() {   // мод-меню переключили — пересоздаём карту: замки на локациях появляются или пропадают
+  if (!MOD.changed) return;
+  MOD.changed = false; save(); scene.scene.restart();
+}
+function closeMenu() { closeModal(); $('modal').classList.remove('over'); modApply(); }
+function openPause() {
+  openModal(`<div class="wpanel"><h2>Пауза</h2><div class="linen">${linenRunes('top')}
+    <button class="wbtn" id="pGo" type="button">Продолжить</button>${settingsBody()}
+    <button class="cbtn" id="pReset" type="button">Начать заново</button><button class="cbtn" id="pTitle" type="button">На заставку</button>${linenRunes('bot')}</div></div>`);
+  bindSettings();
+  $('pGo').onclick = closeMenu;
+  $('pReset').onclick = () => confirmReset(openPause);
+  $('pTitle').onclick = () => { closeMenu(); showTitle(); };
+}
+function confirmReset(back) {
+  openModal(`<div class="wpanel"><h2>Начать заново?</h2><div class="linen"><p class="wtext">Весь прогресс сотрётся.</p>
+    <div class="wrow"><button class="cbtn" id="rNo" type="button">Отмена</button><button class="wbtn" id="rYes" type="button">Заново</button></div></div></div>`);
+  $('rNo').onclick = back;
+  $('rYes').onclick = () => { MOD.changed = false; $('modal').classList.remove('over'); hideTitle(); resetGame(); };
+}
+// --- заставка: после загрузки (и по кнопке «На заставку») ---
+const intro = { shown: false, title: false };
+function introProgress(p) {
+  const v = Math.round(p * 100);
+  $('loadPct').textContent = v + '%'; $('loadFill').style.width = v + '%'; $('loadKnob').style.left = v + '%';
+}
+function introReady() {
+  introProgress(1);
+  if (intro.shown) { if (!intro.title) $('loading').hidden = true; return; }
+  intro.shown = true;
+  const q = new URLSearchParams(location.search);
+  if (OVERVIEW || q.get('notitle')) { $('loading').hidden = true; return; }
+  setTimeout(showTitle, 250);
+}
+const hasProgress = () => state.step > 0 || state.time.day > 1;
+function showTitle() {
+  intro.title = true; ui.open = true; stopWalking(); devMenu(false);
+  $('introLoad').hidden = true;
+  const go = hasProgress();
+  $('introBtns').innerHTML = (go ? '<button class="wbtn" id="tGo" type="button">Продолжить</button><button class="cbtn" id="tNew" type="button">Новая игра</button>'
+    : '<button class="wbtn" id="tGo" type="button">Новая игра</button>') + '<button class="cbtn" id="tSet" type="button">Настройки</button>';
+  $('introBtns').hidden = false;
+  $('introVer').textContent = (go ? `День ${state.time.day} · ` : '') + `версия ${GAME_VERSION}`;
+  $('loading').hidden = false;
+  $('tGo').onclick = () => { hideTitle(); if (state.step === 0) setTimeout(() => toast('Коснись экрана и веди пальцем, чтобы идти', 'info'), 400); };
+  if (go) $('tNew').onclick = () => { $('modal').classList.add('over'); confirmReset(() => { closeModal(); $('modal').classList.remove('over'); ui.open = true; }); };
+  $('tSet').onclick = openSettings;
+}
+function hideTitle() { intro.title = false; $('loading').hidden = true; ui.open = !$('modal').hidden; }
+function openSettings() {
+  $('modal').classList.add('over');
+  openModal(`<div class="wpanel"><h2>Настройки</h2><div class="linen">${linenRunes('top')}${settingsBody()}<button class="wbtn" id="sOk" type="button">Готово</button>${linenRunes('bot')}</div></div>`);
+  bindSettings();
+  $('sOk').onclick = () => { closeMenu(); ui.open = intro.title; };
+}
 
 // --- Модальные окна ---
 function openModal(html) { $('modal').innerHTML = html; $('modal').hidden = false; ui.open = true; stopWalking(); musicUpdate(); }
@@ -1691,8 +1947,8 @@ function updateNight(time) {
 const MUSIC = { day: { file: 'assets/music/day.mp3', vol: 0.42 }, evening: { file: 'assets/music/evening.mp3', vol: 0.4 },
   game: { file: 'assets/music/minigame.mp3', vol: 0.4 },
   chase: { file: 'assets/music/chase2.mp3', vol: 0.42 } };   // v225: новый, тревожнее (120 bpm)   // v221: тревожная — прячемся от Торгеля (амбар, ночные прятки)   // v220: мини-игры в окошках — «Autumn's Lullaby in a Fabled Orchard»
-const music = { ctx: null, master: null, raw: {}, buf: {}, cur: null, on: true, vol: 80, started: false, fetching: {} };
-try { music.on = localStorage.getItem('farmSound') !== 'off'; const v = parseInt(localStorage.getItem('farmVolume'), 10); if (v >= 0 && v <= 100) music.vol = v; } catch (e) {}
+const music = { ctx: null, master: null, raw: {}, buf: {}, cur: null, on: true, vol: 80, sfx: 80, started: false, fetching: {} };
+try { music.on = localStorage.getItem('farmSound') !== 'off'; const v = parseInt(localStorage.getItem('farmVolume'), 10); if (v >= 0 && v <= 100) music.vol = v; const f = parseInt(localStorage.getItem('farmSfx'), 10); if (f >= 0 && f <= 100) music.sfx = f; } catch (e) {}
 const musicGain = () => music.on ? Math.pow(music.vol / 100, 1.6) : 0;   // v277: громкость (ползунок 0–100 %; по слуху — плавнее, чем прямо)
 // v234: музыку качаем не сразу, а после того как ферма загрузилась (раньше 12 МБ мелодий отнимали скорость у картинок при запуске);
 // день и вечер — по очереди сразу после запуска, мини-игры и погоню — когда понадобятся
@@ -2107,7 +2363,7 @@ function startLunch() {
     ['ketil', 'Выручишь? Хлеб возьми у отца, воды набери в колодце.'],
     ['ketil', 'А в саду, у пруда, живёт Арнхейнд — она знает травы. Попроси у неё отвара: в такую жару он лучше всякой воды.'],
     ['hero', 'Сейчас всё принесу!'],
-  ], () => { L.on = true; progress(); toast('Новое задание: обед для жнецов'); });
+  ], () => { L.on = true; progress(); unlockZone('sad'); toast('Новое задание: обед для жнецов'); });
 }
 function lunchArnheid() {
   const L = state.day2.lunch;
@@ -3493,7 +3749,7 @@ function d3Finale() {   // конец дня у курятника (оставл
 }
 function placeOlmar() {   // день 3: когда Ольмар «в пути» (отдельный персонаж) — у курятника его нет
   const st = d3st(), away = st === 6 || st === 7 || st === 9 || st === 10 || ((st === 11 || st === 14) && !!olm.char);
-  if (klara) { klara.setVisible(!away && state.open.kuryatnik); klaraLabel.setVisible(!away && state.open.kuryatnik); }
+  if (klara) { klara.setVisible(!away && isOpen('kuryatnik')); klaraLabel.setVisible(!away && isOpen('kuryatnik')); }
 }
 // поездка-сценка на телеге на троих: камера едет за телегой
 function cartRide(route, joke, onEnd) {
@@ -4411,8 +4667,8 @@ function solids() {
     [WORLD.x, -16, 548 - WORLD.x, 20], [628, -16, WORLD.w - 628, 20],      // забор между фермой и полем (проход у дорожки)
     ...FIELD_FENCES.map(y => [680, y - 10, 660, 14]),   // заборы вдоль поперечной дорожки в поле
   ];
-  if (!state.open.kuryatnik) list.push([692, 200, 16, 100]);
-  if (!state.open.sad) list.push([1030, 488, 100, 16]);   // калитка в сад
+  if (!isOpen('kuryatnik')) list.push([692, 200, 16, 100]);
+  if (!isOpen('sad')) list.push([1030, 488, 100, 16]);   // калитка в сад
   list.push([917, 741, 52, 22]);    // Арнхейнд
   if (zmeyNapping()) list.push([ZMEY_NAP.x - 34, ZMEY_NAP.y - 12, 68, 18]); else list.push([ANCHORS.zmey.x - 18, ANCHORS.zmey.y - 10, 36, 14]);
   if (cartSpot()) { const c = cartSpot(); list.push([c.x - 62, c.y - 14, 242, 16]); }   // телега Змея с лошадкой    // Змей (спит под деревом / у колодца)
@@ -4428,7 +4684,7 @@ function walkable(x, y) {
   if (house.active) return houseWalkable(x, y);
   if (x < WORLD.x + 18 || x > EXT_R - 18 || (x > WORLD.w - 18 && y > -12) || y < WORLD.top + 30 || y > WORLD.top + WORLD.h - 12) return false;   // v260: справа — только полоса двора
   if (y > 0 && x > FARM_W - 18) return false;   // ниже поля карта прежней ширины
-  if (!state.open[zoneAt(x, y)]) return false;
+  if (!isOpen(zoneAt(x, y))) return false;
   if (inHill(x, y) || inCrag(x, y) || inRiver(x, y) || inPond(x, y) || inStream(x, y) || inForest(x, y)) return false;
   const r = 12;
   for (const [sx, sy, sw, sh] of solids()) {
@@ -4458,7 +4714,7 @@ function hitTest(x, y) {
   if (house.active) { for (const [id, st] of Object.entries(HOUSE_STATIONS)) if (Math.abs(x - st.x) < 60 && y > st.top - 10 && y < HY + 420) return 'h:' + id; return null; }
   const near = (ax, ay, r) => (x - ax) ** 2 + (y - ay) ** 2 <= r * r;
   if (near(312, 343, 44)) return 'grandpa';
-  if (state.open.kuryatnik && near(940, 285, 44)) return 'klara';
+  if (isOpen('kuryatnik') && near(940, 285, 44)) return 'klara';
   if (near(ANCHORS.zmey.x, ANCHORS.zmey.y - (zmeyNapping() ? 10 : 35), 44)) return 'zmey';
   if (ride.active && ride.mode === 'escort' && ride.cart && near(ride.cart.x, ride.cart.y - 50, 80)) return 'cart';   // v271: нажали на повозку
   for (let i = 0; i < 4; i++) if (berryOpen(i) && near(BERRY_BUSH[i].x, BERRY_BUSH[i].y - 30, 70)) return 'berry' + i;   // v272: куст черники
@@ -4467,7 +4723,7 @@ function hitTest(x, y) {
   if (!hunt.active && torgelNpc && near(torgelNpc.x, torgelNpc.y - 44, 56)) return 'torgel';
   if (near(140, 545, 56)) return 'well';
   for (let i = 0; i < BEDS.length; i++) if ((!VEG_BEDS[i] || canHarvest(i)) && Math.abs(x - BEDS[i].x) < 32 && Math.abs(y - BEDS[i].y) < BEDS[i].len / 2 + 8) return 'bed' + i;
-  if (!state.open.kuryatnik && x > 664 && x < 736 && y > 186 && y < 314) return 'gate';
+  if (!isOpen('kuryatnik') && x > 664 && x < 736 && y > 186 && y < 314) return 'gate';
   if (nanaminChar && nanaminChar.visible && near(800, 1545, 44)) return 'nanamin';
   if (d4Spot() && near(ANCHORS.d4.x, ANCHORS.d4.y - 35, 48)) return 'd4';
   if (d3st() === 8) for (let i = 0; i < 3; i++) if (near(FOX_DENS[i].x, FOX_DENS[i].y, 46)) return 'den' + i;
@@ -4476,7 +4732,7 @@ function hitTest(x, y) {
   if (d3st() === 10 && near(D3.holeOut.x, D3.holeOut.y, 46)) return 'd3hole';
   if ((d3st() === 12 || d3st() === 16) && near(D3.cow.x, D3.cow.y - 40, 70)) return 'd3cow';
   if (thk.char && !thk.follow && near(ANCHORS.thorkel.x, ANCHORS.thorkel.y - 44, 54)) return 'thorkel';
-  if (state.open.sad && near(943, 721, 50)) return 'iro';
+  if (isOpen('sad') && near(943, 721, 50)) return 'iro';
   if (near(ANCHORS.kale.x, ANCHORS.kale.y - 35, 48)) return 'kale';
   if (thorfinnChar && thorfinnChar.visible && thor.mode === 'idle' && near(thorfinnChar.x, thorfinnChar.y - 35, 44)) return 'thorfinn';
   if (near(ANCHORS.ketil.x, ANCHORS.ketil.y - 40, 48)) return 'ketil';
@@ -4578,8 +4834,8 @@ function nearest() {
     .concat(herbs.map((h, i) => h && h.active ? 'herb' + i : null).filter(Boolean))
     .concat(ride.active && ride.mode === 'escort' && ride.cart ? ['cart'] : []);
   for (const id of ids) {
-    if (id === 'klara' && !state.open.kuryatnik) continue;
-    if (id === 'gate' && state.open.kuryatnik) continue;
+    if (id === 'klara' && !isOpen('kuryatnik')) continue;
+    if (id === 'gate' && isOpen('kuryatnik')) continue;
     if (id.startsWith('pen') && (nm.stage !== 1 || nm.fixed[+id[3]])) continue;
     if (id.startsWith('bed') && !VEG_BEDS[+id.slice(3)] && !(+id.slice(3) < QUEST_BEDS && state.items.can && !state.watered[+id.slice(3)])) continue;   // v198: без тестового меню грядок
     if (id === 'door' && state.time.phase !== 'evening' && state.step !== 71 && !skirMode()) continue;
@@ -4593,7 +4849,7 @@ function nearest() {
     if ((id === 'd3stone' && d3st() !== 9) || (id === 'd3hole' && d3st() !== 10) || (id === 'd3cow' && d3st() !== 12 && d3st() !== 16)) continue;
     if (id === 'thorkel' && (!thk.char || thk.follow)) continue;
     if (id === 'klara' && olm.follow) continue;
-    if (id === 'iro' && !state.open.sad) continue;
+    if (id === 'iro' && !isOpen('sad')) continue;
     if (id === 'chop' && !(state.nanamin.stage === 1 && state.nanamin.tools === 2)) continue;
     if (id === 'barn' && !barnOpen()) continue;
     if (id.startsWith('berry') && !berryOpen(+id.slice(5))) continue;   // v272
@@ -6841,7 +7097,7 @@ const FENCE_FRAMES = {"post":[718,0,38,119],"rails":[0,279,290,119],"rail-side":
 const FENCE_K = 1.2;      // масштаб забора (крупнее прежнего — соразмерно домам, деревьям и героине); линии заборов те же
 const FS = FENCE_K / 2.96;      // единиц мира на пиксель атласа
 const F_SRC = 3.7 / FENCE_K;    // пикселей исходного листа на единицу мира (для размеров, снятых с листа)
-const fenceObjs = { static: [], coop: [], pen: [] };
+const fenceObjs = { static: [], coop: [], pen: [], sad: [] };
 const fW = k => FENCE_FRAMES[k][2] * FS, fH = k => FENCE_FRAMES[k][3] * FS;
 function registerFenceFrames() {
   const t = scene.textures.get('fence');
@@ -6914,17 +7170,18 @@ function fenceV(list, x, y1, y2, gaps = [], step = 62 * FENCE_K) {
     }
   }
 }
+function drawSadGate() { clearFence(fenceObjs.sad); fenceH(fenceObjs.sad, 1030, 1130, 500, [[1030, 1130, isOpen('sad') ? 'gate-open' : 'gate']]); }
 // Калитка курятника — в заборе сбоку между огородом и курятником
 function drawGate() {
   clearFence(fenceObjs.coop);
-  fenceV(fenceObjs.coop, 700, 0, 1000, [[196, 304, state.open.kuryatnik ? 'gate-open' : 'gate']]);
+  fenceV(fenceObjs.coop, 700, 0, 1000, [[196, 304, isOpen('kuryatnik') ? 'gate-open' : 'gate']]);
 }
 const FIELD_FENCES = [-514];   // v167: только между верхним средним участком и дорожкой (нижний забор убран), x 680–1340
 function drawFences() {
   registerFenceFrames();
   for (const l of Object.values(fenceObjs)) { l.length = 0; l.posts = []; }
   const L = fenceObjs.static;
-  fenceH(L, 700, OZERO_X, 500, [[1030, 1130, state.open.sad ? 'gate-open' : 'gate']]);   // забор сада с калиткой
+  fenceH(L, 700, OZERO_X, 500, [[1030, 1130, 'none']]); drawSadGate();   // забор сада с калиткой (v355: калитка — отдельно, открывается по сюжету)
   fenceH(L, WORLD.x, FARM_W, 1000, [[604, 700, 'pass'], [1790, 1880, 'gate-open']]);   // + открытые ворота из сада на пастбище      // между фермой и пастбищем, проход у дорожки (правый столбик — на углу забора курятника)
   fenceH(L, WORLD.x, STREAM_GAP[0], 0, [[548, 628, 'pass']]);         // между фермой и полем, проход у дорожки (v260: до ручья)
   fenceH(L, STREAM_GAP[1], KETIL_YARD.x2, 0);                          // за ручьём — дальше, он же нижний забор двора Кетиля
@@ -10270,6 +10527,7 @@ class FarmScene extends Phaser.Scene {
   constructor() { super('farm'); }
   preload() {
     // все картинки — с меткой версии игры: так новая версия страницы никогда не возьмёт старую картинку из хранилища
+    this.load.on('progress', introProgress);   // v355: ползунок на табличке «Загрузка»
     const loadImg = this.load.image.bind(this.load);
     this.load.image = (k, u) => loadImg(k, A(u));
     // картинка не загрузилась (плохая сеть) — пробуем ещё раз, иначе Phaser рисует вместо неё зелёную сетку
@@ -10372,9 +10630,9 @@ class FarmScene extends Phaser.Scene {
 
     // Ольмар: светлые волосы зачёсаны назад, хвостик, лёгкая щетина; синяя туника, серые рукава, светлые штаны, сапоги, меч в коричневых ножнах
     klara = makeChar(OLMAR_LOOK);   // v332: рисованный
-    klara.setPosition(940, 320).setDepth(320).setVisible(state.open.kuryatnik);
+    klara.setPosition(940, 320).setDepth(320).setVisible(isOpen('kuryatnik'));
     klara.bodyG.scaleX = -1;
-    klaraLabel = nameLabel('Ольмар', 940, 242).setVisible(state.open.kuryatnik);
+    klaraLabel = nameLabel('Ольмар', 940, 242).setVisible(isOpen('kuryatnik'));
     placeOlmar();   // v212: в день 3, пока Ольмар «в походе», у курятника его нет
     Object.assign(thk, { char: null, follow: false }); placeThorkel();   // v213: Торкель
     // Змей: тёмные волнистые волосы, щетина, туника сливового цвета, серые штаны, высокие сапоги, меч на поясе
@@ -10414,9 +10672,9 @@ class FarmScene extends Phaser.Scene {
     const p = walkable(state.pos.x, state.pos.y) ? state.pos : { x: 300, y: 430 };
     player.setPosition(p.x, p.y);
 
-    if (!state.open.kuryatnik) makeLock('kuryatnik', [708, 0, OZERO_X - 708, 488], 'Курятник', 'Откроется по ходу игры');
-    if (!state.open.skaly) makeLock('skaly', [OZERO_X + 8, 0, FARM_W - OZERO_X - 8, 984], 'Скалы', 'Откроется по ходу игры');
-    if (!state.open.sad) makeLock('sad', [700, 504, OZERO_X - 700, 496], 'Сад', 'Будет в полной версии');
+    if (!isOpen('kuryatnik')) makeLock('kuryatnik', [708, 0, OZERO_X - 708, 488], 'Курятник', 'Откроется по ходу игры');
+    if (!isOpen('skaly')) makeLock('skaly', [OZERO_X + 8, 0, FARM_W - OZERO_X - 8, 984], 'Скалы', 'Откроется по ходу игры');
+    if (!isOpen('sad')) makeLock('sad', [700, 504, OZERO_X - 700, 496], 'Сад', 'Откроется по ходу игры');
 
     // маркер «!» над целью задания
     marker = this.add.container(0, 0).setDepth(6000);
@@ -10473,9 +10731,9 @@ class FarmScene extends Phaser.Scene {
 
     updateHud();
     releaseStick();
-    $('loading').hidden = true;
+    introReady();   // v355: заставка с кнопками — один раз после загрузки
     if (!musicPrefetch.done) { musicPrefetch.done = true; setTimeout(musicPrefetch, 300); }   // v234: музыка — после загрузки фермы
-    if (state.step === 0) this.time.delayedCall(700, () => toast('Коснись экрана и веди пальцем, чтобы идти', 'info'));
+    if (state.step === 0 && !intro.title && intro.shown && $('loading').hidden) this.time.delayedCall(700, () => toast('Коснись экрана и веди пальцем, чтобы идти', 'info'));
   }
 
   update(time, dt) {
