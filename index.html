@@ -92,7 +92,7 @@ body{height:100%;margin:0;background:var(--grass-deep);color:var(--ink);font-fam
 
 .toast{position:absolute;left:50%;top:calc(170px + var(--sat));transform:translate(-50%,-8px);max-width:calc(100% - 32px);text-align:center;
   background:var(--leaf);color:#fff;font-family:var(--display);font-weight:600;font-size:19px;padding:9px 18px;border-radius:14px;
-  border:3px solid var(--wood);box-shadow:0 4px 0 rgba(46,36,24,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+  border:3px solid var(--wood);box-shadow:0 4px 0 rgba(46,36,24,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:6}   /* v360: поверх стены с листками в доме */
 .toast.info{background:var(--paper);color:var(--ink)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -206,7 +206,7 @@ body.in-house .hud{z-index:4}   /* v285: «Задание» поверх сте�
 .sound-cue{position:absolute;left:0;top:0;width:44px;height:44px;opacity:.92;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}   /* v300: шорох за экраном */
 .cs-grain{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;font-size:18px;padding:10px 20px}
 .house-exit{position:absolute;right:10px;z-index:4;font-size:14px;padding:6px 12px}
-#houseExit{position:static;align-self:flex-start;margin:4px auto 0 0;pointer-events:auto;white-space:nowrap}   /* v291: рядом с плашкой задания */
+#houseExit{position:absolute;left:50%;right:auto;transform:translateX(-50%);margin:0;pointer-events:auto;white-space:nowrap;z-index:5}   /* v360: по центру, сразу под стеной с листками рецепта (top — в updateHouse) */
 body.in-house .stick-zone .stick{display:none}
 body.reaping .side .ghost-btn, body.reaping .stick-zone .stick, body.reaping .bubble, body.reaping .guide{display:none!important}
 #reapExit{top:calc(150px + var(--sat))}
@@ -459,7 +459,7 @@ body.mod #devMenu:not([hidden]){display:flex!important}
   <div class="hud">
     <div class="hud-left"><div class="hud-row"><button class="rbtn" id="questBtn" type="button" aria-label="Задание" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4h11a2 2 0 0 1 2 2v1h-4" stroke="#FFF3D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1h10" stroke="#FFF3D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 4a2 2 0 0 0-2 2v11" stroke="#FFF3D6" stroke-width="2" stroke-linecap="round"/><path d="M8.5 9h4.5M8.5 12.5h4.5" stroke="#FFF3D6" stroke-width="1.8" stroke-linecap="round"/></svg></button><span class="daychip" id="dayChip"></span></div>
     <div class="quest collapsed" id="questBox" role="button" tabindex="0" aria-expanded="false"><div class="label"><span id="questLabel">Задание</span><span class="qarrow" aria-hidden="true"></span></div><div class="text" id="questText"></div><div class="sub" id="sideQuest" hidden></div></div>
-    <button class="ghost-btn house-exit" id="houseExit" type="button" hidden>Выйти из дома</button></div>
+    </div>
     <div class="side"><button class="rbtn" id="menuBtn" type="button" aria-label="Меню"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M8 9.5h14M8 15h14M8 20.5h14" stroke="#FFF3D6" stroke-width="2.6" stroke-linecap="round"/></svg></button><button class="rbtn" id="bagBtn" type="button" aria-label="Вещи"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M11.5 8.5L9 4.5C11 5.5 13 5.73333 15 5.2C17 5.73333 19 5.5 21 4.5L18.5 8.5H11.5Z" fill="#FFF3D6"/><path d="M11.5 9.5C6.50001 12.5 4.26668 16.3333 4.80001 21C5.33334 25 8.73334 27 15 27C21.2667 27 24.6667 25 25.2 21C25.7333 16.3333 23.5 12.5 18.5 9.5H11.5Z" fill="#FFF3D6"/><path d="M18.2 7.8H11.8C11.082 7.8 10.5 8.38203 10.5 9.1C10.5 9.81797 11.082 10.4 11.8 10.4H18.2C18.918 10.4 19.5 9.81797 19.5 9.1C19.5 8.38203 18.918 7.8 18.2 7.8Z" fill="#C98A3A"/><path d="M17 10.2C18.6667 12.0667 19.2 13.8 18.6 15.4" stroke-width="1.6" stroke-linecap="round" stroke="#C98A3A"/><path opacity="0.5" d="M9 19C13 20.6667 17 20.6667 21 19" stroke-width="1.2" stroke-linecap="round" stroke="#6B4523"/></svg></button><button class="ghost-btn" id="soundBtn" type="button" aria-expanded="false" aria-controls="volMenu">Звук ▾</button><div class="dev-menu vol-menu" id="volMenu" hidden><div class="dev-title">Громкость: <span id="volVal">80%</span></div><input type="range" id="volRange" min="0" max="100" step="5" value="80" aria-label="Громкость"><button class="ghost-btn" id="muteBtn" type="button">Выключить звук</button></div><button class="ghost-btn" id="resetBtn" type="button">Заново</button><button class="ghost-btn wchip" id="devBtn" type="button" aria-expanded="false" aria-controls="devMenu">Тест ▾</button>
       <div class="dev-menu" id="devMenu" hidden>
         <div class="dev-title">Перейти к дню</div>
@@ -469,6 +469,7 @@ body.mod #devMenu:not([hidden]){display:flex!important}
       </div><div class="bag" id="bag" hidden></div></div>
   </div>
   <div class="recipe" id="recipe" hidden></div>
+  <button class="ghost-btn house-exit" id="houseExit" type="button" hidden>Выйти из дома</button>
   <div class="shelf" id="shelf" hidden></div>
   <button class="ghost-btn house-exit" id="reapExit" type="button" hidden>Отдохнуть</button>
   <button class="ghost-btn house-exit" id="lampBtn" type="button" hidden>Лампадка: вкл</button>
@@ -502,7 +503,7 @@ body.mod #devMenu:not([hidden]){display:flex!important}
 <script>
 // ===================== Общие настройки =====================
 const DPR = Math.min(window.devicePixelRatio || 1, 3);
-const GAME_VERSION = 359;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
+const GAME_VERSION = 360;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
 // v293: отпечатки файлов (tools/update_hashes.py) — картинки просим с ?h=отпечаток: новая версия докачивает только изменённые
 const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/chars/arnheid.webp":"1939ca75","assets/chars/einar.webp":"e0205748","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/ketil.webp":"80a5ab57","assets/chars/olmar.webp":"fb8c500b","assets/chars/reapers.webp":"04b665c1","assets/chars/sverkel.webp":"ae108ea0","assets/chars/thorfinn.webp":"2fdb3673","assets/chars/thorkel.webp":"d98381f6","assets/chars/torgel.webp":"e174d70f","assets/chars/zmey.webp":"32cff47a","assets/coop-ladder.webp":"2f29d75d","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/cowshed/L00.webp":"d77b1191","assets/cowshed/L01.webp":"3ca15287","assets/cowshed/L02.webp":"732e6024","assets/cowshed/L03.webp":"c7aba583","assets/cowshed/L04.webp":"462edff6","assets/cowshed/L05.webp":"1757df9f","assets/cowshed/L06.webp":"1757df9f","assets/cowshed/L07.webp":"18204b7b","assets/cowshed/L08.webp":"8e3696ae","assets/cowshed/L09.webp":"9113807b","assets/cowshed/L10.webp":"aaf94161","assets/cowshed/L11.webp":"cb26f7ff","assets/cowshed/L12.webp":"dc1ce424","assets/cowshed/L13.webp":"5484a595","assets/cowshed/L14.webp":"19d13975","assets/cowshed/L15.webp":"70c552d9","assets/cowshed/L16.webp":"117fad88","assets/cowshed/L17.webp":"5094a5c4","assets/cowshed/L18.webp":"5094a5c4","assets/cowshed/L19.webp":"5094a5c4","assets/cowshed/L20.webp":"8ad1f7f7","assets/cowshed/L21.webp":"008cc7d4","assets/cowshed/L26.webp":"643cbd05","assets/cowshed/L27.webp":"f463a894","assets/fence/fence.png":"482a4ab6","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-2.webp":"1c3097dd","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"cfc050fe","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/menu/title-bg.webp":"b7173c23","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/evening.mp3":"8bdc2ab9","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign.webp":"cfa0cd37","assets/props/statue.webp":"a0c3abaf","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/river-0.webp":"906e734e","assets/river/river-1.webp":"b8b268e1","assets/river/river-paint-L.webp":"6325b65b","assets/river/river-paint-R.webp":"fda3ebb5","assets/river/river-water-L.webp":"1e025299","assets/river/river-water-R.webp":"870c99a6","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"b0ab36be","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/rocks/crag-a1.webp":"5004a480","assets/rocks/crag-a2.webp":"7d3da2f5","assets/rocks/crag-a3.webp":"577b8f93","assets/rocks/crag-a4.webp":"40b6e632","assets/rocks/crag-a5.webp":"a2bf17ec","assets/rocks/crag-a6.webp":"45d61844","assets/rocks/crag-b1.webp":"b0a55520","assets/rocks/crag-b2.webp":"636ed38e","assets/rocks/crag-b3.webp":"6257df6c","assets/rocks/crag-b4.webp":"62122a9c","assets/rocks/crag-b5.webp":"1d5b2d7e","assets/rocks/crag-b6.webp":"369d62bc","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","icons/apple-touch-icon.png":"656106e4","icons/icon-192.png":"717eb487","icons/icon-512.png":"87ee4575","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"2d945479"}; // @@HASHES@@
 const A = p => p + '?h=' + (ASSET_HASH[p] || GAME_VERSION);
@@ -578,9 +579,9 @@ const PEN_SPOTS = [{ x: 180, y: 1500 }, { x: 440, y: 1750 }, { x: 710, y: 1470 }
 const COW_HOMES = [{ x: 1080, y: 1200 }, { x: 930, y: 1720 }, { x: 330, y: 1880 }, { x: 1700, y: 1450 },
                    { x: 2230, y: 1330 }, { x: 420, y: 1230 }, { x: 2150, y: 1800 }, { x: 2600, y: 1650 }];   // пастбище теперь на всю ширину
 
-const BEDS = [...[348.5, 414.5, 480.5, 546.5].map(x => ({ x, y: 737.5, len: 295 })),   // центр и длина грядки (len); первые 3 — сюжетные (полив)
+const BEDS = [...[348.5, 414.5, 480.5, 546.5].map(x => ({ x, y: 737.5, len: 295 })),   // центр и длина грядки (len); первые 4 — сюжетные (полив)
   ...[-312, -246, -180, -114, -48].map(x => ({ x, y: 740, len: 290 }))];   // ряды слева от колодца; шаг рядов 66 (v106)
-const QUEST_BEDS = 3;
+const QUEST_BEDS = 4;
 
 // Точки, к которым героиня подходит, и дистанция, с которой срабатывает действие
 const ANCHORS = {
@@ -636,7 +637,7 @@ function anchorOf(id) {
 const freshState = () => ({
   step: 0,
   items: { can: false, key: false, eggs: 0 },
-  watered: [false, false, false],
+  watered: [false, false, false, false],
   bedCrop: [],   // ВРЕМЕННО для тестов: что выращено на грядке ('kapusta' | 'tykva' | 'rostki' | 'pustaya')
   open: { ogorod: true, kuryatnik: true, sad: true, pastbishe: true, pole: true, skaly: true, more: true }, // ВРЕМЕННО для тестов: все локации открыты сразу
   pos: { x: 300, y: 430 },
@@ -675,6 +676,7 @@ function loadState() {
       }
       if (s.day3 && s.day3.stage >= 2 && !s.day3.cartAt) st.day3.cartAt = 'yard';   // сохранения v170: Змей уже у Кетиля
       if (st.day3.stage >= 2 && st.day3.cartAt === 'cow') st.day3.cartAt = 'field';   // v180: после первой поездки Змей ждёт у поля
+      while (st.watered.length < QUEST_BEDS) st.watered.push(st.step >= 3);   // v360: грядок для полива стало 4
       const nc = st.nanamin.cows;
       while (nc.length < COW_HOMES.length) nc.push(st.nanamin.stage >= 3 ? 2 : 0);
       return st;
@@ -774,7 +776,7 @@ function questText() {
   return [
     'Поговори со Сверкелем',
     'Возьми лейку у колодца',
-    `Полей грядки: ${n} из 3`,
+    `Полей грядки: ${n} из ${QUEST_BEDS}`,
     'Вернись к Сверкелю',
     'Открой калитку в курятник',
     'Познакомься с Ольмаром',
@@ -1202,7 +1204,7 @@ function startDay3() {
 function devJump(day) {
   const s = freshState();
   if (day >= 2) {   // день 1 пройден целиком: огород, Змей, куры, ужин, загон и коровы Эйнара
-    Object.assign(s, { step: 8, watered: [true, true, true], cookQuest: false });
+    Object.assign(s, { step: 8, watered: [true, true, true, true], cookQuest: false });
     s.items.key = true;
     Object.assign(s.nanamin, { seen: true, stage: 4, fixed: [true, true, true], cows: COW_HOMES.map(() => 2), visited: true, tools: 5, barn: { round1: true, helped: 'zmey' } });
     s.time = { day: 2, phase: 'day' };
@@ -1330,7 +1332,7 @@ function interact(id) {
     if (i >= QUEST_BEDS || !s.items.can || s.watered[i]) return;   // v198: тестовое меню грядок выключено (testBed оставлен в коде)
     s.watered[i] = true; drawBed(i); splash(BEDS[i].x, BEDS[i].y - 10);
     const n = s.watered.filter(Boolean).length;
-    if (n === 3) { s.step = 3; toast('Все грядки политы!'); } else toast(`Полито ${n} из 3`, 'info');
+    if (n === QUEST_BEDS) { s.step = 3; toast('Все грядки политы!'); } else toast(`Полито ${n} из ${QUEST_BEDS}`, 'info');
     progress(); return;
   }
   if (id === 'gate') {
@@ -1345,13 +1347,12 @@ function talkGrandpa() {
   if (s.step === 0) return showDialog([
     ['grandpa', 'Вот и ты! Добро пожаловать на нашу ферму.'],
     ['grandpa', 'Хозяйство совсем заросло, одному мне не справиться.'],
-    ['grandpa', 'Начнём с огорода. Возьми лейку у колодца и полей все три грядки.'],
+    ['grandpa', 'Начнём с огорода. Возьми лейку у колодца и полей все четыре грядки.'],
   ], () => { s.step = 1; progress(); });
   if (s.step === 3) return showDialog([   // реплики — черновик
     ['grandpa', 'Ох, какие всходы! Сразу видно — рука лёгкая.'],
     ['grandpa', 'А теперь сходи представься Змею. Он у нас за порядком следит и должен знать в лицо всех, кто работает на ферме.'],
     ['grandpa', 'А то, чего доброго, примет тебя за чужую да погонит со двора.'],
-    ['grandpa', 'Ищи его в огороде, внизу слева. Небось опять дремлет под деревом…'],
     ['grandpa', 'И вот ещё что: как освоишься — с тебя ужин. Готовить на всех теперь будешь ты, а то от моей стряпни уже все разбегаются.'],
   ], () => { s.step = 31; toast('Новое задание: найди Змея'); progress(); });
   if (s.step === 7) return showDialog([
@@ -1361,8 +1362,8 @@ function talkGrandpa() {
   ], () => { s.step = 71; s.cookQuest = true; s.cook = { stage: 0 }; toast('Новое задание: свари ужин'); progress(); });
   const idle = {
     1: 'Лейка висит у колодца, слева от грядок.',
-    2: 'Полей все три грядки, они совсем пересохли.',
-    31: 'Змей где-то в огороде, внизу слева, под деревом. Буди смелее — он только делает вид, что охраняет.',
+    2: 'Полей все четыре грядки, они совсем пересохли.',
+    31: 'Нашла Змея? Не робей — он только делает вид, что охраняет.',
     4: 'Калитка справа, в конце дорожки.',
     5: 'Ольмар только с виду важничает. Парень он добрый, сам увидишь.',
     6: 'Ольмар просил помочь с яйцами? Без этого он тебя не отпустит.',
@@ -1538,7 +1539,7 @@ function wakeZmey() {
   if (zmeyZzz) { zmeyZzz.forEach(z => { scene.tweens.killTweensOf(z); z.destroy(); }); zmeyZzz = null; }
   zmeyChar.wakeUp(); zmeyChar.setAngle(0).setPosition(zmeyChar.x, ZMEY_NAP.y);   // v219: просыпается — садится и вскакивает
   zmeyChar.list[0].setVisible(true); if (placeZmey.napShadow) placeZmey.napShadow.setVisible(false);
-  zmeyChar.bodyG.scaleX = player.x < zmeyChar.x ? -1 : 1;
+  zmeyChar.bodyG.scaleX = player.x < zmeyChar.x ? 1 : -1;   // v360: картинка смотрит влево — героиня слева → без отражения
   ANCHORS.zmey.mark = -118;   // встал — значок задания над головой, а не на лице
   showDialog([
     ['thought', 'Он что, спит? Прямо посреди дня, на улице?..'],
@@ -2191,8 +2192,30 @@ const herd = { active: false, escT: 0, talkT: 4, squeakT: 0, bubble: null };
 const OLMAR = { x: 940, y: 320 };
 const OLMAR_LOOK = { skin: 0xEBC09A, dress: 0x3E5A86, tunic: true, sleeves: 0x9CA3A8, belt: 0x3A2A1E, buckle: 0xC9CDD0, legs: 0xD8C7A0, boots: 0x8A6A44,
   hair: 'swept', hairColor: 0xD9A24A, tail: true, stubble: true, brows: true, smirk: true, noBlush: true, longsword: true, scabbard: 0x6B3A26, painted: 'olmar' };   // v212: как у Ольмара на ферме; v332 — рисованный
+// v360: на время мини-игры Ольмар прячется за курятником — выглядывает из-за правой стены; курица рядом — пугается
+const OLMAR_HIDE = { x: 1352, y: 190 };
+const olmarAt = () => herd.active && klara ? { x: klara.x, y: klara.y } : OLMAR;
+function olmarWalk(to, done) {   // идёт по двору «уголком»: сначала вдоль, потом вверх/вниз (за курятником — позади него)
+  if (!klara) return done && done();
+  scene.tweens.killTweensOf(klara);
+  const pts = to === OLMAR_HIDE ? [{ x: to.x, y: klara.y }, to] : [{ x: klara.x, y: to.y }, to];
+  const step = i => {
+    if (i >= pts.length) { klara.setDepth(to === OLMAR_HIDE ? COOP.y - 30 : to.y); klara.bodyG.scaleX = -1; Object.assign(ANCHORS.klara, { x: to.x, y: to.y }); return done && done(); }
+    const q = pts[i], d = Math.hypot(q.x - klara.x, q.y - klara.y);
+    if (d < 2) return step(i + 1);
+    scene.tweens.add({ targets: klara, x: q.x, y: q.y, duration: d / 0.16, onUpdate: () => { klara.setDepth(klara.y < COOP.y && klara.x > COOP.x - COOP.w / 2 ? COOP.y - 30 : klara.y); klaraLabel.setPosition(klara.x, klara.y - 78); }, onComplete: () => step(i + 1) });
+  };
+  step(0);
+}
+function olmarHide(walk) {
+  if (!klara) return;
+  if (walk) return olmarWalk(OLMAR_HIDE);
+  klara.setPosition(OLMAR_HIDE.x, OLMAR_HIDE.y).setDepth(COOP.y - 30); klara.bodyG.scaleX = -1;
+  klaraLabel.setPosition(OLMAR_HIDE.x, OLMAR_HIDE.y - 78); Object.assign(ANCHORS.klara, OLMAR_HIDE);
+}
 function startHerd() {
   herd.active = true; herd.escT = 14; herd.talkT = 5;
+  olmarHide(!!(klara && klara.visible));
   chickens.forEach((c, i) => {
     scene.tweens.killTweensOf(c);
     c.setVisible(true).setAlpha(1).setScale(1); c.depthFix = null; c.hNext = null; c.hVisit = false;
@@ -2203,8 +2226,10 @@ function startHerd() {
 }
 function olmarSay(text, jump) {
   if (herd.bubble) herd.bubble.destroy();
-  herd.bubble = scene.add.text(OLMAR.x, OLMAR.y - 104, text, { fontFamily: 'Nunito, system-ui, sans-serif', fontStyle: '700', fontSize: '15px', color: '#2E2418',
+  const at = olmarAt();
+  herd.bubble = scene.add.text(at.x, at.y - 104, text, { fontFamily: 'Nunito, system-ui, sans-serif', fontStyle: '700', fontSize: '15px', color: '#2E2418',
     backgroundColor: '#FFFDF4', padding: { x: 8, y: 5 }, wordWrap: { width: 200 }, align: 'center', resolution: 3 }).setOrigin(0.5, 1).setDepth(4100);
+  if (herd.active && at.x > COOP.x) herd.bubble.setOrigin(1, 1).setPosition(at.x - 12, at.y - 60);   // v360: из-за курятника — облачко левее, над крышей (не у края экрана)
   const b = herd.bubble; scene.time.delayedCall(2600, () => { if (b.active) scene.tweens.add({ targets: b, alpha: 0, duration: 300, onComplete: () => b.destroy() }); });
   if (jump && klara && klara.setScared) klara.setScared(1000);   // v332: «Ай! Кыш-кыш!» — испуг
   if (jump && klara && !REDUCED && !klara.painted) scene.tweens.add({ targets: klara, y: OLMAR.y - 14, duration: 120, yoyo: true, ease: 'Quad.easeOut' });
@@ -2248,7 +2273,8 @@ function herdHen(c, dt) {
     c.legB.angle = c.legF.angle = 0; c.body.y = c.bodyY0;
     Object.assign(c, { mode: 'climbing', t: 0, sx: c.x, sy: c.y, depthFix: COOP.y - 10, hVisit: false, fleeing: false }); c.g.scaleX = 1;
   }
-  if (Math.hypot(c.x - OLMAR.x, c.y - OLMAR.y) < 55 && herd.squeakT <= 0) { herd.squeakT = 3.5; olmarSay('Ай! Кыш-кыш!', true); }
+  const om = olmarAt();
+  if (Math.hypot(c.x - om.x, c.y - om.y) < 85 && herd.squeakT <= 0) { herd.squeakT = 2.5; olmarSay('Ай! Кыш-кыш!', true); }   // v360: прячется за курятником — пугается, когда курица подходит к углу
 }
 function updateHerd(dt) {
   if (!herd.active) return;
@@ -2265,6 +2291,7 @@ function updateHerd(dt) {
   if (inside >= 6 && chickens.every(c => c.mode === 'asleep')) {
     herd.active = false;
     if (herd.bubble) herd.bubble.destroy();
+    olmarWalk(OLMAR);   // v360: выходит из-за курятника
     showDialog([
       ['klara', 'Все шесть! Вот это… да. Я бы, конечно, и сам. Просто давал тебе потренироваться.'],
       ['klara', 'Слушай, раз уж ты такая смелая… Они в соломе яиц нанесли, пока гуляли. Соберёшь? Восемь штук.'],
@@ -2501,7 +2528,7 @@ function leaveHouse() {
   house.active = false; house.serving = false; house.guests.forEach(g => g.destroy()); house.guests = [];
   player.setScale(house.prevScale || 1);
   player.setPosition(ANCHORS.door.x, ANCHORS.door.y + 34); facing = 1;
-  ['recipe', 'shelf', 'houseExit'].forEach(id => $(id).hidden = true);
+  ['recipe', 'shelf', 'houseExit'].forEach(id => $(id).hidden = true); $('toast').style.top = '';
   const cam = scene.cameras.main; document.body.classList.remove('in-house'); cam.setBounds(WORLD.x, WORLD.top, WWX, WORLD.h); fitCamera();
   cam.startFollow(player, false, 1, 1); cam.centerOn(player.x, player.y); updateHud();
 }
@@ -2528,7 +2555,7 @@ function updateHouse(dt, force) {
   cam.centerOn(cx, cy);
   for (const f of house.fg) f.x = f.baseX - (cx - (HX + HW / 2)) * 0.06;   // передний план — чуть быстрее
   if (force) {
-    { const re = $('recipe'), RS = recipeSize(); re.style.top = '0px'; re.style.height = topPx + 'px'; re.style.paddingTop = (RS.top + 12) + 'px'; re.style.boxSizing = 'border-box'; }   // v288: стена — от верха экрана до комнаты, без чёрных просветов renderRecipe(cookS().stage, true);
+    { const re = $('recipe'), RS = recipeSize(); re.style.top = '0px'; re.style.height = topPx + 'px'; re.style.paddingTop = (RS.top + 12) + 'px'; re.style.boxSizing = 'border-box'; $('houseExit').style.top = (topPx + 8) + 'px'; $('toast').style.top = (topPx + 58) + 'px'; }   /* v360: подсказки — под кнопкой «Выйти», не за стеной */   // v288: стена — от верха экрана до комнаты, без чёрных просветов renderRecipe(cookS().stage, true);
     $('shelf').style.top = Math.round(topPx + HH * z) + 'px'; { const SS = shelfSize(), sh = $('shelf'); [['--sw', SS.sw], ['--sgap', SS.gap], ['--spt', SS.spt], ['--ph', SS.ph], ['--py', SS.py]].forEach(([k, v]) => sh.style.setProperty(k, v + 'px')); }
   }
 }
@@ -2698,9 +2725,10 @@ function cookDone() {   // v287: попап «Блюдо готово» → мы
 }
 function serveStew() {   // похлёбка на столе → ужин втроём → героиню отпускают осмотреть ферму (реплики — черновик)
   const D = HOUSE_STATIONS.dinner;
-  const bowl = scene.add.image(D.x, HY + 318, 'stew-bowl').setDisplaySize(46, 34).setDepth(HY + 414).setAlpha(0);
+  const bx = D.x - 45;   // v360: левее — не наезжает на хлеб и плошки
+  const bowl = scene.add.image(bx, HY + 318, 'stew-bowl').setDisplaySize(46, 34).setDepth(HY + 414).setAlpha(0);
   scene.tweens.add({ targets: bowl, alpha: 1, y: HY + 314, duration: 400 }); house.guests.push(bowl);
-  stirFxAt(D.x, HY + 300);
+  stirFxAt(bx, HY + 300);
   scene.time.delayedCall(900, () => {
     const g = makeChar(GRANDPA_LOOK), z = makeChar(ZMEY_LOOK);
     [[g, HX + 760, HY + 430], [z, HX + 1020, HY + 432]].forEach(([c, x, y]) => { c.setPosition(x, y).setScale(1.35).setDepth(y).setAlpha(0); scene.tweens.add({ targets: c, alpha: 1, duration: 500 }); house.guests.push(c); });
@@ -10595,7 +10623,7 @@ class FarmScene extends Phaser.Scene {
     scene = this;
     // после «Заново» и пропуска квеста сцена создаётся заново — комнату амбара тоже нужно нарисовать заново
     Object.assign(barn, { active: false, built: false, carry: false, grid: null, path: null }); document.body.classList.remove('in-barn');
-    Object.assign(house, { active: false, built: false, fg: [], guests: [] }); document.body.classList.remove('in-house'); ['recipe', 'shelf', 'houseExit'].forEach(id => $(id).hidden = true);
+    Object.assign(house, { active: false, built: false, fg: [], guests: [] }); document.body.classList.remove('in-house'); ['recipe', 'shelf', 'houseExit'].forEach(id => $(id).hidden = true); $('toast').style.top = '';
     lockLayers = {}; bedG = []; chickens.length = 0; nearId = null;
 
     drawGround();
@@ -10636,6 +10664,7 @@ class FarmScene extends Phaser.Scene {
     klara.setPosition(940, 320).setDepth(320).setVisible(isOpen('kuryatnik'));
     klara.bodyG.scaleX = -1;
     klaraLabel = nameLabel('Ольмар', 940, 242).setVisible(isOpen('kuryatnik'));
+    Object.assign(ANCHORS.klara, OLMAR); if (herd.active) olmarHide(false);   // v360: в мини-игре — за курятником
     placeOlmar();   // v212: в день 3, пока Ольмар «в походе», у курятника его нет
     Object.assign(thk, { char: null, follow: false }); placeThorkel();   // v213: Торкель
     // Змей: тёмные волнистые волосы, щетина, туника сливового цвета, серые штаны, высокие сапоги, меч на поясе
