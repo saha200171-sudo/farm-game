@@ -92,7 +92,8 @@ body{height:100%;margin:0;background:var(--grass-deep);color:var(--ink);font-fam
 
 .toast{position:absolute;left:50%;top:calc(170px + var(--sat));transform:translate(-50%,-8px);max-width:calc(100% - 32px);text-align:center;
   background:var(--leaf);color:#fff;font-family:var(--display);font-weight:600;font-size:19px;padding:9px 18px;border-radius:14px;
-  border:3px solid var(--wood);box-shadow:0 4px 0 rgba(46,36,24,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:6}   /* v360: поверх стены с листками в доме */
+  border:3px solid var(--wood);box-shadow:0 4px 0 rgba(46,36,24,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+body.in-house .toast{z-index:6}   /* v360: в доме — поверх стены с листками; v365: только в доме, иначе всплывашка лезла поверх окон */
 .toast.info{background:var(--paper);color:var(--ink)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -124,7 +125,8 @@ body{height:100%;margin:0;background:var(--grass-deep);color:var(--ink);font-fam
   max-height:100%;overflow:auto}
 .card h2{font-family:var(--display);font-weight:600;font-size:26px;margin:0;text-wrap:balance}
 .card p{margin:0;line-height:1.45;font-size:17px}
-.card.hunt-rules p{text-align:left}   /* v242: правила пряток — списком */
+.card.hunt-rules p{text-align:left}
+.card.rules p{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.card.rules .ri{flex:none;width:24px;text-align:center}   /* v365: правила мини-игр */   /* v242: правила пряток — списком */
 .badge{align-self:center;font-size:15px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--tomato)}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .mg-stats{display:flex;justify-content:space-between;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
@@ -227,6 +229,7 @@ body.overview .hud, body.overview .stick-zone, body.overview .guide, body.overvi
   .card.mg .nests{width:min(280px,62vh)}
   .card.mg .row{justify-content:flex-start}
   .toast{top:96px}
+  .card.mg.rules{display:block;width:min(560px,100%);max-height:calc(100vh - 24px);overflow:auto}   /* v365: правила — одной колонкой */
   /* рубка дров на невысоком экране: всё в одну колонку, чурбак меньше, без пояснения */
   .card.mg.chop{display:flex;flex-direction:column;align-items:stretch;width:min(520px,100%);gap:6px;padding:10px 16px;text-align:center}
   .card.mg.chop p{display:none}
@@ -503,7 +506,7 @@ body.mod #devMenu:not([hidden]){display:flex!important}
 <script>
 // ===================== Общие настройки =====================
 const DPR = Math.min(window.devicePixelRatio || 1, 3);
-const GAME_VERSION = 364;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
+const GAME_VERSION = 365;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
 // v293: отпечатки файлов (tools/update_hashes.py) — картинки просим с ?h=отпечаток: новая версия докачивает только изменённые
 const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/chars/arnheid.webp":"1939ca75","assets/chars/einar.webp":"e0205748","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/ketil.webp":"80a5ab57","assets/chars/olmar.webp":"fb8c500b","assets/chars/reapers.webp":"04b665c1","assets/chars/sverkel.webp":"ae108ea0","assets/chars/thorfinn.webp":"2fdb3673","assets/chars/thorkel.webp":"d98381f6","assets/chars/torgel.webp":"e174d70f","assets/chars/zmey.webp":"32cff47a","assets/coop-ladder.webp":"2f29d75d","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/cowshed/L00.webp":"d77b1191","assets/cowshed/L01.webp":"3ca15287","assets/cowshed/L02.webp":"732e6024","assets/cowshed/L03.webp":"c7aba583","assets/cowshed/L04.webp":"462edff6","assets/cowshed/L05.webp":"1757df9f","assets/cowshed/L06.webp":"1757df9f","assets/cowshed/L07.webp":"18204b7b","assets/cowshed/L08.webp":"8e3696ae","assets/cowshed/L09.webp":"9113807b","assets/cowshed/L10.webp":"aaf94161","assets/cowshed/L11.webp":"cb26f7ff","assets/cowshed/L12.webp":"dc1ce424","assets/cowshed/L13.webp":"5484a595","assets/cowshed/L14.webp":"19d13975","assets/cowshed/L15.webp":"70c552d9","assets/cowshed/L16.webp":"117fad88","assets/cowshed/L17.webp":"5094a5c4","assets/cowshed/L18.webp":"5094a5c4","assets/cowshed/L19.webp":"5094a5c4","assets/cowshed/L20.webp":"8ad1f7f7","assets/cowshed/L21.webp":"008cc7d4","assets/cowshed/L26.webp":"643cbd05","assets/cowshed/L27.webp":"f463a894","assets/fence/fence.png":"482a4ab6","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-2.webp":"1c3097dd","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"cfc050fe","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/items/bucket.webp":"6d4fcde3","assets/items/egg.webp":"de93fecb","assets/items/horseshoe.webp":"72b71531","assets/items/lamp-off.webp":"53ff8ab6","assets/items/lamp-on.webp":"1f255b87","assets/items/shell.webp":"e7a3004a","assets/menu/title-bg.webp":"b7173c23","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/evening.mp3":"8bdc2ab9","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign.webp":"cfa0cd37","assets/props/statue.webp":"a0c3abaf","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/river-0.webp":"906e734e","assets/river/river-1.webp":"b8b268e1","assets/river/river-paint-L.webp":"6325b65b","assets/river/river-paint-R.webp":"fda3ebb5","assets/river/river-water-L.webp":"1e025299","assets/river/river-water-R.webp":"870c99a6","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"b0ab36be","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/rocks/crag-a1.webp":"5004a480","assets/rocks/crag-a2.webp":"7d3da2f5","assets/rocks/crag-a3.webp":"577b8f93","assets/rocks/crag-a4.webp":"40b6e632","assets/rocks/crag-a5.webp":"a2bf17ec","assets/rocks/crag-a6.webp":"45d61844","assets/rocks/crag-b1.webp":"b0a55520","assets/rocks/crag-b2.webp":"636ed38e","assets/rocks/crag-b3.webp":"6257df6c","assets/rocks/crag-b4.webp":"62122a9c","assets/rocks/crag-b5.webp":"1d5b2d7e","assets/rocks/crag-b6.webp":"369d62bc","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","icons/apple-touch-icon.png":"656106e4","icons/icon-192.png":"717eb487","icons/icon-512.png":"87ee4575","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"2d945479"}; // @@HASHES@@
 const A = p => p + '?h=' + (ASSET_HASH[p] || GAME_VERSION);
@@ -1790,6 +1793,19 @@ function torgelMode() {
   return 'wall';
 }
 const torgelBlocks = () => ['guard', 'door'].includes(torgelMode());
+// v365: в день 1 Торгеля на улице нет, пока не нарубили дров; после перепалки у дровника он уходит в амбар и до конца «ящика» сидит там
+const torgelScene = { on: false };
+const torgelAway = () => state.time.day === 1 && !state.time.night && (state.nanamin.tools || 0) < 5 && !torgelScene.on;
+function charWalk(c, lab, labDy, tx, ty, speed, done) {   // идёт по карте в обход препятствий (рисованная походка — от движения)
+  const path = findPath(c.x, c.y, tx, ty) || [[tx, ty]];
+  const step = i => {
+    if (i >= path.length) return done && done();
+    const [x, y] = path[i], d = Math.hypot(x - c.x, y - c.y);
+    scene.tweens.add({ targets: c, x, y, duration: Math.max(60, d / speed * 1000), ease: 'Linear',
+      onUpdate: () => { c.setDepth(c.y); if (lab) lab.setPosition(c.x, c.y + labDy); }, onComplete: () => step(i + 1) });
+  };
+  step(0);
+}
 function placeTorgel() {
   if (!torgelNpc || hunt.active) return;
   const m = torgelMode(), T = torgelNpc;
@@ -1799,7 +1815,8 @@ function placeTorgel() {
   T.setPosition(P.x, P.y).setDepth(P.y); T.bodyG.scaleX = m === 'guard' ? -1 : 1; T.bodyG.angle = T.painted ? 0 : (m === 'wall' || m === 'doze' ? -6 : 0);   // опёрся плечом о стену слева
   if (T.setPose) T.setPose(m === 'wall' || m === 'doze' ? 'lean' : m === 'guard' || m === 'door' ? 'guard' : 'stand');   // v322: рисованный — у стены / на страже, руки скрещены
   torgelLab.setPosition(P.x, P.y - 108);
-  if (m === 'guard' || m === 'door') Object.assign(ANCHORS.torgel, { x: -99999, y: -99999 });   // кнопки нет — разговор начинается сам, когда героиня подходит
+  const away = torgelAway(); T.setVisible(!away).setAlpha(1); torgelLab.setVisible(!away).setAlpha(1);   // v365
+  if (away || m === 'guard' || m === 'door') Object.assign(ANCHORS.torgel, { x: -99999, y: -99999 });   // кнопки нет — разговор начинается сам, когда героиня подходит
   else Object.assign(ANCHORS.torgel, { x: P.x, y: P.y });   // v235: кнопка «Поговорить» — там, где он стоит
   if (torgelZzz) { torgelZzz.forEach(z => { scene.tweens.killTweensOf(z); z.destroy(); }); torgelZzz = null; }
   if (m === 'doze') torgelZzz = [0, 1, 2].map(i => {   // «z z z» над дремлющим
@@ -6496,20 +6513,25 @@ function drawChopBlock() {   // пень с топором и поленнице
 const CHOP_LOGS = [0, 0, 1, 0, 0, 1, 0];   // 7 чурбаков, 1 — сучковатый (зона уже, нужно два точных удара)
 function startChopping() {
   if (ui.open) return;
+  rulesPopup('chop', 'Рубка дров', 'Расколи 7 чурбаков', [
+    ['🪓', 'По полосе бегает метка. Тапни в любом месте экрана, когда она в зелёной зоне.'],
+    ['🪵', 'Сучковатый чурбак колется с двух точных ударов.'],
+    ['✋', 'Промахнёшься — топор застрянет. Тапни ещё раз, чтобы его вытащить.'],
+  ], 'Рубить!', chopGame);
+}
+function chopGame() {   // v365: проще — зона шире, метка медленнее, удар засчитывается с запасом; тап по всему экрану, без кнопки
   openModal(`<div class="card mg chop" id="chopCard"><div>
-    <div class="badge">Мини-игра</div><h2>Рубка дров</h2>
-    <p>Жми, когда метка в зелёной зоне. Сучковатый чурбак колется с двух ударов.</p></div>
+    <div class="badge">Мини-игра</div><h2>Рубка дров</h2></div>
     <div class="chop-scene"><div class="stump"></div><div class="log" id="chopLog"><div class="h l"></div><div class="h r"></div><div class="top"></div><div class="axe">🪓</div></div></div>
     <div class="mg-stats"><span id="chopN">Чурбак 1 из ${CHOP_LOGS.length}</span><span id="chopWood">Поленьев: 0</span></div>
     <div class="chop-bar"><div class="zone" id="chopZone"></div><div class="mark" id="chopMark"></div></div>
-    <div class="chop-msg" id="chopMsg">&nbsp;</div>
-    <div class="row"><button class="btn" id="chopBtn" type="button">Рубить!</button></div></div>`);
-  const g = { i: 0, hits: 0, stuck: false, busy: false, misses: 0, streak: 0, wood: 0, pos: 0, dir: 1, zc: 0.5, zw: 0.24, last: performance.now(), raf: 0 };
-  const log = $('chopLog'), btn = $('chopBtn'), msg = t => { $('chopMsg').textContent = t; };
+    <div class="chop-msg" id="chopMsg">Тапни по экрану, когда метка в зелёной зоне</div></div>`);
+  const g = { i: 0, hits: 0, stuck: false, busy: false, misses: 0, streak: 0, wood: 0, pos: 0, dir: 1, zc: 0.5, zw: 0.3, last: performance.now(), raf: 0, hist: [] };
+  const log = $('chopLog'), mark = $('chopMark'), msg = t => { $('chopMsg').textContent = t; };
   const setLog = () => {
     const knot = CHOP_LOGS[g.i];
     g.hits = knot ? 2 : 1;
-    g.zw = (knot ? 0.14 : 0.24) - g.i * 0.008;
+    g.zw = (knot ? 0.22 : 0.3) - g.i * 0.004;   // уже не становится уже ~0.2
     g.zc = g.zw / 2 + 0.08 + Math.random() * (0.84 - g.zw);
     log.className = 'log' + (knot ? ' knot' : '');
     $('chopZone').style.left = (g.zc - g.zw / 2) * 100 + '%'; $('chopZone').style.width = g.zw * 100 + '%';
@@ -6518,51 +6540,93 @@ function startChopping() {
   const tick = now => {
     const dt = Math.min(50, now - g.last) / 1000; g.last = now;
     if (!g.stuck && !g.busy) {
-      g.pos += g.dir * (0.85 + g.i * 0.07) * dt;
+      g.pos += g.dir * (0.62 + g.i * 0.03) * dt;   // было 0.85 + 0.07 за чурбак
       if (g.pos > 1) { g.pos = 1; g.dir = -1; } if (g.pos < 0) { g.pos = 0; g.dir = 1; }
     }
-    $('chopMark').style.left = g.pos * 100 + '%';
+    if (!$('chopCard')) return;
+    g.hist.push([now, g.pos]); while (g.hist.length > 12) g.hist.shift();
+    mark.style.left = g.pos * 100 + '%';
     g.raf = requestAnimationFrame(tick);
   };
+  const inZone = p => Math.abs(p - g.zc) <= g.zw / 2 + 0.03;
   const act = () => {
     if (g.busy) return;
-    if (g.stuck) { g.stuck = false; log.classList.remove('stuck'); btn.textContent = 'Рубить!'; msg('Вытащила топор. Ещё раз!'); return; }
-    if (Math.abs(g.pos - g.zc) <= g.zw / 2) {
+    if (g.stuck) { g.stuck = false; log.classList.remove('stuck'); msg('Вытащила топор. Ещё раз!'); return; }
+    const now = performance.now(), back = g.hist.filter(([t]) => now - t <= 110).map(h => h[1]);   // палец и экран чуть запаздывают — засчитываем и где метка была мгновение назад
+    if (inZone(g.pos) || back.some(inZone)) {
       g.hits--; g.streak++;
       if (g.hits > 0) { log.classList.add('crack'); msg('Трещина пошла! Ещё один удар'); return; }
       log.classList.add('split'); g.wood += 2; $('chopWood').textContent = `Поленьев: ${g.wood}`;
       msg(g.streak >= 3 && g.streak % 3 === 0 ? 'Сверкель издалека: «Вот это рука!»' : ['Хрясь!', 'Ровно пополам!', 'Готово!', 'Есть!'][g.i % 4]);
       g.busy = true;
       setTimeout(() => {
+        if (!$('chopCard')) return cancelAnimationFrame(g.raf);   // окно закрыли
         g.i++; g.busy = false;
-        if (g.i >= CHOP_LOGS.length) { cancelAnimationFrame(g.raf); closeModal(); return afterChopping(g.misses); }
+        if (g.i >= CHOP_LOGS.length) { cancelAnimationFrame(g.raf); $('modal').removeEventListener('pointerdown', onTap); closeModal(); return afterChopping(g.misses); }
         setLog(); msg(' ');
       }, 750);
     } else {
       g.misses++; g.streak = 0; g.stuck = true;
       log.classList.remove('stuck'); void log.offsetWidth; log.classList.add('stuck');
-      btn.textContent = 'Вытащить топор'; msg('Топор застрял! Вытащи его и попробуй снова');
+      msg('Топор застрял! Тапни, чтобы вытащить');
     }
   };
-  $('chopCard').addEventListener('pointerdown', e => { e.preventDefault(); act(); });
-  btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
-  setLog(); g.raf = requestAnimationFrame(tick); btn.focus();
+  const onTap = e => { if (!$('chopCard')) return $('modal').removeEventListener('pointerdown', onTap); e.preventDefault(); act(); };
+  $('modal').addEventListener('pointerdown', onTap);   // тап в любом месте экрана, а не только по карточке
+  const onKey = e => { if (!$('chopCard')) return document.removeEventListener('keydown', onKey); if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } };
+  document.addEventListener('keydown', onKey);
+  setLog(); g.raf = requestAnimationFrame(tick);
+}
+// v365: правила перед мини-игрой — один раз (запоминаем в сохранении); для дня 1: рубка дров, амбар
+function rulesPopup(key, badge, title, lines, btn, onGo) {
+  const seen = state.rulesSeen || (state.rulesSeen = {});
+  if (seen[key]) return onGo();
+  ui.open = true; stopWalking();
+  openModal(`<div class="card mg hunt-rules rules"><div class="badge">${badge}</div><h2>${title}</h2>
+    ${lines.map(([ic, t]) => `<p><span class="ri">${ic}</span>${t}</p>`).join('')}
+    <div class="row"><button class="btn" id="rulesGo" type="button">${btn}</button></div></div>`);
+  $('rulesGo').addEventListener('click', e => { e.stopPropagation(); seen[key] = 1; save(); closeModal(); setTimeout(onGo, 60); });
 }
 // После рубки: последнее полено катится к Торгелю, перепалка; потом подходит Змей (реплики — черновик)
+// v365: Торгель выходит из-за амбара к дровнику, потом подходит Змей; после разговора Торгель уходит в амбар и пропадает
 function afterChopping(misses) {
-  const nm = state.nanamin;
+  const nm = state.nanamin, T = torgelNpc;
   nm.tools = 3; progress();
+  ui.open = true; stopWalking(); torgelScene.on = true;
   toast('Последнее полено покатилось прямо под ноги Торгелю…', 'info');
-  showDialog([
+  scene.tweens.killTweensOf([T, torgelLab]);
+  T.setPosition(ANCHORS.barn.x, ANCHORS.barn.y + 20).setDepth(ANCHORS.barn.y + 20).setVisible(true).setAlpha(0); if (T.setPose) T.setPose('stand'); T.bodyG.angle = 0;
+  torgelLab.setPosition(T.x, T.y - 108).setVisible(true).setAlpha(0);
+  scene.tweens.add({ targets: [T, torgelLab], alpha: 1, duration: 300 });
+  charWalk(T, torgelLab, -108, CHOP_SPOT.x + 95, CHOP_SPOT.y + 30, 170, () => { T.bodyG.scaleX = -1; ui.open = false; showDialog([
     ['torgel', 'Эй! Смотри, куда рубишь!'],
     ['hero', 'Я же не нарочно! Оно само покатилось…'],
     ['torgel', 'Само… Ещё раз «само» — и сама в поленницу ляжешь.'],
     ['thought', 'Ну и характер… Лучше мне с ним больше не пересекаться.'],
-    ['zmey', misses >= 3
-      ? 'Ха! Я уж думал, это полено тебя наколет, а не ты его. Но упрямство — уважаю.'
-      : 'Неплохо машешь! Дед теперь до весны будет тобой хвастаться.'],
-    ['zmey', 'А на Торгеля не обижайся. Он со всеми так, пока не узнает поближе. Ну… почти со всеми.'],
-  ], () => toast('Вернись к Сверкелю'));
+  ], zmeyComes); });
+  function zmeyComes() {   // Змей подходит к героине — пешком, если рядом; издалека — появляется
+    ui.open = true; stopWalking();
+    const Z = zmeyChar, tx = CHOP_SPOT.x + 40, ty = CHOP_SPOT.y + 75;
+    if (zmeyZzz) { zmeyZzz.forEach(z => { scene.tweens.killTweensOf(z); z.destroy(); }); zmeyZzz = null; }
+    if (placeZmey.napShadow) placeZmey.napShadow.setVisible(false);
+    scene.tweens.killTweensOf([Z, zmeyLabel]); Z.setAngle(0).setPose('stand').setAlpha(1); Z.list[0].setVisible(true); zmeyLabel.setVisible(true).setAlpha(1);
+    Object.assign(ANCHORS.zmey, { x: -99999, y: -99999 });
+    const talk = () => { Z.bodyG.scaleX = player.x < Z.x ? 1 : -1; ui.open = false; showDialog([
+      ['zmey', misses >= 3
+        ? 'Ха! Я уж думал, это полено тебя наколет, а не ты его. Но упрямство — уважаю.'
+        : 'Неплохо машешь! Дед теперь до весны будет тобой хвастаться.'],
+      ['zmey', 'А на Торгеля не обижайся. Он со всеми так, пока не узнает поближе. Ну… почти со всеми.'],
+    ], done); };
+    if (Math.hypot(Z.x - tx, Z.y - ty) < 1400) return charWalk(Z, zmeyLabel, -78, tx, ty, 190, talk);
+    Z.setPosition(tx + 200, ty + 60).setAlpha(0); zmeyLabel.setAlpha(0);
+    scene.tweens.add({ targets: [Z, zmeyLabel], alpha: 1, duration: 300 });
+    charWalk(Z, zmeyLabel, -78, tx, ty, 190, talk);
+  }
+  function done() {
+    charWalk(T, torgelLab, -108, ANCHORS.barn.x, ANCHORS.barn.y + 14, 150, () => scene.tweens.add({ targets: [T, torgelLab], alpha: 0, duration: 400, onComplete: () => { torgelScene.on = false; placeTorgel(); } }));
+    placeZmey(true);
+    toast('Вернись к Сверкелю');
+  }
 }
 // ===================== Мини-игра «Травы Арнхейнд» (v267, ПРОТОТИП) =====================
 // На весь экран: прогулка по саду. Слои едут справа налево с разной скоростью (по наброску в Figma):
@@ -6706,7 +6770,7 @@ function herbsTest() {   // ВРЕМЕННО: запуск из меню «Те�
 // со Змеем — Торгель болтает с ним и лишь изредка оглядывается (Змей перед этим кашляет); сама — Торгель обходит амбар.
 // Взгляд Торгеля — светлый конус на полу; за сеном, бочками, телегой он не видит. Заметил — погоня; поймал — выставляет.
 // Амбар вертикальный: по ширине помещается на экран телефона, в высоту — примерно полтора экрана (камера едет за героиней)
-const BX = 3600, BY = 200, BW = 460, BH = 1500;
+const BX = 7000, BY = 200, BW = 460, BH = 1500;   // v365: комната далеко справа от карты (раньше 3600 — сквозь неё были видны деревья двора)
 const BARN_DOOR = { x: BX + 230, w: 100 };
 const BARN_EXIT = { x: -130, y: 208 };                     // где героиня оказывается снаружи
 // Рисованный амбар (v122): расстановка — по макету пользователя в Figma («Амбар с Торгелем», раздел 4).
@@ -6714,6 +6778,7 @@ const BARN_EXIT = { x: -130, y: 208 };                     // где герои�
 // тип: c — укрытие (не пройти и не видно сквозь), s — мелочь (не пройти, но видно), d — у стены, просто картинка.
 const BARN_FRAMES = {"pitchfork":[0,0,268,381],"post1":[270,0,142,358],"pitchfork1":[414,0,315,356],"post":[731,0,144,341],"cart2":[877,0,389,335],"cart":[1268,0,375,316],"lantern":[1645,0,137,315],"haystack":[0,383,359,309],"crates":[361,383,398,308],"sacks1":[761,383,329,299],"bales":[1092,383,341,298],"sacks":[1435,383,343,290],"lantern1":[1780,383,131,283],"workbench2":[0,694,374,280],"bucket1":[376,694,191,276],"barrels":[569,694,299,274],"bucket":[870,694,181,264],"toolbox":[1053,694,289,220],"straw02":[1344,694,110,86],"straw32":[1456,694,110,83],"straw00":[1568,694,110,81],"straw31":[1680,694,110,81],"straw30":[1792,694,110,75],"straw03":[1904,694,110,71],"straw19":[0,976,110,65],"straw20":[112,976,110,61],"straw05":[224,976,110,58],"straw11":[336,976,110,58],"straw21":[448,976,110,57],"straw04":[560,976,110,55],"straw16":[672,976,110,55],"straw42":[784,976,110,55],"straw28":[896,976,110,53],"straw18":[1008,976,110,52],"straw26":[1120,976,110,50],"straw43":[1232,976,110,43]};
 const BARN_ART = [["workbench2",331,161,130,0,"c"],["pitchfork",285,117,56,0,"d"],["sacks1",412.5,306,61,0,"s"],["sacks1",172,123,65,0,"s"],["haystack",25,326,172.5,0,"c"],["crates",273.5,381,147.5,0,"c"],["post",-1,460,26,0,"s"],["post",443,208.1,26,0,"s"],["sacks",387.5,521,89,0,"s"],["cart",48.8,596,172.5,0,"c"],["bucket1",103,600,32,0,"s"],["barrels",293,717.3,103.5,0,"c"],["pitchfork1",-19,740,68,1,"d"],["bucket",425,820,30,0,"s"],["bales",144,906.3,176,0,"c"],["bales",-6,146,94,0,"c"],["lantern1",9,905,22,0,"d"],["post",435,960,26,0,"s"],["crates",-40,1076,176.5,0,"c"],["bucket1",86,1034,30,0,"s"],["barrels",311,1133,107.5,0,"c"],["pitchfork",426,1190,40,0,"d"],["post1",-1,1190,26,0,"s"],["lantern",420,1300,20,0,"d"],["sacks1",-16,1423.5,92,0,"c"],["bucket",22.5,1431.9,26,0,"s"],["haystack",107,1300,172.5,0,"c"],["cart2",48.5,176.5,168,1,"c"],["barrels",369.5,1488.5,97.5,0,"c"],["sacks",332,1496,75.5,1,"c"]];
+BARN_ART.forEach(a => { a[1] = Math.max(0, Math.min(a[1], BW - a[3])); });   // v365: предметы не вылезают за боковые стены
 const BARN_STRAW = [["straw11",20,1378.6,27.5,0],["straw30",229.8,573.2,41.6,0],["straw31",307.5,991.7,28.3,6],["straw28",52.3,171.5,38.5,0],["straw28",433.3,234.5,38.5,0],["straw20",359.1,291.1,46,0],["straw42",290.4,912.4,45.6,-5],["straw03",371.6,574.8,29.7,-6],["straw30",413.6,888.9,44.8,-7],["straw42",197,380.2,23.4,-5],["straw20",321.7,1388,35.9,-6],["straw11",173.1,700.2,35.8,0],["straw19",123.5,1364.8,33,0],["straw42",232.1,1062,32.3,0],["straw16",125.5,921.6,30.6,9],["straw31",388.6,271.1,24,-10],["straw04",99.2,1460.2,38.4,-1],["straw42",269,310,45,0],["straw30",408.2,1359,29.2,-8],["straw26",318,124.8,39,0],["straw05",225.5,1063.7,44.9,-4],["straw19",395.6,278.6,22.1,0],["straw05",257.4,1048,27.8,2],["straw28",42,1173.8,40.6,-14],["straw03",66.3,1382,39.9,0],["straw32",35.6,1337.9,47.8,0],["straw32",124.2,1119.1,32.4,-3],["straw16",392.5,885.1,38.2,0],["straw18",160.7,1109.9,27.2,15],["straw18",386.5,1195.9,43,15],["straw21",76.9,802.5,42.1,0],["straw19",222.5,374.1,26.3,0],["straw16",232.8,1157.7,41.5,-6],["straw30",247.5,397.9,29.6,5]];   // [пучок, центр x, центр y, ширина, поворот°]
 const BARN_WALL_Y = 106;                                     // низ дальней стены
 const BARN_BOX = { x: BX + 132.5, y: BY + 89 };               // ящик с инструментами — лежит на телеге у дальней стены
@@ -6815,7 +6880,17 @@ function barnChoice() {
   ]);
 }
 const BARN_PATROL = [[230, 200], [130, 420], [380, 440], [240, 760], [400, 920], [90, 900], [250, 1170], [390, 1360], [100, 1370], [230, 1080], [70, 700], [380, 240]];   // по кругу через весь амбар
+const BARN_RULES = {   // v365: правила перед заходом в амбар (каждый вариант — один раз)
+  round1: ['Прокрадись за ящиком', [['📦', 'Ящик с инструментами лежит на телеге у дальней стены — наверху слева.'], ['👁', 'Светлое пятно на полу — это взгляд Торгеля. Не попадайся в него.'], ['🌾', 'За сеном, бочками, ящиками и телегой он тебя не видит — прячься за ними.'], ['🚪', 'Взяла ящик — неси его к воротам внизу.']]],
+  zmey: ['Змей отвлекает Торгеля', [['💬', 'Торгель болтает со Змеем и почти не смотрит по сторонам.'], ['😮', 'Змей кашлянул — замри! Сейчас Торгель обернётся.'], ['📦', 'Ящик — наверху слева, на телеге. Неси его к воротам внизу.']]],
+  solo: ['Сама, без помощи', [['🔄', 'Торгель обходит амбар по кругу и оглядывается.'], ['🌾', 'Прячься за сеном и бочками, пока его взгляд проходит мимо.'], ['📦', 'Ящик — наверху слева, на телеге. Неси его к воротам внизу.']]],
+};
 function startBarn(mode) {
+  const r = BARN_RULES[mode];
+  if (r) return rulesPopup('barn-' + mode, 'Амбар', r[0], r[1], 'Вперёд!', () => startBarnGame(mode));
+  startBarnGame(mode);
+}
+function startBarnGame(mode) {
   if (!barn.built) buildBarnRoom();
   Object.assign(barn, { active: true, mode, carry: false, state: 'idle', wp: 0, wpDir: 1, path: null, stuckT: 0, repath: 0, wait: 0.6, lost: 0, timer: 0, glance: 0, cough: 0, chat: 3, squeak: false, lookDir: Math.PI });
   const t = barn.torgel, z = barn.zmey;
@@ -6872,7 +6947,7 @@ function barnWin() {
   leaveBarn();
   nm.tools = 5;
   if (solo) state.items.horseshoe = true;
-  progress();
+  progress(); placeTorgel();   // v365: ящик добыт — Торгель снова на улице
   showDialog([
     ...(solo ? [['zmey', 'Ого. А я уже приготовился тебя спасать. Держи — на удачу, заслужила.']]
              : [['zmey', 'Ха! Торгель так и не понял, зачем я ему про своих коз рассказывал. Чистая работа, сообщница!']]),
@@ -10514,7 +10589,7 @@ function fitCamera() {
   const W = app.clientWidth, H = app.clientHeight;
   cam.setSize(Math.round(W * DPR), Math.round(H * DPR));
   if (OVERVIEW) { cam.setZoom(DPR * Math.min(W / WW, H / WORLD.h)); cam.centerOn(WORLD.x + WW / 2, WORLD.top + WORLD.h / 2); return; }
-  if (barn.active) { cam.setZoom(DPR * Math.min(1.15, W / (BW + 40))); return; }
+  if (barn.active) { const z = Math.min(1.15, W / (BW + 40)), bw = Math.max(BW + 40, W / z), bh = Math.max(BH + 110, H / z); cam.setZoom(DPR * z); cam.setBounds(BX + BW / 2 - bw / 2, BY - 70 - (bh - BH - 110) / 2, bw, bh); return; }   // v365: на широком экране амбар — по центру
   if (house.active) { cam.setZoom(DPR * houseZoom()); updateHouse(0, true); return; }
   if (reap.active) { reapView(false); return; }   // в амбаре: по ширине — весь амбар, по высоте камера едет за героиней
   // на вертикальном телефоне чуть отдаляем камеру, чтобы по бокам было видно больше фермы
