@@ -573,7 +573,7 @@ body.mod #devMenu:not([hidden]){display:flex!important}
 <script>
 // ===================== Общие настройки =====================
 const DPR = Math.min(window.devicePixelRatio || 1, 3);
-const GAME_VERSION = 430;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
+const GAME_VERSION = 431;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
 // v293: отпечатки файлов (tools/update_hashes.py) — картинки просим с ?h=отпечаток: новая версия докачивает только изменённые
 const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/campfire/base.webp":"e9c320d4","assets/campfire/flameC.webp":"853d605f","assets/campfire/flameL.webp":"4413f041","assets/campfire/flameR.webp":"095f5c33","assets/campfire/flameS.webp":"2621f97d","assets/cart/bed.webp":"b173e0df","assets/cart/wheel.webp":"a91b9705","assets/chars/arnheid.webp":"1939ca75","assets/chars/einar.webp":"e0205748","assets/chars/foxcat.webp":"cf8a28b2","assets/chars/goose.webp":"c6cdc3bd","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/ketil.webp":"80a5ab57","assets/chars/olmar.webp":"fb8c500b","assets/chars/reapers.webp":"04b665c1","assets/chars/sverkel.webp":"ae108ea0","assets/chars/thorfinn.webp":"2fdb3673","assets/chars/thorkel.webp":"d98381f6","assets/chars/torgel.webp":"e174d70f","assets/chars/zmey.webp":"32cff47a","assets/chop/axe.webp":"6f5512fa","assets/chop/bg.webp":"aa5a252e","assets/chop/chip1.webp":"a980689b","assets/chop/chip2.webp":"aa5b0229","assets/chop/chip3.webp":"26128efd","assets/chop/chip4.webp":"b0f7a6d2","assets/chop/chip5.webp":"f70c90d4","assets/chop/halves.webp":"015c02e1","assets/chop/log-crack.webp":"d6d431e2","assets/chop/log-knot.webp":"85e5a219","assets/chop/log.webp":"4f8c3d72","assets/coop-ladder.webp":"2f29d75d","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/cowshed/L00.webp":"d77b1191","assets/cowshed/L01.webp":"3ca15287","assets/cowshed/L02.webp":"732e6024","assets/cowshed/L03.webp":"c7aba583","assets/cowshed/L04.webp":"462edff6","assets/cowshed/L05.webp":"1757df9f","assets/cowshed/L06.webp":"1757df9f","assets/cowshed/L07.webp":"18204b7b","assets/cowshed/L08.webp":"8e3696ae","assets/cowshed/L09.webp":"9113807b","assets/cowshed/L10.webp":"aaf94161","assets/cowshed/L11.webp":"cb26f7ff","assets/cowshed/L12.webp":"dc1ce424","assets/cowshed/L13.webp":"5484a595","assets/cowshed/L14.webp":"19d13975","assets/cowshed/L15.webp":"70c552d9","assets/cowshed/L16.webp":"117fad88","assets/cowshed/L17.webp":"5094a5c4","assets/cowshed/L18.webp":"5094a5c4","assets/cowshed/L19.webp":"5094a5c4","assets/cowshed/L20.webp":"8ad1f7f7","assets/cowshed/L21.webp":"008cc7d4","assets/cowshed/L26.webp":"643cbd05","assets/cowshed/L27.webp":"f463a894","assets/fence/fence.png":"482a4ab6","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/fishing/basket.webp":"5a5be236","assets/fishing/fish.webp":"6cd51ef6","assets/fishing/leaf.webp":"40087e2c","assets/fishing/stream.webp":"0b29891d","assets/fishing/trap.webp":"f69ba675","assets/fishing/twig.webp":"0322aa1f","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-2.webp":"1c3097dd","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/foxclues/feather.webp":"6eb39842","assets/foxclues/hole.webp":"917efa78","assets/foxclues/tracks.webp":"9bd8fe07","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"cfc050fe","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/herbs/chamomile.webp":"7b36b158","assets/herbs/mint.webp":"dd561c3a","assets/herbs/thyme.webp":"f18632dd","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda-lit.webp":"a5cd422b","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/items/bucket.webp":"6d4fcde3","assets/items/egg.webp":"de93fecb","assets/items/horseshoe.webp":"72b71531","assets/items/lamp-off.webp":"53ff8ab6","assets/items/lamp-on.webp":"1f255b87","assets/items/shell.webp":"e7a3004a","assets/menu/title-bg.webp":"b7173c23","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/evening.mp3":"8bdc2ab9","assets/music/menu.mp3":"3d702fda","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/portraits/iro.webp":"7ded4f4e","assets/portraits/nanamin.webp":"8a155b87","assets/portraits/thorfinn.webp":"c13b7576","assets/portraits/thorkel.webp":"aa097fb5","assets/portraits/torgel.webp":"4163fdf9","assets/portraits/zmey.webp":"db00592d","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign.webp":"cfa0cd37","assets/props/statue.webp":"a0c3abaf","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/jetty.webp":"0ac3d76b","assets/river/river-0.webp":"906e734e","assets/river/river-1.webp":"b8b268e1","assets/river/river-paint-L.webp":"6325b65b","assets/river/river-paint-R.webp":"fda3ebb5","assets/river/river-water-L.webp":"1e025299","assets/river/river-water-R.webp":"870c99a6","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"3dc9e993","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/rocks/crag-a1.webp":"5004a480","assets/rocks/crag-a2.webp":"7d3da2f5","assets/rocks/crag-a3.webp":"577b8f93","assets/rocks/crag-a4.webp":"40b6e632","assets/rocks/crag-a5.webp":"a2bf17ec","assets/rocks/crag-a6.webp":"45d61844","assets/rocks/crag-b1.webp":"b0a55520","assets/rocks/crag-b2.webp":"636ed38e","assets/rocks/crag-b3.webp":"6257df6c","assets/rocks/crag-b4.webp":"62122a9c","assets/rocks/crag-b5.webp":"1d5b2d7e","assets/rocks/crag-b6.webp":"369d62bc","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","assets/winnow/basket.webp":"69d12c77","assets/winnow/bg.webp":"9fe6e228","assets/winnow/chaff.webp":"ad70cbda","assets/winnow/grain.webp":"15ec33f4","assets/winnow/post.webp":"6a47e3d8","assets/winnow/sack-empty.webp":"aefe9ec3","assets/winnow/sack-full.webp":"e5e4373b","icons/apple-touch-icon.png":"656106e4","icons/icon-192.png":"717eb487","icons/icon-512.png":"87ee4575","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"2d945479"}; // @@HASHES@@
 const A = p => p + '?h=' + (ASSET_HASH[p] || GAME_VERSION);
@@ -792,6 +792,7 @@ function unlockZone(z) {
 
 function questTarget() {
   if (barn.active || house.active) return null;   // в доме подсказок нет — ищем сами
+  if (window.__thrOn) return null;   // v431: идёт бросок камня — без значков
   if (epiDay() && epiS().stage === 1) return 'kale';   // v319: к мосткам
   if (state.time.day === 4 && state.day4.tale === 1) return 'kale';   // v313: вечер дня 4 — к реке, на байки
   if (state.time.day === 5 && state.day5.fest === 1) return 'festfire';   // v318: к костру — хоровод
@@ -4614,71 +4615,88 @@ function thorkelAtKetil() {   // героиня подходит к дому —
     ['thorkel', 'Ха-ха-ха! Ученица Железного Кулака! Вот это по-нашему! Кто дальше кинет камень — давай, малышка!'],
   ], () => { state.thork.stage = 3; progress(); startStoneThrow(); });
 }
-// --- v311: бросок камня — единственное состязание. Стрелка силы бегает туда-сюда — тап, бросок. Три броска; проиграть нельзя.
-// Потом бросает Торкель — камень улетает за реку. ЗАГЛУШКА: рисовано кодом, схематично.
+// --- v431: бросок камня — прямо на карте у дома Кетиля. Шкала силы бегает туда-сюда — тап, бросок. Три броска; проиграть нельзя.
+// Камень летит по лугу к забору (колышки 3 / 6 / 9 шагов). Потом бросает Торкель — камера летит за его камнем через забор.
+const THR = { dx: -40, dy: 170, step: 42, lane: 24 };   // старт от двери Кетиля, шаг, сдвиг дорожки броска вправо
 function startStoneThrow() {
-  if (ui.open) return;
-  openModal(`<div class="card mg chop"><div class="badge">Состязание</div><h2>Бросок камня</h2>
-    <canvas id="thrCv" width="300" height="200"></canvas>
+  if (ui.open && !$('modal').hidden) return;
+  ui.open = true; stopWalking();
+  const K = KETIL_HOME, x0 = K.x + THR.dx, y0 = K.y + THR.dy, LX = x0 + THR.lane, cam = scene.cameras.main, tk = thk.char;
+  player.setPosition(x0, y0); facing = 1;
+  if (tk) { thorkelPut(x0 - 120, y0 - 14); tk.bodyG.scaleX = 1; if (tk.setPose) tk.setPose('stand'); }
+  cam.stopFollow(); cam.pan(x0, y0 + 210, 700, 'Sine.easeInOut');
+  const objs = [], add = o => (objs.push(o), o);
+  // колышки с шагами
+  [3, 6, 9].forEach(m => { const y = y0 + m * THR.step, g = add(scene.add.graphics().setDepth(y));
+    g.fillStyle(0x000000, 0.18).fillEllipse(LX + 34, y + 2, 16, 6).fillStyle(0x8A6A44, 1).fillRect(LX + 32, y - 22, 5, 24).fillStyle(0xB08A5C, 1).fillRect(LX + 32, y - 22, 5, 4);
+    add(scene.add.text(LX + 44, y - 14, m + ' шагов', { fontFamily: 'Nunito, sans-serif', fontStyle: '800', fontSize: '15px', color: '#FFFDF4', stroke: '#2E2418', strokeThickness: 4, resolution: 3 }).setOrigin(0, 0.5).setDepth(y + 1)); });
+  // панель снизу: шкала силы, подсказка, счёт; тап в любом месте — бросок
+  const ui0 = document.createElement('div'); ui0.id = 'thrUI';
+  ui0.style.cssText = 'position:absolute;inset:0;z-index:40;touch-action:none';
+  ui0.innerHTML = `<div style="position:absolute;left:14px;right:14px;bottom:22px;background:#FFFDF4;border:3px solid var(--wood);border-radius:20px;padding:12px 14px 10px;font-family:Nunito,sans-serif;color:#2E2418;box-shadow:0 6px 18px rgba(0,0,0,.25)">
     <div class="fish-bar" id="thrBar"><i></i></div>
-    <div class="chop-msg" id="thrMsg">Стрелка силы бегает — тапни, когда шкала почти полная!</div>
-    <div class="mg-stats"><span id="thrN">Бросок 1 из 3</span><span id="thrBest">Лучший: —</span></div></div>`);
-  const cv = $('thrCv'), ctx = cv.getContext('2d');
-  const S = { mode: 'aim', t: 0, p: 0, n: 0, best: 0, marks: [], fly: null, last: 0, raf: 0, done: false };
-  window.__thr = S;
+    <div id="thrMsg" style="font-weight:800;font-size:16px;text-align:center;margin:8px 0 4px">Шкала силы бегает — тапни, когда она почти полная!</div>
+    <div style="display:flex;justify-content:space-between;font-weight:700;font-size:14px;opacity:.8"><span id="thrN">Бросок 1 из 3</span><span id="thrBest">Лучший: —</span></div></div>`;
+  app.appendChild(ui0); window.__thrOn = true; $('questBox').style.visibility = 'hidden';
   const msg = m => { $('thrMsg').textContent = m; };
-  const X0 = 46, PX = 26, GY = 150;   // откуда бросаем, пикселей на шаг, линия земли
-  function fig(x, big) {   // схематичная фигурка: героиня или Торкель
-    const k = big ? 1.5 : 1;
-    ctx.fillStyle = big ? '#7A8A5A' : '#4DA3D9'; ctx.fillRect(x - 9 * k, GY - 34 * k, 18 * k, 24 * k);
-    ctx.fillStyle = big ? '#7A5A3A' : '#5A3A2A'; ctx.fillRect(x - 7 * k, GY - 10 * k, 5 * k, 10 * k); ctx.fillRect(x + 2 * k, GY - 10 * k, 5 * k, 10 * k);
-    ctx.fillStyle = big ? '#E6B48C' : '#F5CBA7'; ctx.beginPath(); ctx.arc(x, GY - 44 * k, 10 * k, 0, 6.28); ctx.fill();
-    ctx.fillStyle = big ? '#E8C850' : '#B5522E';
-    if (big) for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(x - 13 + i * 6, GY - 56 * k + 4); ctx.lineTo(x - 10 + i * 6, GY - 74 * k + 6); ctx.lineTo(x - 7 + i * 6, GY - 56 * k + 4); ctx.fill(); }
-    else { ctx.beginPath(); ctx.arc(x, GY - 49, 10, 3.3, 6.1); ctx.fill(); }
-  }
-  function draw() {
-    ctx.fillStyle = '#CFE3EE'; ctx.fillRect(0, 0, 300, 200);
-    ctx.fillStyle = '#5E8FB0'; ctx.fillRect(282, 0, 18, GY);   // край реки
-    ctx.fillStyle = '#9DBF6E'; ctx.fillRect(0, GY, 300, 50);
-    ctx.fillStyle = '#2E2418'; ctx.font = '700 11px Nunito, sans-serif'; ctx.textAlign = 'center';
-    for (let m = 3; m <= 9; m += 3) { const x = X0 + m * PX; ctx.fillRect(x - 1, GY, 2, 8); ctx.fillText(m + ' шагов', x, GY + 22); }
-    S.marks.forEach((m, i) => { const x = X0 + m * PX; ctx.fillStyle = m === S.best ? '#C0482E' : '#7A6A50'; ctx.fillRect(x - 1, GY - 22, 2, 22); ctx.beginPath(); ctx.moveTo(x + 1, GY - 22); ctx.lineTo(x + 12, GY - 17); ctx.lineTo(x + 1, GY - 12); ctx.fill(); });
-    fig(30, S.mode === 'thorkel' || S.mode === 'done');
-    if (S.fly) { ctx.fillStyle = '#8E8A82'; ctx.beginPath(); ctx.arc(S.fly.x, S.fly.y, S.fly.big ? 9 : 7, 0, 6.28); ctx.fill(); }
-    ctx.textAlign = 'left';
-  }
+  const S = { mode: 'aim', t: 0, p: 0, n: 0, best: 0, fly: null, wait: 0 };
+  window.__thr = S;
+  const stone = (big) => { const sh = add(scene.add.image(0, 0, 'coopShadow').setDisplaySize(big ? 40 : 24, big ? 12 : 8).setAlpha(0.5));
+    const im = add(scene.add.image(0, 0, 'stoneBoulder').setOrigin(0.5, 1).setScale((big ? 40 : 22) / 176)); return { im, sh }; };
+  const place = (st, x, gy, h) => { st.sh.setPosition(x, gy).setDepth(gy - 1).setScale(st.sh.scaleX, st.sh.scaleY).setAlpha(Math.max(0.15, 0.5 - h / 600));
+    st.im.setPosition(x, gy - h).setDepth(h > 4 ? 6000 : gy); };
   function throwNow() {
     if (S.mode !== 'aim') return;
-    const p = S.p, steps = Math.round(3 + p * 6);
-    S.mode = 'fly'; S.fly = { t: 0, d: 0.9, to: steps, big: false, x: X0, y: GY - 40 };
+    const p = S.p, steps = Math.round(3 + p * 6), st = stone(false);
+    scene.tweens.add({ targets: player, y: y0 - 6, duration: 110, yoyo: true });   // взмах
+    S.mode = 'fly'; S.fly = { st, x: x0 + 12, gy: y0, x1: LX, gy1: y0 + steps * THR.step, h0: 34, top: 50 + steps * 7, t: 0, d: 0.8, steps };
     msg(p > 0.9 ? 'Отличный бросок!' : p > 0.65 ? 'Неплохо!' : 'Слабовато… но камень летит!');
   }
-  function tick(now) {
-    if (S.done) return;
-    const dt = Math.min(0.1, (now - (S.last || now)) / 1000); S.last = now; S.t += dt;
-    if (S.mode === 'aim') { S.p = (1 - Math.cos(S.t * 3.4)) / 2; $('thrBar').firstChild.style.width = Math.round(S.p * 100) + '%'; }
-    if (S.fly) {
-      const F = S.fly; F.t += dt; const k = Math.min(1, F.t / F.d);
-      const x1 = F.big ? 330 : X0 + F.to * PX;
-      F.x = X0 + (x1 - X0) * k; F.y = GY - 40 + (F.big ? -40 : 0) * k - Math.sin(k * Math.PI) * (F.big ? 140 : 60 + F.to * 6) + (F.big ? 0 : 40 * k);
+  function tkThrow() {   // Торкель: камень над головой — и через забор
+    if (!tk) return finish();
+    if (tk.setPose) tk.setPose('carry');
+    const st = stone(true), px = () => tk.x, py = () => tk.y + (tk.palmY || -100) + (tk.zp && tk.zp.bobW || 0);
+    S.mode = 'tkHold'; S.wait = 1.4; S.tk = { st, px, py };
+  }
+  function tick(time, dtMs) {
+    const dt = Math.min(0.1, (dtMs || 16) / 1000); S.t += dt;
+    if (S.mode === 'aim') { S.p = (1 - Math.cos(S.t * 3.4)) / 2; const i = $('thrBar') && $('thrBar').firstChild; if (i) i.style.width = Math.round(S.p * 100) + '%'; }
+    if (S.mode === 'tkHold') { const T = S.tk; T.st.im.setPosition(T.px(), T.py()).setDepth(tk.depth + 1); T.st.sh.setVisible(false);
+      if ((S.wait -= dt) <= 0) { if (tk.setPose) tk.setPose('stand'); T.st.sh.setVisible(true);
+        const W0 = STREAM.filter(q => q[1] > 120 && q[1] < 240).sort((a, b) => Math.abs(a[0] - tk.x) - Math.abs(b[0] - tk.x))[0] || [tk.x + 140, EXT_BOTTOM - 130];   // за рощей течёт ручей — камень падает прямо в него
+        S.mode = 'fly'; S.fly = { st: T.st, x: tk.x, gy: tk.y, x1: W0[0], gy1: W0[1], splash: true, h0: -((tk.palmY || -100)), top: 480, t: 0, d: 2.3, big: true }; } }
+    if (S.mode === 'fly' && S.fly) {
+      const F = S.fly; F.t += dt; const k = Math.min(1, F.t / F.d), x = F.x + (F.x1 - F.x) * k, gy = F.gy + (F.gy1 - F.gy) * k, h = F.h0 * (1 - k) + Math.sin(k * Math.PI) * F.top;
+      place(F.st, x, gy, h); if (F.big) F.st.im.setScale((40 + h * 0.05) / 176);   // повыше — чуть крупнее, будто ближе
+      if (F.big) { const cy = Math.min(gy - h * 0.6, EXT_BOTTOM - cam.height / cam.zoom / 2 - 4);   /* справа ниже EXT_BOTTOM карты нет — камера туда не опускается */ S.cy = S.cy == null ? cam.midPoint.y : S.cy + (cy - S.cy) * Math.min(1, dt * 6); cam.centerOn(x, S.cy); }   // камера летит за камнем Торкеля
       if (k >= 1) {
-        S.fly = null;
-        if (F.big) { S.mode = 'done'; msg('Плюх! Камень Торкеля улетел за реку… «Ой. Это был камень — или мой обед?»'); setTimeout(finish, 2200); }
+        S.fly = null; place(F.st, F.x1, F.gy1, 0);
+        if (F.splash) {   // плюх: камень уходит под воду, круги и брызги
+          F.st.sh.setVisible(false); scene.tweens.add({ targets: F.st.im, y: F.gy1 + 14, alpha: 0, duration: 380 });
+          for (let r = 0; r < 3; r++) { const ring = add(scene.add.ellipse(F.x1, F.gy1, 30, 12).setStrokeStyle(3, 0xEAF6FF, 0.9).setDepth(F.gy1 + 2)); scene.tweens.add({ targets: ring, scaleX: 4, scaleY: 4, alpha: 0, delay: r * 220, duration: 900 }); }
+          for (let i = 0; i < 9; i++) { const a = -Math.PI * (0.15 + 0.7 * i / 8), d = add(scene.add.circle(F.x1, F.gy1 - 4, 4, 0xDDF2FF, 0.95).setDepth(F.gy1 + 3)); scene.tweens.add({ targets: d, x: F.x1 + Math.cos(a) * 46, y: F.gy1 - 4 + Math.sin(a) * 58, alpha: 0, duration: 520, ease: 'Quad.easeOut' }); }
+        } else { const dust = add(scene.add.ellipse(F.x1, F.gy1, 20, 8, 0xC8B48A, 0.8).setDepth(F.gy1 + 1)); scene.tweens.add({ targets: dust, scaleX: 3, scaleY: 2.4, alpha: 0, duration: 600 }); }
+        if (F.big) { S.mode = 'done'; msg('Плюх! Камень Торкеля перелетел весь луг и забор — прямо в ручей!'); toast('Торкель: «Ой. Это был камень — или мой обед?»', 'info');
+          S.wait = 2.6; S.after = () => { cam.pan(x0, y0 + 120, 1300, 'Sine.easeInOut', true, (c, q) => { if (q === 1) finish(); }); }; }
         else {
-          S.marks.push(F.to); S.best = Math.max(S.best, F.to); S.n++;
+          S.best = Math.max(S.best, F.steps); S.n++;
+          if (F.steps === S.best) { if (S.flag) S.flag.destroy(); S.flag = add(scene.add.graphics().setDepth(F.gy1 + 2)); S.flag.fillStyle(0x6E4A2C, 1).fillRect(F.x1 - 18, F.gy1 - 30, 3, 30).fillStyle(0xC0482E, 1).fillTriangle(F.x1 - 15, F.gy1 - 30, F.x1 - 1, F.gy1 - 25, F.x1 - 15, F.gy1 - 20); }
           $('thrBest').textContent = `Лучший: ${S.best} ${S.best < 5 ? 'шага' : 'шагов'}`;
-          if (S.n >= 3) { S.mode = 'thorkel'; $('thrN').textContent = 'Бросает Торкель'; msg('Теперь Торкель… Он берёт камень одной рукой.'); setTimeout(() => { S.fly = { t: 0, d: 1.3, to: 0, big: true, x: X0, y: GY - 60 }; }, 1300); }
-          else { S.mode = 'aim'; S.t = 0; $('thrN').textContent = `Бросок ${S.n + 1} из 3`; setTimeout(() => { if (S.mode === 'aim') msg('Ещё раз! Тапни, когда шкала почти полная'); }, 700); }
+          if (S.n >= 3) { S.mode = 'wait'; $('thrN').textContent = 'Бросает Торкель'; msg('Теперь Торкель… Он поднимает камень над головой.'); S.wait = 1.1; S.after = tkThrow; }
+          else { S.mode = 'aim'; S.t = 0; $('thrN').textContent = `Бросок ${S.n + 1} из 3`; msg('Ещё раз! Тапни, когда шкала почти полная'); }
         }
       }
     }
-    draw(); S.raf = requestAnimationFrame(tick);
+    if ((S.mode === 'wait' || S.mode === 'done') && S.after && (S.wait -= dt) <= 0) { const f = S.after; S.after = null; f(); }
   }
-  function finish() { S.done = true; cancelAnimationFrame(S.raf); closeModal(); afterStoneThrow(S.best); }
-  $('modal').querySelector('.card').addEventListener('pointerdown', e => { e.preventDefault(); throwNow(); });
+  function finish() {
+    scene.events.off('update', tick); objs.forEach(o => o.destroy()); ui0.remove(); window.__thrOn = false; $('questBox').style.visibility = '';
+    if (tk && tk.setPose) tk.setPose('stand');
+    cam.startFollow(player, false, 1, 1); ui.open = false; afterStoneThrow(S.best);
+  }
+  ui0.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); throwNow(); });
   window.__thrTap = throwNow;
-  S.raf = requestAnimationFrame(tick);
+  scene.events.on('update', tick);
 }
 function afterStoneThrow(best) {
   state.thork.stage = 4; progress();
