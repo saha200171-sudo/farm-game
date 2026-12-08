@@ -573,7 +573,7 @@ body.mod #devMenu:not([hidden]){display:flex!important}
 <script>
 // ===================== Общие настройки =====================
 const DPR = Math.min(window.devicePixelRatio || 1, 3);
-const GAME_VERSION = 416;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
+const GAME_VERSION = 417;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
 // v293: отпечатки файлов (tools/update_hashes.py) — картинки просим с ?h=отпечаток: новая версия докачивает только изменённые
 const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/campfire/base.webp":"e9c320d4","assets/campfire/flameC.webp":"853d605f","assets/campfire/flameL.webp":"4413f041","assets/campfire/flameR.webp":"095f5c33","assets/campfire/flameS.webp":"2621f97d","assets/cart/bed.webp":"b173e0df","assets/cart/wheel.webp":"a91b9705","assets/chars/arnheid.webp":"1939ca75","assets/chars/einar.webp":"e0205748","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/ketil.webp":"80a5ab57","assets/chars/olmar.webp":"fb8c500b","assets/chars/reapers.webp":"04b665c1","assets/chars/sverkel.webp":"ae108ea0","assets/chars/thorfinn.webp":"2fdb3673","assets/chars/thorkel.webp":"d98381f6","assets/chars/torgel.webp":"e174d70f","assets/chars/zmey.webp":"32cff47a","assets/chop/axe.webp":"6f5512fa","assets/chop/bg.webp":"aa5a252e","assets/chop/chip1.webp":"a980689b","assets/chop/chip2.webp":"aa5b0229","assets/chop/chip3.webp":"26128efd","assets/chop/chip4.webp":"b0f7a6d2","assets/chop/chip5.webp":"f70c90d4","assets/chop/halves.webp":"015c02e1","assets/chop/log-crack.webp":"d6d431e2","assets/chop/log-knot.webp":"85e5a219","assets/chop/log.webp":"4f8c3d72","assets/coop-ladder.webp":"2f29d75d","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/cowshed/L00.webp":"d77b1191","assets/cowshed/L01.webp":"3ca15287","assets/cowshed/L02.webp":"732e6024","assets/cowshed/L03.webp":"c7aba583","assets/cowshed/L04.webp":"462edff6","assets/cowshed/L05.webp":"1757df9f","assets/cowshed/L06.webp":"1757df9f","assets/cowshed/L07.webp":"18204b7b","assets/cowshed/L08.webp":"8e3696ae","assets/cowshed/L09.webp":"9113807b","assets/cowshed/L10.webp":"aaf94161","assets/cowshed/L11.webp":"cb26f7ff","assets/cowshed/L12.webp":"dc1ce424","assets/cowshed/L13.webp":"5484a595","assets/cowshed/L14.webp":"19d13975","assets/cowshed/L15.webp":"70c552d9","assets/cowshed/L16.webp":"117fad88","assets/cowshed/L17.webp":"5094a5c4","assets/cowshed/L18.webp":"5094a5c4","assets/cowshed/L19.webp":"5094a5c4","assets/cowshed/L20.webp":"8ad1f7f7","assets/cowshed/L21.webp":"008cc7d4","assets/cowshed/L26.webp":"643cbd05","assets/cowshed/L27.webp":"f463a894","assets/fence/fence.png":"482a4ab6","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/fishing/basket.webp":"5a5be236","assets/fishing/fish.webp":"6cd51ef6","assets/fishing/leaf.webp":"40087e2c","assets/fishing/stream.webp":"0b29891d","assets/fishing/trap.webp":"f69ba675","assets/fishing/twig.webp":"0322aa1f","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-2.webp":"1c3097dd","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/foxclues/feather.webp":"6eb39842","assets/foxclues/hole.webp":"917efa78","assets/foxclues/tracks.webp":"9bd8fe07","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"cfc050fe","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/herbs/chamomile.webp":"7b36b158","assets/herbs/mint.webp":"dd561c3a","assets/herbs/thyme.webp":"f18632dd","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda-lit.webp":"a5cd422b","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/items/bucket.webp":"6d4fcde3","assets/items/egg.webp":"de93fecb","assets/items/horseshoe.webp":"72b71531","assets/items/lamp-off.webp":"53ff8ab6","assets/items/lamp-on.webp":"1f255b87","assets/items/shell.webp":"e7a3004a","assets/menu/title-bg.webp":"b7173c23","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/evening.mp3":"8bdc2ab9","assets/music/menu.mp3":"3d702fda","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/portraits/iro.webp":"7ded4f4e","assets/portraits/nanamin.webp":"8a155b87","assets/portraits/thorfinn.webp":"c13b7576","assets/portraits/thorkel.webp":"aa097fb5","assets/portraits/torgel.webp":"4163fdf9","assets/portraits/zmey.webp":"db00592d","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign.webp":"cfa0cd37","assets/props/statue.webp":"a0c3abaf","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/jetty.webp":"0ac3d76b","assets/river/river-0.webp":"906e734e","assets/river/river-1.webp":"b8b268e1","assets/river/river-paint-L.webp":"6325b65b","assets/river/river-paint-R.webp":"fda3ebb5","assets/river/river-water-L.webp":"1e025299","assets/river/river-water-R.webp":"870c99a6","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"3dc9e993","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/rocks/crag-a1.webp":"5004a480","assets/rocks/crag-a2.webp":"7d3da2f5","assets/rocks/crag-a3.webp":"577b8f93","assets/rocks/crag-a4.webp":"40b6e632","assets/rocks/crag-a5.webp":"a2bf17ec","assets/rocks/crag-a6.webp":"45d61844","assets/rocks/crag-b1.webp":"b0a55520","assets/rocks/crag-b2.webp":"636ed38e","assets/rocks/crag-b3.webp":"6257df6c","assets/rocks/crag-b4.webp":"62122a9c","assets/rocks/crag-b5.webp":"1d5b2d7e","assets/rocks/crag-b6.webp":"369d62bc","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","assets/winnow/basket.webp":"69d12c77","assets/winnow/bg.webp":"9fe6e228","assets/winnow/chaff.webp":"ad70cbda","assets/winnow/grain.webp":"15ec33f4","assets/winnow/post.webp":"6a47e3d8","assets/winnow/sack-empty.webp":"aefe9ec3","assets/winnow/sack-full.webp":"e5e4373b","icons/apple-touch-icon.png":"656106e4","icons/icon-192.png":"717eb487","icons/icon-512.png":"87ee4575","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"2d945479"}; // @@HASHES@@
 const A = p => p + '?h=' + (ASSET_HASH[p] || GAME_VERSION);
@@ -4026,7 +4026,7 @@ function cartRide(route, joke, onEnd) {
 // День (stage 12): «Гусь-недотрога» на сеновале. Ночь (stage 16): героиня пробует снять лестницу — тяжело, идёт за Торгелем.
 // Слои выгружены из Figma с запечёнными фильтрами (assets/cowshed/Lxx.webp). ЗАГЛУШКИ: реплики — черновик.
 const CS = { x: 9000, y: 2400, w: 2400, h: 1290, k: 2.65, low: 1187, up: 584, lowX: [430, 2110], upX: [610, 1640], lad: 466, nest: { x: 1813, y: 600 }, door: 2090 };
-const CS_LAYERS = [["L00", 0, 0, 2400, 1290, "bg"], ["L01", 339, 475, 254, 754, "ladder"], ["L02", 253, 395, 135, 160, "mid"], ["L03", 0, 1044, 287, 246, "mid"], ["L04", 1834, 320, 310, 264, "mid"], ["L05", 1188, 176, 482, 438, "mid"], ["L06", 684, 176, 482, 438, "mid"], ["L07", 1579, 404, 136, 154, "mid"], ["L08", 1138, 295, 214, 272, "mid"], ["L09", 1089, 645, 86, 166, "mid"], ["L10", 182, 645, 105, 197, "mid"], ["L11", 476, 0, 324, 246, "mid"], ["L12", 810, 948, 241, 118, "mid"], ["L13", 1005, 621, 69, 244, "mid"], ["L14", 1637, 464, 352, 157, "mid"], ["L15", 2097, 1062, 303, 228, "mid"], ["L16", 195, 462, 116, 103, "mid"], ["L17", 0, 414, 267, 200, "mid"], ["L18", 988, 384, 267, 200, "mid"], ["L19", 2011, 404, 267, 200, "mid"], ["L20", 2205, 441, 147, 173, "mid"], ["L21", 2031, 1149, 204, 141, "mid"], ["L26", 1491, 716, 179, 529, "fg"], ["L27", 645, 716, 188, 529, "fg"]];
+const CS_LAYERS = [   /* v417: серп (L09) и верёвка (L13) убраны по просьбе */["L00", 0, 0, 2400, 1290, "bg"], ["L01", 339, 475, 254, 754, "ladder"], ["L02", 253, 395, 135, 160, "mid"], ["L03", 0, 1044, 287, 246, "mid"], ["L04", 1834, 320, 310, 264, "mid"], ["L05", 1188, 176, 482, 438, "mid"], ["L06", 684, 176, 482, 438, "mid"], ["L07", 1579, 404, 136, 154, "mid"], ["L08", 1138, 295, 214, 272, "mid"], ["L10", 182, 645, 105, 197, "mid"], ["L11", 476, 0, 324, 246, "mid"], ["L12", 810, 948, 241, 118, "mid"], ["L14", 1637, 464, 352, 157, "mid"], ["L15", 2097, 1062, 303, 228, "mid"], ["L16", 195, 462, 116, 103, "mid"], ["L17", 0, 414, 267, 200, "mid"], ["L18", 988, 384, 267, 200, "mid"], ["L19", 2011, 404, 267, 200, "mid"], ["L20", 2205, 441, 147, 173, "mid"], ["L21", 2031, 1149, 204, 141, "mid"], ["L26", 1491, 716, 179, 529, "fg"], ["L27", 645, 716, 188, 529, "fg"]];
 const CS_COWS = [[760, 1150], [1010, 1150], [1290, 1150], [1600, 1150]];   // где стоят коровы ночью (низ — копыта)
 const cs = { active: false, built: false, floor: 'low', walk: null, ladder: null, cows: [], night: null, onDone: null, goose: null, gs: null, prevScale: 1, climbing: false };
 function csBuild() {
@@ -4075,7 +4075,7 @@ function csApplyTime() {
 }
 function csEnter(onDone) {
   if (!cs.built) csBuild();
-  cs.active = true; cs.onDone = onDone || null; cs.floor = 'low'; cs.walk = null; stopWalking(); releaseStick();
+  cs.active = true; cs.onDone = onDone || null; cs.floor = 'low'; cs.walk = null; cs.fx = null; stopWalking(); releaseStick();
   cs.prevScale = player.scaleX; player.setScale(CS.k);
   player.setPosition(CS.x + CS.door, CS.y + CS.low).setDepth(CS.y + CS.low); facing = -1;
   const cam = scene.cameras.main; cam.stopFollow(); cam.removeBounds(); document.body.classList.add('in-house');
@@ -4095,12 +4095,15 @@ function csLeave() {
 function csCam() {
   const cam = scene.cameras.main, z = Math.max(cam.height / CS.h, cam.width / CS.w); if (Math.abs(cam.zoom - z) > 0.001) cam.setZoom(z);
   const vw = cam.width / z, vh = cam.height / z;
-  const cx = Phaser.Math.Clamp(player.x, CS.x + vw / 2, CS.x + CS.w - vw / 2), cy = Phaser.Math.Clamp(player.y - 200, CS.y + vh / 2, CS.y + CS.h - vh / 2);
+  // v417: «Дорожка из зерна» — камера смотрит на Гуннара (и место перед ним, куда класть зерно); героиня ждёт у лестницы
+  const fx = csGrainOn() ? (player.x + cs.goose.x) / 2 : player.x;   // оба в кадре
+  cs.fx = cs.fx == null ? fx : cs.fx + (fx - cs.fx) * 0.1;
+  const cx = Phaser.Math.Clamp(cs.fx, CS.x + vw / 2, CS.x + CS.w - vw / 2), cy = Phaser.Math.Clamp(player.y - 200, CS.y + vh / 2, CS.y + CS.h - vh / 2);
   cam.centerOn(cx, cy);
 }
 const csLineY = x => cs.floor === 'up' ? CS.y + CS.up : CS.y + CS.low + (Math.abs(x - (CS.x + CS.lad)) < 120 ? 52 : 0);   // у лестницы — чуть вперёд, чтобы не уйти за неё
 function csWorldX(px) { const cam = scene.cameras.main; return cam.worldView.x + px / (cam.zoom / DPR); }
-function csTap(e, px) { cs.walk = { x: csWorldX(px), hold: e.pointerId }; try { zone.setPointerCapture(e.pointerId); } catch (_) {} }
+function csTap(e, px) { if (csGrainOn()) { if (!ui.open) csDrop(csWorldX(px)); return; } cs.walk = { x: csWorldX(px), hold: e.pointerId }; try { zone.setPointerCapture(e.pointerId); } catch (_) {} }
 function csRelease(e) { if (cs.walk && cs.walk.hold === e.pointerId) cs.walk = null; }
 function csTick(dt) {
   if (!cs.active) return;
@@ -4110,11 +4113,11 @@ function csTick(dt) {
     const [a, b] = cs.floor === 'up' ? CS.upX : CS.lowX;
     let tx = null;
     const kx = (keys.has('ArrowLeft') || keys.has('KeyA') ? -1 : 0) + (keys.has('ArrowRight') || keys.has('KeyD') ? 1 : 0);
-    if (kx) tx = player.x + kx * 60; else if (cs.walk) tx = cs.walk.x;
+    if (csGrainOn()) tx = Math.max(CS.x + CS.upX[0] + 20, cs.goose.x - GR_GAP); else if (kx) tx = player.x + kx * 60; else if (cs.walk) tx = cs.walk.x;
     if (tx != null) {
       tx = Phaser.Math.Clamp(tx, CS.x + a, CS.x + b);
       const d = tx - player.x, stp = 420 * sec;
-      if (Math.abs(d) > 2) { player.x += Math.sign(d) * Math.min(Math.abs(d), stp); facing = d < 0 ? -1 : 1; cs.moving = true; }
+      if (Math.abs(d) > 2) { player.x += Math.sign(d) * Math.min(Math.abs(d), csGrainOn() ? stp * 0.5 : stp); facing = csGrainOn() ? 1 : d < 0 ? -1 : 1; cs.moving = true; } else if (csGrainOn()) facing = 1;
     }
     player.y += (csLineY(player.x) - player.y) * Math.min(1, sec * 10);
   }
@@ -4155,56 +4158,84 @@ function csClimb(upward) {   // по лестнице: вверх — до се�
   if (upward && !cs.saidLadder) { cs.saidLadder = true; scene.time.delayedCall(400, () => toast('Какая длинная лестница… Выше нашего курятника!', 'info')); }
   scene.tweens.chain({ targets: player, tweens: path.map(([x, y], i) => ({ x, y, duration: i === 1 ? 1100 : 380, ease: 'Sine.easeInOut' })),
     onComplete: () => { cs.floor = upward ? 'up' : 'low'; cs.climbing = false; player.setDepth(upward ? CS.y + 650 : player.y); } });
-  if (cs.goose && cs.gs && cs.gs.got) { const g = cs.goose; scene.tweens.add({ targets: g, x: path[2][0] - 80, y: path[2][1], duration: 1700, ease: 'Sine.easeInOut', onStart: () => g.attack(true), onComplete: () => g.attack(false) }); }
+  if (cs.goose && cs.gs && cs.gs.got) { const g = cs.goose; scene.tweens.add({ targets: g, x: path[2][0] - 80, y: path[2][1], duration: 1700, ease: 'Sine.easeInOut', onStart: () => { g.attack(true); g.setDepth(CS.y + CS.h + 420); }, onComplete: () => g.attack(false) }); }
 }
-// ---------- день: «Гусь-недотрога» на сеновале ----------
+// ---------- день: «Дорожка из зерна» на сеновале (v417; было подкрадывание — на узком телефоне не видно гуся) ----------
+// Гуннар сидит в гнезде в дальнем конце сеновала. Тап по сеновалу — кучка зерна. Гусь идёт к кучке, если она в его «поле зрения»
+// (светлая полоса перед ним, GR_REACH); дальше — обижается и уходит в гнездо. Ближе — зерно потрачено зря. Дошёл до героини — свой.
+const GR_REACH = 250, GR_MIN = 70, GR_N = 7, GR_GAP = 330;   // героиня держится в GR_GAP перед гусем и пятится к лестнице
+const csGrainOn = () => !!(cs.goose && cs.gs && !cs.gs.got && cs.floor === 'up' && !cs.climbing);
 function csGooseStart() {
   if (cs.goose) return;
   const g = cs.goose = makeGoose(); g.setPosition(CS.x + CS.nest.x, CS.y + CS.nest.y - 30).setScale(2.3).setDepth(CS.y + 640);   /* в гнезде — поверх сена */ g.face(-1);
-  cs.gs = { mode: 'look', t: 2, got: false, cd: 0, sparrow: 7, hissT: 0 };
+  cs.gs = { got: false, grain: GR_N, mode: 'idle', pile: null, t: 0, told: false };
   cs.icon = scene.add.text(g.x, g.y - 120, '', { fontSize: '40px', resolution: 3 }).setOrigin(0.5).setDepth(CS.y + CS.h + 450);
-  let b = $('csGrain'); if (!b) { b = document.createElement('button'); b.id = 'csGrain'; b.type = 'button'; b.className = 'ghost-btn cs-grain'; b.textContent = 'Бросить зерно'; app.appendChild(b); b.addEventListener('click', e => { e.stopPropagation(); csThrow(); }); }
+  cs.zoneG = scene.add.graphics().setDepth(CS.y + 639);
+  let b = $('csGrain'); if (!b) { b = document.createElement('div'); b.id = 'csGrain'; b.className = 'ghost-btn cs-grain'; app.appendChild(b); }
   b.hidden = true;
   toast('Гуннар на сеновале. Поднимись по лестнице в дальнем конце', 'info');
 }
-function csGooseEnd() { if (cs.goose && !(cs.gs && cs.gs.got)) { cs.goose.destroy(); cs.goose = null; } if (cs.goose) { cs.goose.destroy(); cs.goose = null; } if (cs.icon) { cs.icon.destroy(); cs.icon = null; } if ($('csGrain')) $('csGrain').hidden = true; }
-function csThrow() {   // горсть зерна гусю: пока клюёт — можно подходить
-  const G = cs.gs; if (!G || G.got || G.cd > 0 || cs.floor !== 'up') return;
-  G.cd = 1.2; G.mode = 'peck'; G.t = 3.2;
-  for (let i = 0; i < 9; i++) { const d = scene.add.ellipse(player.x, player.y - 120, 9, 6, 0xE2B44A).setDepth(CS.y + CS.h + 440);
-    scene.tweens.add({ targets: d, x: cs.goose.x - 80 + Math.random() * 60, y: cs.goose.y - 10 + Math.random() * 20, duration: 500 + i * 30, ease: 'Quad.easeOut', onComplete: () => scene.tweens.add({ targets: d, alpha: 0, duration: 1600, onComplete: () => d.destroy() }) }); }
+function csGooseEnd() { if (cs.goose) { cs.goose.destroy(); cs.goose = null; } if (cs.icon) { cs.icon.destroy(); cs.icon = null; } if (cs.zoneG) { cs.zoneG.destroy(); cs.zoneG = null; } if (cs.gs && cs.gs.pile) { cs.gs.pile.destroy(); cs.gs.pile = null; } if ($('csGrain')) $('csGrain').hidden = true; }
+function csDrop(x) {   // кучка зерна там, куда тапнули (по сеновалу, между героиней и гусем)
+  const G = cs.gs, g = cs.goose; if (!G || G.mode !== 'idle' || G.grain <= 0) return;
+  x = Phaser.Math.Clamp(x, player.x + 60, g.x - 20);
+  const y = CS.y + CS.up - 2, d = g.x - x;
+  G.grain--;
+  const pile = scene.add.container(x, y).setDepth(CS.y + 645);
+  for (let i = 0; i < 9; i++) { const e = scene.add.ellipse(0, 0, 11, 7, 0xE2B44A).setStrokeStyle(1, 0xA8782A); pile.add(e);
+    const fx = (Math.random() - 0.5) * 46, fy = (Math.random() - 0.5) * 12; e.setPosition(fx, -220); scene.tweens.add({ targets: e, y: fy, x: fx, duration: 380 + i * 25, ease: 'Bounce.easeOut' }); }
+  G.pile = pile;
+  if (d > GR_REACH) {   // слишком далеко — не видит, обиделся
+    G.mode = 'wait'; scene.time.delayedCall(500, () => { if (!cs.goose) return;
+      g.honk('Га! Далеко!'); toast('Слишком далеко — Гуннар не дотянулся и обиделся', 'info');
+      scene.tweens.add({ targets: pile, alpha: 0, duration: 600, delay: 400, onComplete: () => pile.destroy() }); G.pile = null; G.mode = 'back'; });
+  } else if (d < GR_MIN) {   // под самым клювом — склевал на месте, ни шагу
+    G.mode = 'wait'; scene.time.delayedCall(450, () => { if (!cs.goose) return; G.mode = 'peck'; G.t = 1.0; G.wasted = true; });
+  } else { G.mode = 'wait'; scene.time.delayedCall(450, () => { if (cs.goose) G.mode = 'walk'; }); }
 }
 function csGooseTick(dt) {
   const g = cs.goose, G = cs.gs; if (!g || !G) return;
   const sec = Math.min(dt, 100) / 1000; g.tick(dt);
   if (G.got) {   // идёт за героиней
-    if (!cs.climbing) { const tx = player.x - 120 * facing, d = tx - g.x; if (Math.abs(d) > 30) { g.x += Math.sign(d) * Math.min(Math.abs(d), 300 * sec); g.face(d); g.walk(true); } else g.walk(false); g.y += (player.y - g.y) * Math.min(1, sec * 8); g.setDepth(g.y - 1); }
+    if (!cs.climbing) { const tx = player.x - 120 * facing, d = tx - g.x; if (Math.abs(d) > 30) { g.x += Math.sign(d) * Math.min(Math.abs(d), 300 * sec); g.face(d); g.walk(true); } else g.walk(false); g.y += (player.y - g.y) * Math.min(1, sec * 8); g.setDepth(CS.y + CS.h + 420); }   // v417: перед стогами, столбами и краем люка (ниже ночной пелены)
     return;
   }
-  const btn = $('csGrain'); if (btn) btn.hidden = !(cs.floor === 'up' && !ui.open);
-  G.cd = Math.max(0, G.cd - sec); G.hissT = Math.max(0, G.hissT - sec);
-  if ((G.sparrow -= sec) <= 0 && G.mode !== 'peck') {   // воробьи отвлекают
-    G.sparrow = 9 + Math.random() * 4; G.mode = 'flock'; G.t = 2.4;
-    const s = scene.add.ellipse(CS.x + 2300, CS.y + 120, 16, 11, 0x8A6A44).setDepth(CS.y + CS.h + 445);
-    scene.tweens.add({ targets: s, x: CS.x + 2150, y: CS.y + 410, duration: 700, onComplete: () => scene.tweens.add({ targets: s, x: CS.x + 2420, y: CS.y + 60, delay: 1500, duration: 700, onComplete: () => s.destroy() }) });
-    if (!G.toldSparrow) { G.toldSparrow = true; toast('Воробьи! Гуннар отвлёкся — подкрадывайся', 'info'); }
-  }
-  if ((G.t -= sec) <= 0) { if (G.mode === 'look') { G.mode = 'preen'; G.t = 1.3 + Math.random() * 0.9; } else { G.mode = 'look'; G.t = 1.4 + Math.random() * 0.9; } }
-  // смотрит на героиню — двигаться нельзя
-  if (G.mode === 'look') { g.face(player.x - g.x); if (cs.moving && cs.floor === 'up' && G.hissT <= 0) {
-    G.hissT = 1.5; g.attack(true); g.honk('ШШШ!'); scene.time.delayedCall(700, () => g.attack(false));
-    cs.walk = null; scene.tweens.add({ targets: player, x: Math.max(CS.x + CS.upX[0], player.x - 260), duration: 420, ease: 'Quad.easeOut' });
-    toast('Гуннар зашипел! Замри, когда он смотрит на тебя', 'info'); } }
-  else g.face(G.mode === 'flock' ? 1 : -1);
-  if (cs.icon) { cs.icon.setPosition(g.x, g.y - 130); cs.icon.setText(G.mode === 'look' ? '👀' : G.mode === 'peck' ? '🌾' : ''); }
-  // подобралась вплотную
-  if (cs.floor === 'up' && player.x > CS.x + CS.upX[1] - 40 && G.mode !== 'look') {
-    G.got = true; if (btn) btn.hidden = true; if (cs.icon) cs.icon.setText('');
-    showDialog([
-      ['thought', 'Попался! Гуннар фыркнул… и ткнулся клювом мне в ладонь. Видно, решил, что я своя.'],
-      ['thought', 'Теперь вниз — и к выходу. Он идёт за горстью зерна.'],
-    ]);
-  }
+  const on = csGrainOn(), lbl = $('csGrain');
+  if (lbl) { lbl.hidden = !(on && !ui.open); lbl.textContent = '🌾 Зерна: ' + G.grain; }
+  if (on && !G.told) { G.told = true; showDialog([['thought', 'Гуннар сидит в гнезде и спускаться не думает. Гоняться за ним — только перья пересчитывать…'], ['thought', 'Разложу зерно дорожкой и попячусь к лестнице — пусть сам за мной идёт. Тапай по сеновалу перед ним: в светлой полосе он зерно видит. Дальше — обидится, под самый клюв — зерно зря.']]); }
+  const nestX = CS.x + CS.nest.x, floorY = CS.y + CS.up - 4, sp = 170 * sec;
+  if (G.mode === 'walk' && G.pile) {
+    const d = G.pile.x + 34 - g.x;
+    if (Math.abs(d) > 4) { g.x += Math.sign(d) * Math.min(Math.abs(d), sp); g.face(d); g.walk(true); } else { g.walk(false); g.face(-1); G.mode = 'peck'; G.t = 1.1; }
+  } else if (G.mode === 'peck') {
+    g.walk(false); g.face(-1);
+    if ((G.t -= sec) <= 0) {
+      if (G.pile) { const p = G.pile; scene.tweens.add({ targets: p, alpha: 0, duration: 250, onComplete: () => p.destroy() }); G.pile = null; }
+      if (G.wasted) { G.wasted = false; toast('Под самым клювом — склевал и ни шагу. Клади подальше', 'info'); }
+      G.mode = 'idle';
+      if (player.x <= CS.x + CS.upX[0] + 30 && g.x - player.x < GR_GAP + 10) {   // довела до лестницы
+        G.got = true; if (lbl) lbl.hidden = true; if (cs.icon) cs.icon.setText(''); cs.zoneG.clear();
+        g.honk('Га-га!');
+        showDialog([
+          ['thought', 'Пришёл! Гуннар фыркнул… и ткнулся клювом мне в ладонь. Видно, решил, что я своя.'],
+          ['thought', 'Теперь вниз — и к выходу. Он идёт за горстью зерна.'],
+        ]);
+        return;
+      }
+      if (G.grain <= 0) { G.mode = 'back'; G.grain = GR_N; toast('Зерно кончилось — Гуннар ушёл в гнездо. Попробуй ещё: шаг пошире', 'info'); }
+    }
+  } else if (G.mode === 'back') {   // обиделся — обратно в гнездо
+    const d = nestX - g.x;
+    if (Math.abs(d) > 4) { g.x += Math.sign(d) * Math.min(Math.abs(d), sp * 1.4); g.face(d); g.walk(true); } else { g.walk(false); g.face(-1); G.mode = 'idle'; }
+  } else g.walk(false);
+  if (g.x < nestX - 60) g.y += (floorY - g.y) * Math.min(1, sec * 6); else g.y += (CS.y + CS.nest.y - 30 - g.y) * Math.min(1, sec * 6);
+  g.setDepth(CS.y + 640);
+  // поле зрения: светлая полоса на полу перед гусем (только когда ждёт зерно)
+  cs.zoneG.clear();
+  if (on && G.mode === 'idle') { const a = 0.42 + Math.sin(scene.time.now / 300) * 0.12;
+    cs.zoneG.fillStyle(0xFFF3C0, a).fillRoundedRect(g.x - GR_REACH, floorY - 20, GR_REACH - GR_MIN, 30, 15);
+    cs.zoneG.lineStyle(3, 0xFFFBE6, a + 0.2).strokeRoundedRect(g.x - GR_REACH, floorY - 20, GR_REACH - GR_MIN, 30, 15); }
+  if (cs.icon) { cs.icon.setPosition(g.x, g.y - 130); cs.icon.setText(G.mode === 'peck' ? '🌾' : ''); }
 }
 // ---------- ночь: снять лестницу — не получается ----------
 function csLadderTry() {
