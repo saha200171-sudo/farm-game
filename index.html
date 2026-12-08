@@ -436,6 +436,29 @@ body.mod #devMenu:not([hidden]){display:flex!important}
 .wpanel>h2{margin:0;padding:2px 0 8px;text-align:center;font:700 26px/31px var(--display);color:var(--w-cream);text-shadow:0 2px 0 var(--w-dark)}
 /* v372: рубка дров — рисованная сцена */
 .wpanel.chopw{width:min(340px,calc(100vw - 24px))}
+/* v387: гадание и тест «С кем уплыть в Винланд?» */
+.wpanel.vlw{width:min(340px,calc(100vw - 24px))}
+.vlw h2{font-size:23px;line-height:28px}
+.vlw .linen{padding:16px 14px;gap:10px}
+.vlw .vq-n{font:700 14px var(--display);color:var(--w-brown);opacity:.7;text-align:center}
+.vlw .vq{margin:0 0 4px;font:700 20px/1.25 var(--display);color:var(--w-brown);text-align:center}
+.vlw .vbtns{display:flex;flex-direction:column;gap:9px}
+.vlw .cbtn{height:auto;min-height:50px;font-size:17px;line-height:1.2;padding:8px 12px;text-align:center}
+.vlw .vr{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;margin-bottom:6px}
+.vlw .vr-t{font:700 16px var(--display);color:var(--w-brown);opacity:.8}
+.vlw .vr img{height:min(150px,22vh);width:auto;filter:drop-shadow(0 5px 5px rgba(61,38,18,.35));animation:vlPop .55s ease-out}
+.vlw .vr b{font:700 28px/1.1 var(--display);color:var(--w-brown)}
+.vlw .vr p{margin:2px 0 0;font:600 16px/1.35 Nunito,system-ui,sans-serif;color:var(--w-brown)}
+.vcards{display:flex;gap:10px;justify-content:center;margin-top:4px}
+.vcard{flex:1;aspect-ratio:3/4;perspective:600px;cursor:pointer;background:none;border:0;padding:0;transition:opacity .4s}
+.vcard .in{position:relative;display:block;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.vcard.open .in{transform:rotateY(180deg)}
+.vcard .f,.vcard .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;border:2.5px solid var(--w-brown);background:var(--w-linen);display:grid;place-items:center;box-shadow:0 3px 0 rgba(92,59,31,.9)}
+.vcard .f img{width:84%}
+.vcard .b{transform:rotateY(180deg)}
+.vcard .b img{height:86%;width:auto}
+.vcard.dim{opacity:.4}
+@keyframes vlPop{from{transform:scale(.5) translateY(20px);opacity:0}to{transform:none;opacity:1}}
 .chopw .linen{padding:12px;gap:10px;overflow:hidden}
 .cs{position:relative;width:100%;aspect-ratio:4/3;border-radius:10px;border:1.5px solid var(--w-dark);overflow:hidden;background:#8a6239 center/cover no-repeat}
 .cs .sh{position:absolute;left:50%;bottom:6%;width:36%;height:9%;margin-left:-18%;border-radius:50%;background:rgba(40,24,10,.35);filter:blur(2px)}
@@ -511,7 +534,7 @@ body.mod #devMenu:not([hidden]){display:flex!important}
         <div class="dev-title">Перейти к дню</div>
         <div class="dev-days"><button class="ghost-btn" type="button" data-day="1">День 1</button><button class="ghost-btn" type="button" data-day="2">День 2</button><button class="ghost-btn" type="button" data-day="3">День 3</button><button class="ghost-btn" type="button" data-day="4">День 4</button><button class="ghost-btn" type="button" data-day="5">День 5</button><button class="ghost-btn" type="button" data-day="6">День 6</button></div>
         <div class="dev-title">Быстрые тесты</div>
-        <button class="ghost-btn" id="skipBtn" type="button" hidden>Пропустить квест Эйнара</button><button class="ghost-btn" id="barnBtn" type="button">Перейти к амбару</button><button class="ghost-btn" id="timeBtn" type="button">Вечер</button><button class="ghost-btn" id="houseBtn" type="button">Готовка в доме</button><button class="ghost-btn" id="chopTestBtn" type="button">Рубка дров</button><button class="ghost-btn" id="herbsBtn" type="button">Травы Арнхейнд</button><button class="ghost-btn" id="foxBtn" type="button">День 3: лиса (у телеги)</button><button class="ghost-btn" id="shellBtn" type="button">День 5: праздник</button><button class="ghost-btn" id="ffBtn" type="button">День 5: светлячки</button><button class="ghost-btn" id="fishNetBtn" type="button">Рыбалка: бредень</button><button class="ghost-btn" id="fishTrapBtn" type="button">Рыбалка: верша</button><button class="ghost-btn" id="voiceBtn" type="button">Голоса: вкл</button><button class="ghost-btn" type="button" data-day="2.5">Обед для жнецов</button><button class="ghost-btn" type="button" data-day="2.7">Рыбалка</button><button class="ghost-btn" type="button" data-day="4.3">Статуя: у скал</button><button class="ghost-btn" type="button" data-day="4.5">Статуя</button><button class="ghost-btn" type="button" data-day="5.5">Черника</button>
+        <button class="ghost-btn" id="skipBtn" type="button" hidden>Пропустить квест Эйнара</button><button class="ghost-btn" id="barnBtn" type="button">Перейти к амбару</button><button class="ghost-btn" id="timeBtn" type="button">Вечер</button><button class="ghost-btn" id="houseBtn" type="button">Готовка в доме</button><button class="ghost-btn" id="chopTestBtn" type="button">Рубка дров</button><button class="ghost-btn" id="vlTestBtn" type="button">Гадание Арнхейнд</button><button class="ghost-btn" id="herbsBtn" type="button">Травы Арнхейнд</button><button class="ghost-btn" id="foxBtn" type="button">День 3: лиса (у телеги)</button><button class="ghost-btn" id="shellBtn" type="button">День 5: праздник</button><button class="ghost-btn" id="ffBtn" type="button">День 5: светлячки</button><button class="ghost-btn" id="fishNetBtn" type="button">Рыбалка: бредень</button><button class="ghost-btn" id="fishTrapBtn" type="button">Рыбалка: верша</button><button class="ghost-btn" id="voiceBtn" type="button">Голоса: вкл</button><button class="ghost-btn" type="button" data-day="2.5">Обед для жнецов</button><button class="ghost-btn" type="button" data-day="2.7">Рыбалка</button><button class="ghost-btn" type="button" data-day="4.3">Статуя: у скал</button><button class="ghost-btn" type="button" data-day="4.5">Статуя</button><button class="ghost-btn" type="button" data-day="5.5">Черника</button>
       </div><div class="bag" id="bag" hidden></div></div>
   </div>
   <div class="recipe" id="recipe" hidden></div>
@@ -550,9 +573,9 @@ body.mod #devMenu:not([hidden]){display:flex!important}
 <script>
 // ===================== Общие настройки =====================
 const DPR = Math.min(window.devicePixelRatio || 1, 3);
-const GAME_VERSION = 386;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
+const GAME_VERSION = 387;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
 // v293: отпечатки файлов (tools/update_hashes.py) — картинки просим с ?h=отпечаток: новая версия докачивает только изменённые
-const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/chars/arnheid.webp":"1939ca75","assets/chars/einar.webp":"e0205748","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/ketil.webp":"80a5ab57","assets/chars/olmar.webp":"fb8c500b","assets/chars/reapers.webp":"04b665c1","assets/chars/sverkel.webp":"ae108ea0","assets/chars/thorfinn.webp":"2fdb3673","assets/chars/thorkel.webp":"d98381f6","assets/chars/torgel.webp":"e174d70f","assets/chars/zmey.webp":"32cff47a","assets/chop/axe.webp":"6f5512fa","assets/chop/bg.webp":"aa5a252e","assets/chop/chip1.webp":"a980689b","assets/chop/chip2.webp":"aa5b0229","assets/chop/chip3.webp":"26128efd","assets/chop/chip4.webp":"b0f7a6d2","assets/chop/chip5.webp":"f70c90d4","assets/chop/halves.webp":"015c02e1","assets/chop/log-crack.webp":"d6d431e2","assets/chop/log-knot.webp":"85e5a219","assets/chop/log.webp":"4f8c3d72","assets/coop-ladder.webp":"2f29d75d","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/cowshed/L00.webp":"d77b1191","assets/cowshed/L01.webp":"3ca15287","assets/cowshed/L02.webp":"732e6024","assets/cowshed/L03.webp":"c7aba583","assets/cowshed/L04.webp":"462edff6","assets/cowshed/L05.webp":"1757df9f","assets/cowshed/L06.webp":"1757df9f","assets/cowshed/L07.webp":"18204b7b","assets/cowshed/L08.webp":"8e3696ae","assets/cowshed/L09.webp":"9113807b","assets/cowshed/L10.webp":"aaf94161","assets/cowshed/L11.webp":"cb26f7ff","assets/cowshed/L12.webp":"dc1ce424","assets/cowshed/L13.webp":"5484a595","assets/cowshed/L14.webp":"19d13975","assets/cowshed/L15.webp":"70c552d9","assets/cowshed/L16.webp":"117fad88","assets/cowshed/L17.webp":"5094a5c4","assets/cowshed/L18.webp":"5094a5c4","assets/cowshed/L19.webp":"5094a5c4","assets/cowshed/L20.webp":"8ad1f7f7","assets/cowshed/L21.webp":"008cc7d4","assets/cowshed/L26.webp":"643cbd05","assets/cowshed/L27.webp":"f463a894","assets/fence/fence.png":"482a4ab6","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-2.webp":"1c3097dd","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"cfc050fe","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/herbs/chamomile.webp":"7b36b158","assets/herbs/mint.webp":"dd561c3a","assets/herbs/thyme.webp":"f18632dd","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda-lit.webp":"a5cd422b","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/items/bucket.webp":"6d4fcde3","assets/items/egg.webp":"de93fecb","assets/items/horseshoe.webp":"72b71531","assets/items/lamp-off.webp":"53ff8ab6","assets/items/lamp-on.webp":"1f255b87","assets/items/shell.webp":"e7a3004a","assets/menu/title-bg.webp":"b7173c23","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/evening.mp3":"8bdc2ab9","assets/music/menu.mp3":"3d702fda","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign.webp":"cfa0cd37","assets/props/statue.webp":"a0c3abaf","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/river-0.webp":"906e734e","assets/river/river-1.webp":"b8b268e1","assets/river/river-paint-L.webp":"6325b65b","assets/river/river-paint-R.webp":"fda3ebb5","assets/river/river-water-L.webp":"1e025299","assets/river/river-water-R.webp":"870c99a6","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"b0ab36be","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/rocks/crag-a1.webp":"5004a480","assets/rocks/crag-a2.webp":"7d3da2f5","assets/rocks/crag-a3.webp":"577b8f93","assets/rocks/crag-a4.webp":"40b6e632","assets/rocks/crag-a5.webp":"a2bf17ec","assets/rocks/crag-a6.webp":"45d61844","assets/rocks/crag-b1.webp":"b0a55520","assets/rocks/crag-b2.webp":"636ed38e","assets/rocks/crag-b3.webp":"6257df6c","assets/rocks/crag-b4.webp":"62122a9c","assets/rocks/crag-b5.webp":"1d5b2d7e","assets/rocks/crag-b6.webp":"369d62bc","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","icons/apple-touch-icon.png":"656106e4","icons/icon-192.png":"717eb487","icons/icon-512.png":"87ee4575","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"2d945479"}; // @@HASHES@@
+const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/chars/arnheid.webp":"1939ca75","assets/chars/einar.webp":"e0205748","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/ketil.webp":"80a5ab57","assets/chars/olmar.webp":"fb8c500b","assets/chars/reapers.webp":"04b665c1","assets/chars/sverkel.webp":"ae108ea0","assets/chars/thorfinn.webp":"2fdb3673","assets/chars/thorkel.webp":"d98381f6","assets/chars/torgel.webp":"e174d70f","assets/chars/zmey.webp":"32cff47a","assets/chop/axe.webp":"6f5512fa","assets/chop/bg.webp":"aa5a252e","assets/chop/chip1.webp":"a980689b","assets/chop/chip2.webp":"aa5b0229","assets/chop/chip3.webp":"26128efd","assets/chop/chip4.webp":"b0f7a6d2","assets/chop/chip5.webp":"f70c90d4","assets/chop/halves.webp":"015c02e1","assets/chop/log-crack.webp":"d6d431e2","assets/chop/log-knot.webp":"85e5a219","assets/chop/log.webp":"4f8c3d72","assets/coop-ladder.webp":"2f29d75d","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/cowshed/L00.webp":"d77b1191","assets/cowshed/L01.webp":"3ca15287","assets/cowshed/L02.webp":"732e6024","assets/cowshed/L03.webp":"c7aba583","assets/cowshed/L04.webp":"462edff6","assets/cowshed/L05.webp":"1757df9f","assets/cowshed/L06.webp":"1757df9f","assets/cowshed/L07.webp":"18204b7b","assets/cowshed/L08.webp":"8e3696ae","assets/cowshed/L09.webp":"9113807b","assets/cowshed/L10.webp":"aaf94161","assets/cowshed/L11.webp":"cb26f7ff","assets/cowshed/L12.webp":"dc1ce424","assets/cowshed/L13.webp":"5484a595","assets/cowshed/L14.webp":"19d13975","assets/cowshed/L15.webp":"70c552d9","assets/cowshed/L16.webp":"117fad88","assets/cowshed/L17.webp":"5094a5c4","assets/cowshed/L18.webp":"5094a5c4","assets/cowshed/L19.webp":"5094a5c4","assets/cowshed/L20.webp":"8ad1f7f7","assets/cowshed/L21.webp":"008cc7d4","assets/cowshed/L26.webp":"643cbd05","assets/cowshed/L27.webp":"f463a894","assets/fence/fence.png":"482a4ab6","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-2.webp":"1c3097dd","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"cfc050fe","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/herbs/chamomile.webp":"7b36b158","assets/herbs/mint.webp":"dd561c3a","assets/herbs/thyme.webp":"f18632dd","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda-lit.webp":"a5cd422b","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/items/bucket.webp":"6d4fcde3","assets/items/egg.webp":"de93fecb","assets/items/horseshoe.webp":"72b71531","assets/items/lamp-off.webp":"53ff8ab6","assets/items/lamp-on.webp":"1f255b87","assets/items/shell.webp":"e7a3004a","assets/menu/title-bg.webp":"b7173c23","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/evening.mp3":"8bdc2ab9","assets/music/menu.mp3":"3d702fda","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/portraits/iro.webp":"7ded4f4e","assets/portraits/nanamin.webp":"8a155b87","assets/portraits/thorfinn.webp":"c13b7576","assets/portraits/thorkel.webp":"aa097fb5","assets/portraits/torgel.webp":"4163fdf9","assets/portraits/zmey.webp":"db00592d","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign.webp":"cfa0cd37","assets/props/statue.webp":"a0c3abaf","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/river-0.webp":"906e734e","assets/river/river-1.webp":"b8b268e1","assets/river/river-paint-L.webp":"6325b65b","assets/river/river-paint-R.webp":"fda3ebb5","assets/river/river-water-L.webp":"1e025299","assets/river/river-water-R.webp":"870c99a6","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"b0ab36be","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/rocks/crag-a1.webp":"5004a480","assets/rocks/crag-a2.webp":"7d3da2f5","assets/rocks/crag-a3.webp":"577b8f93","assets/rocks/crag-a4.webp":"40b6e632","assets/rocks/crag-a5.webp":"a2bf17ec","assets/rocks/crag-a6.webp":"45d61844","assets/rocks/crag-b1.webp":"b0a55520","assets/rocks/crag-b2.webp":"636ed38e","assets/rocks/crag-b3.webp":"6257df6c","assets/rocks/crag-b4.webp":"62122a9c","assets/rocks/crag-b5.webp":"1d5b2d7e","assets/rocks/crag-b6.webp":"369d62bc","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","icons/apple-touch-icon.png":"656106e4","icons/icon-192.png":"717eb487","icons/icon-512.png":"87ee4575","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"2d945479"}; // @@HASHES@@
 const A = p => p + '?h=' + (ASSET_HASH[p] || GAME_VERSION);
 // v355: заставка — фон и руны сразу, до загрузки фермы; мод-меню (временные кнопки для тестов + все локации открыты) — настройка телефона, не сохранения
 document.getElementById('loading').style.backgroundImage = `url(${A('assets/menu/title-bg.webp')})`;
@@ -1275,7 +1298,8 @@ $('shellBtn').addEventListener('click', () => {   // ВРЕМЕННО: сраз�
   placeKetil(); placeTorgel(); placeLeif(); festStart();   // v318: весь праздник
 });
 $('ffBtn').addEventListener('click', () => { if (!ui.open) { devMenu(false); startFireflies(() => toast('Готово: светлячки у плошек', 'info')); } });   // ВРЕМЕННО: мини-игра без последствий для сюжета
-$('chopTestBtn').addEventListener('click', () => { if (!ui.open) { devMenu(false); chopGame(true); } });   // ВРЕМЕННО: рубка без последствий для сюжета
+$('chopTestBtn').addEventListener('click', () => { if (!ui.open) { devMenu(false); chopGame(true); } });
+$('vlTestBtn').addEventListener('click', () => { if (!ui.open) { devMenu(false); vlOffer(true, () => toast('Тест: гадание пройдено', 'info')); } });   // ВРЕМЕННО: гадание и тест без последствий для сюжета   // ВРЕМЕННО: рубка без последствий для сюжета
 $('fishNetBtn').addEventListener('click', () => { if (!ui.open) { devMenu(false); fishTest('net'); } });
 $('fishTrapBtn').addEventListener('click', () => { if (!ui.open) { devMenu(false); fishTest('trap'); } });
 $('houseBtn').addEventListener('click', () => {
@@ -1551,6 +1575,10 @@ function talkIro() {
   const L = state.day2.lunch;
   if (state.day2.stage === 6 && L.on && !L.brew && !L.done) return lunchArnheid();
   if (L.brew && L.served.length < LUNCH_CUPS.length) return showDialog([['iro', 'Отнеси кружки, пока отвар холодный. Не перепутай, кому какая!']]);
+  if (state.time.day > 4 || (state.time.day === 4 && state.day4.stage >= 7)) return showChoice('iro', 'Заходи! Погадать тебе ещё? Или тест пройдём — вдруг ответы теперь другие?', [   // v387: гадание и тест — снова, когда захочется
+    ['Да, давай!', () => vlOffer(true, () => {})],
+    ['В другой раз', () => {}],
+  ], 1);
   showDialog([
     ['iro', 'Ой, здравствуй! Ты, должно быть, новенькая у Сверкеля? Я Арнхейнд, это мой сад.'],
     ['iro', 'Присаживайся, у меня как раз остывает травяной отвар. Здесь, у пруда, так спокойно — заходи, когда устанешь.'],
@@ -4656,27 +4684,125 @@ function updateDay4(dt) {
     });
   }
 }
-// --- отвлечь Арнхейнд: три разговора, проиграть нельзя
+// --- отвлечь Арнхейнд (v387): гадание и тест «С кем уплыть в Винланд?» — на выбор, можно оба в любом порядке. Реплики и тексты — ЗАГЛУШКА
 function day4Distract() {
-  const say = (who, t, next) => showDialog([[who, t]], next);
-  if (arnheidChar && arnheidChar.setPose) arnheidChar.setPose('water');   // v328: поливает цветы у пруда, пока Эйнар с Торфинном ставят статую
-  showChoice('iro', 'О, ты в гости? А я как раз собиралась полить цветы у пруда.', [
-    ['Расскажи про свои цветы', () => say('iro', 'Вот эти — мои любимые. Они цветут, даже когда холодает. Упрямые, как Эйнар!', r2)],
-    ['Угостишь отваром?', () => say('iro', 'Конечно! Садись, сейчас заварю — с мятой из сада.', r2)],
-  ]);
-  function r2() {
-    showChoice('iro', 'Слышишь? Будто кто-то за деревьями возится… и шепчется.', [
-      ['Наверное, ветер', () => say('iro', 'Ветер? Ну хорошо… Странный сегодня ветер — ругается шёпотом.', r3)],
-      ['Это, наверное, белки!', () => say('iro', 'Белки?.. Такие большие и шумные? Ладно, пусть возятся.', r3)],
-    ]);
+  if (arnheidChar && arnheidChar.setPose) arnheidChar.setPose('stand');
+  vlOffer(false, () => {
+    showDialog([['iro', 'Ой, смотри — уже вечереет. Заболтались мы с тобой!']], () => {
+      toast('Эйнар машет из-за деревьев: «Готово!»', 'info'); setTimeout(startUnveil, 900);
+    });
+  });
+}
+// ===================== Гадание и тест «С кем уплыть в Винланд?» (v387) =====================
+// Попутчики — те же, что в эпилоге. Портреты — снимки рисованных героев (assets/portraits). Выпала Арнхейнд — обе смущаются (полоски румянца кодом).
+const VL_MATES = {
+  zmey: { name: 'Змей', text: 'Скучно не будет точно. Правда, грести и ловить рыбу, скорее всего, придётся тебе — а он будет «охранять лодку с закрытыми глазами».' },
+  torgel: { name: 'Торгель', text: 'Ворчит, зато с ним не страшны ни буря, ни разбойники. И дом на новом берегу будет с самой крепкой дверью.' },
+  thorfinn: { name: 'Торфинн', text: 'Тихий и надёжный. Первым распашет поле на новой земле — и, может быть, наконец снова улыбнётся.' },
+  nanamin: { name: 'Эйнар', text: 'С ним спокойно, как на пастбище тёплым вечером. Коровы, правда, тоже поплывут.' },
+  thorkel: { name: 'Торкель', text: 'Будет громко, весело и немножко страшно. Медведей он берёт на себя.' },
+  iro: { name: 'Арнхейнд', text: 'Сад за морем, травы, которых никто не видел… и кто-то, с кем уютно даже в шторм.' },
+};
+const VL_QUIZ = [   // [вопрос, [ответ, кому очко]…]
+  ['Буря на море. Что делаешь?', [['Держу парус, пока не утихнет', 'torgel thorkel'], ['Шучу, чтобы никто не боялся', 'zmey'], ['Успокаиваю тех, кому страшно', 'iro nanamin'], ['Молча вычерпываю воду', 'thorfinn']]],
+  ['Что возьмёшь с собой в дорогу?', [['Мешок семян', 'thorfinn iro'], ['Топор и точильный камень', 'torgel thorkel'], ['Миску скира. Или три', 'zmey'], ['Тёплый плед — и что-нибудь вкусное для коров', 'nanamin']]],
+  ['Что сделаешь первым на новой земле?', [['Построю дом', 'torgel'], ['Распашу поле', 'thorfinn'], ['Пойду искать новые травы и цветы', 'iro'], ['Найду самого большого зверя — и поборюсь с ним', 'thorkel']]],
+  ['Какой вечер для тебя лучший?', [['У костра, с байками и смехом', 'zmey thorkel'], ['В саду, с чашкой отвара', 'iro'], ['На пастбище, когда коровы жуют траву', 'nanamin'], ['После тяжёлой работы — просто выспаться', 'thorfinn torgel']]],
+  ['Что тебя сердит больше всего?', [['Лентяи', 'torgel'], ['Скука', 'zmey thorkel'], ['Шум и суета', 'nanamin iro'], ['Когда топчут грядки', 'thorfinn']]],
+  ['Каким должен быть попутчик?', [['Сильным — чтобы защитил', 'thorkel torgel'], ['Весёлым — чтобы не заскучать', 'zmey'], ['Добрым — чтобы было тепло', 'iro nanamin'], ['Надёжным — чтобы не подвёл', 'thorfinn']]],
+];
+const VL_HERBS = ['mint', 'chamomile', 'thyme'];
+const vl = { done: {}, story: false, rustled: false, onEnd: null };
+// Арнхейнд предлагает: тест или гадание; после одного — второе или «хватит». story — день 4 (отвлекаем от статуи)
+function vlOffer(test, onEnd) {
+  Object.assign(vl, { done: {}, story: !test && state.day4.stage === 6, rustled: false, onEnd });
+  showChoice('iro', 'Слышала? Весной в Винланд пойдёт корабль. Хочешь узнать, с кем тебе плыть? Могу погадать на травах — или задам вопросы, у меня есть верный тест. Можно и то и другое, в каком хочешь порядке!', [
+    ['Пройти тест', () => vlQuiz()],
+    ['Погадать на травах', () => vlFortune()],
+  ], 1);
+}
+function vlNext(kind) {
+  vl.done[kind] = true;
+  const end = () => { const f = vl.onEnd; vl.onEnd = null; if (f) f(); };
+  if (vl.done.quiz && vl.done.fortune) return end();
+  const other = vl.done.quiz ? ['Погадать на травах', vlFortune, 'А теперь погадаем? Травы, бывает, говорят иначе, чем ответы.'] : ['Пройти тест', vlQuiz, 'А тест пройдёшь? Проверим, что скажут ответы!'];
+  showChoice('iro', other[2], [[other[0], () => other[1]()], ['Хватит, спасибо', end]], 1);
+}
+const vlPanel = (title, body) => openModal(`<div class="wpanel vlw" id="vlCard"><h2>${title}</h2><div class="linen">${body}</div></div>`);
+function vlRustle(go) {   // в истории — один раз: за деревьями шуршат Эйнар с Торфинном, героиня выкручивается
+  if (!vl.story || vl.rustled) return go();
+  vl.rustled = true;
+  vlPanel('Шорох…', `<p class="vq">Слышишь? Будто кто-то за деревьями возится… и шепчется.</p>
+    <div class="vbtns"><button class="cbtn" type="button" data-r="0">Это белки!</button><button class="cbtn" type="button" data-r="1">Наверное, ветер</button></div>`);
+  $('vlCard').querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', e => { e.stopPropagation();
+    const t = b.dataset.r === '0' ? 'Белки?.. Такие большие и шумные? Ладно, пусть возятся.' : 'Ветер? Странный сегодня ветер — ругается шёпотом.';
+    $('vlCard').querySelector('.linen').innerHTML = `<p class="vq">${t}</p><div class="vbtns"><button class="cbtn" type="button" id="vlGo">Дальше</button></div>`;
+    $('vlGo').addEventListener('click', e2 => { e2.stopPropagation(); go(); });
+  }));
+}
+function vlQuiz() {
+  const score = {};
+  const ask = qi => {
+    if (qi >= VL_QUIZ.length) return vlResult(vlWinner(score), 'quiz');
+    const [q, ans] = VL_QUIZ[qi];
+    vlPanel('С кем уплыть в Винланд?', `<div class="vq-n">Вопрос ${qi + 1} из ${VL_QUIZ.length}</div><p class="vq">${q}</p>
+      <div class="vbtns">${ans.map(([t], k) => `<button class="cbtn" type="button" data-k="${k}">${t}</button>`).join('')}</div>`);
+    $('vlCard').querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', e => { e.stopPropagation();
+      ans[+b.dataset.k][1].split(' ').forEach(m => { score[m] = (score[m] || 0) + 1; });
+      if (qi === 2) vlRustle(() => ask(qi + 1)); else ask(qi + 1);   // на середине теста — шорох за деревьями (в истории)
+    }));
+  };
+  ask(0);
+}
+function vlWinner(score) {
+  const best = Math.max(...Object.values(score)), top = Object.keys(score).filter(k => score[k] === best);
+  return top[Math.floor(Math.random() * top.length)];
+}
+function vlFortune() {
+  const go = () => {
+    const pick = Object.keys(VL_MATES)[Math.floor(Math.random() * 6)];
+    vlPanel('Гадание на травах', `<p class="vq">Выбери травинку — она подскажет, с кем тебе плыть.</p>
+      <div class="vcards">${VL_HERBS.map((h, k) => `<button class="vcard" type="button" data-k="${k}"><span class="in"><span class="f"><img src="${A('assets/herbs/' + h + '.webp')}" alt=""></span><span class="b"></span></span></button>`).join('')}</div>`);
+    const cards = [...$('vlCard').querySelectorAll('.vcard')];
+    cards.forEach(b => b.addEventListener('click', e => { e.stopPropagation();
+      if ($('vlCard').dataset.picked) return; $('vlCard').dataset.picked = 1;
+      b.querySelector('.b').innerHTML = `<img src="${A('assets/portraits/' + pick + '.webp')}" alt="">`;
+      b.classList.add('open'); cards.forEach(c => c !== b && c.classList.add('dim'));
+      setTimeout(() => vlResult(pick, 'fortune'), 1300);
+    }));
+  };
+  vlRustle(go);
+}
+function vlResult(id, kind) {
+  const m = VL_MATES[id];
+  vlPanel(kind === 'quiz' ? 'Ответы говорят…' : 'Травы говорят…', `<div class="vr"><div class="vr-t">Тебе плыть в Винланд с…</div>
+    <img src="${A('assets/portraits/' + id + '.webp')}" alt=""><b>${m.name}</b><p>${m.text}</p></div>
+    <div class="vbtns"><button class="wbtn" type="button" id="vlOk">Вот это да!</button></div>`);
+  $('vlOk').addEventListener('click', e => { e.stopPropagation(); closeModal();
+    if (id !== 'iro') return vlNext(kind);
+    blush(true);   // выпала сама Арнхейнд — обе смущаются
+    showDialog([
+      ['iro', 'Со… со мной? Ой. Я… я бы, пожалуй, не отказалась.'],
+      ['hero', 'Я… тоже.'],
+      ['thought', 'Почему у меня так горят щёки?..'],
+    ], () => { blush(false); vlNext(kind); });
+  });
+}
+// румянец смущения: по три красные косые полоски на щеках героини и Арнхейнд (поверх лица, следуют за персонажем)
+const BLUSH_AT = { hero: [-8, -46, 8], iro: [-4, -51, 10] };   // [левая щека x, y, правая x] от ног персонажа
+function blush(on) {
+  (blush.list || []).forEach(g => { scene.tweens.killTweensOf(g); g.destroy(); }); blush.list = [];
+  if (!on) { if (blush.ev) { scene.events.off('update', blush.ev); blush.ev = null; } return; }
+  const who = [[player, BLUSH_AT.hero], [arnheidChar, BLUSH_AT.iro]].filter(([c]) => c && c.visible);
+  for (const [c, [lx, y, rx]] of who) {
+    const g = scene.add.graphics().setAlpha(0);
+    g.lineStyle(1.6, 0xE0464A, 0.85);
+    for (const cx of [lx, rx]) for (let k = -1; k <= 1; k++) g.lineBetween(cx + k * 2.6 - 1.4, y + 1.6, cx + k * 2.6 + 1.4, y - 1.6);
+    g.c = c; blush.list.push(g);
+    scene.tweens.add({ targets: g, alpha: 1, duration: 500 });
   }
-  function r3() {
-    showChoice('iro', 'Посидишь ещё со мной? Здесь так хорошо, когда день клонится к вечеру.', [
-      ['Конечно, посижу', () => say('iro', 'Спасибо. С тобой тут ещё уютнее.', done)],
-      ['Расскажи, как тебе здесь живётся', () => say('iro', 'Хорошо живётся. Здесь добрые люди — Эйнар, Торфинн… Они мне как родные.', done)],
-    ]);
-  }
-  function done() { if (arnheidChar && arnheidChar.setPose) arnheidChar.setPose('stand'); toast('Эйнар машет из-за деревьев: «Готово!»', 'info'); setTimeout(startUnveil, 900); }
+  blush.ev = () => blush.list.forEach(g => { const c = g.c, sx = c.bodyG ? c.bodyG.scaleX * (c.scaleX || 1) : 1; g.setPosition(c.x, c.y).setScale(Math.sign(sx) * Math.abs(c.scaleX || 1), c.scaleY || 1).setDepth(c.depth + 0.5); });
+  blush.ev(); scene.events.on('update', blush.ev);
 }
 // --- вечер: открытие статуи со светлячками
 function startUnveil() {
