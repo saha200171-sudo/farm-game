@@ -534,7 +534,7 @@ body.mod #devMenu:not([hidden]){display:flex!important}
         <div class="dev-title">Перейти к дню</div>
         <div class="dev-days"><button class="ghost-btn" type="button" data-day="1">День 1</button><button class="ghost-btn" type="button" data-day="2">День 2</button><button class="ghost-btn" type="button" data-day="3">День 3</button><button class="ghost-btn" type="button" data-day="4">День 4</button><button class="ghost-btn" type="button" data-day="5">День 5</button><button class="ghost-btn" type="button" data-day="6">День 6</button></div>
         <div class="dev-title">Быстрые тесты</div>
-        <button class="ghost-btn" id="skipBtn" type="button" hidden>Пропустить квест Эйнара</button><button class="ghost-btn" id="barnBtn" type="button">Перейти к амбару</button><button class="ghost-btn" id="timeBtn" type="button">Вечер</button><button class="ghost-btn" id="houseBtn" type="button">Готовка в доме</button><button class="ghost-btn" id="chopTestBtn" type="button">Рубка дров</button><button class="ghost-btn" id="vlTestBtn" type="button">Гадание Арнхейнд</button><button class="ghost-btn" id="herbsBtn" type="button">Травы Арнхейнд</button><button class="ghost-btn" id="foxBtn" type="button">День 3: лиса (у телеги)</button><button class="ghost-btn" id="shellBtn" type="button">День 5: праздник</button><button class="ghost-btn" id="ffBtn" type="button">День 5: светлячки</button><button class="ghost-btn" id="fishNetBtn" type="button">Рыбалка: бредень</button><button class="ghost-btn" id="fishTrapBtn" type="button">Рыбалка: верша</button><button class="ghost-btn" id="voiceBtn" type="button">Голоса: вкл</button><button class="ghost-btn" type="button" data-day="2.5">Обед для жнецов</button><button class="ghost-btn" type="button" data-day="2.7">Рыбалка</button><button class="ghost-btn" type="button" data-day="4.3">Статуя: у скал</button><button class="ghost-btn" type="button" data-day="4.5">Статуя</button><button class="ghost-btn" type="button" data-day="5.5">Черника</button>
+        <button class="ghost-btn" id="skipBtn" type="button" hidden>Пропустить квест Эйнара</button><button class="ghost-btn" id="barnBtn" type="button">Перейти к амбару</button><button class="ghost-btn" id="timeBtn" type="button">Вечер</button><button class="ghost-btn" id="houseBtn" type="button">Готовка в доме</button><button class="ghost-btn" id="chopTestBtn" type="button">Рубка дров</button><button class="ghost-btn" id="vlTestBtn" type="button">Гадание Арнхейнд</button><button class="ghost-btn" id="herbsBtn" type="button">Травы Арнхейнд</button><button class="ghost-btn" id="foxBtn" type="button">День 3: лиса (у телеги)</button><button class="ghost-btn" id="shellBtn" type="button">День 5: праздник</button><button class="ghost-btn" id="ffBtn" type="button">День 5: светлячки</button><button class="ghost-btn" id="fishTrapBtn" type="button">Рыбалка: верша</button><button class="ghost-btn" id="voiceBtn" type="button">Голоса: вкл</button><button class="ghost-btn" type="button" data-day="2.5">Обед для жнецов</button><button class="ghost-btn" type="button" data-day="2.7">Рыбалка</button><button class="ghost-btn" type="button" data-day="4.3">Статуя: у скал</button><button class="ghost-btn" type="button" data-day="4.5">Статуя</button><button class="ghost-btn" type="button" data-day="5.5">Черника</button>
       </div><div class="bag" id="bag" hidden></div></div>
   </div>
   <div class="recipe" id="recipe" hidden></div>
@@ -573,9 +573,9 @@ body.mod #devMenu:not([hidden]){display:flex!important}
 <script>
 // ===================== Общие настройки =====================
 const DPR = Math.min(window.devicePixelRatio || 1, 3);
-const GAME_VERSION = 387;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
+const GAME_VERSION = 388;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
 // v293: отпечатки файлов (tools/update_hashes.py) — картинки просим с ?h=отпечаток: новая версия докачивает только изменённые
-const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/chars/arnheid.webp":"1939ca75","assets/chars/einar.webp":"e0205748","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/ketil.webp":"80a5ab57","assets/chars/olmar.webp":"fb8c500b","assets/chars/reapers.webp":"04b665c1","assets/chars/sverkel.webp":"ae108ea0","assets/chars/thorfinn.webp":"2fdb3673","assets/chars/thorkel.webp":"d98381f6","assets/chars/torgel.webp":"e174d70f","assets/chars/zmey.webp":"32cff47a","assets/chop/axe.webp":"6f5512fa","assets/chop/bg.webp":"aa5a252e","assets/chop/chip1.webp":"a980689b","assets/chop/chip2.webp":"aa5b0229","assets/chop/chip3.webp":"26128efd","assets/chop/chip4.webp":"b0f7a6d2","assets/chop/chip5.webp":"f70c90d4","assets/chop/halves.webp":"015c02e1","assets/chop/log-crack.webp":"d6d431e2","assets/chop/log-knot.webp":"85e5a219","assets/chop/log.webp":"4f8c3d72","assets/coop-ladder.webp":"2f29d75d","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/cowshed/L00.webp":"d77b1191","assets/cowshed/L01.webp":"3ca15287","assets/cowshed/L02.webp":"732e6024","assets/cowshed/L03.webp":"c7aba583","assets/cowshed/L04.webp":"462edff6","assets/cowshed/L05.webp":"1757df9f","assets/cowshed/L06.webp":"1757df9f","assets/cowshed/L07.webp":"18204b7b","assets/cowshed/L08.webp":"8e3696ae","assets/cowshed/L09.webp":"9113807b","assets/cowshed/L10.webp":"aaf94161","assets/cowshed/L11.webp":"cb26f7ff","assets/cowshed/L12.webp":"dc1ce424","assets/cowshed/L13.webp":"5484a595","assets/cowshed/L14.webp":"19d13975","assets/cowshed/L15.webp":"70c552d9","assets/cowshed/L16.webp":"117fad88","assets/cowshed/L17.webp":"5094a5c4","assets/cowshed/L18.webp":"5094a5c4","assets/cowshed/L19.webp":"5094a5c4","assets/cowshed/L20.webp":"8ad1f7f7","assets/cowshed/L21.webp":"008cc7d4","assets/cowshed/L26.webp":"643cbd05","assets/cowshed/L27.webp":"f463a894","assets/fence/fence.png":"482a4ab6","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-2.webp":"1c3097dd","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"cfc050fe","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/herbs/chamomile.webp":"7b36b158","assets/herbs/mint.webp":"dd561c3a","assets/herbs/thyme.webp":"f18632dd","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda-lit.webp":"a5cd422b","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/items/bucket.webp":"6d4fcde3","assets/items/egg.webp":"de93fecb","assets/items/horseshoe.webp":"72b71531","assets/items/lamp-off.webp":"53ff8ab6","assets/items/lamp-on.webp":"1f255b87","assets/items/shell.webp":"e7a3004a","assets/menu/title-bg.webp":"b7173c23","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/evening.mp3":"8bdc2ab9","assets/music/menu.mp3":"3d702fda","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/portraits/iro.webp":"7ded4f4e","assets/portraits/nanamin.webp":"8a155b87","assets/portraits/thorfinn.webp":"c13b7576","assets/portraits/thorkel.webp":"aa097fb5","assets/portraits/torgel.webp":"4163fdf9","assets/portraits/zmey.webp":"db00592d","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign.webp":"cfa0cd37","assets/props/statue.webp":"a0c3abaf","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/river-0.webp":"906e734e","assets/river/river-1.webp":"b8b268e1","assets/river/river-paint-L.webp":"6325b65b","assets/river/river-paint-R.webp":"fda3ebb5","assets/river/river-water-L.webp":"1e025299","assets/river/river-water-R.webp":"870c99a6","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"b0ab36be","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/rocks/crag-a1.webp":"5004a480","assets/rocks/crag-a2.webp":"7d3da2f5","assets/rocks/crag-a3.webp":"577b8f93","assets/rocks/crag-a4.webp":"40b6e632","assets/rocks/crag-a5.webp":"a2bf17ec","assets/rocks/crag-a6.webp":"45d61844","assets/rocks/crag-b1.webp":"b0a55520","assets/rocks/crag-b2.webp":"636ed38e","assets/rocks/crag-b3.webp":"6257df6c","assets/rocks/crag-b4.webp":"62122a9c","assets/rocks/crag-b5.webp":"1d5b2d7e","assets/rocks/crag-b6.webp":"369d62bc","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","icons/apple-touch-icon.png":"656106e4","icons/icon-192.png":"717eb487","icons/icon-512.png":"87ee4575","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"2d945479"}; // @@HASHES@@
+const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/chars/arnheid.webp":"1939ca75","assets/chars/einar.webp":"e0205748","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/ketil.webp":"80a5ab57","assets/chars/olmar.webp":"fb8c500b","assets/chars/reapers.webp":"04b665c1","assets/chars/sverkel.webp":"ae108ea0","assets/chars/thorfinn.webp":"2fdb3673","assets/chars/thorkel.webp":"d98381f6","assets/chars/torgel.webp":"e174d70f","assets/chars/zmey.webp":"32cff47a","assets/chop/axe.webp":"6f5512fa","assets/chop/bg.webp":"aa5a252e","assets/chop/chip1.webp":"a980689b","assets/chop/chip2.webp":"aa5b0229","assets/chop/chip3.webp":"26128efd","assets/chop/chip4.webp":"b0f7a6d2","assets/chop/chip5.webp":"f70c90d4","assets/chop/halves.webp":"015c02e1","assets/chop/log-crack.webp":"d6d431e2","assets/chop/log-knot.webp":"85e5a219","assets/chop/log.webp":"4f8c3d72","assets/coop-ladder.webp":"2f29d75d","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/cowshed/L00.webp":"d77b1191","assets/cowshed/L01.webp":"3ca15287","assets/cowshed/L02.webp":"732e6024","assets/cowshed/L03.webp":"c7aba583","assets/cowshed/L04.webp":"462edff6","assets/cowshed/L05.webp":"1757df9f","assets/cowshed/L06.webp":"1757df9f","assets/cowshed/L07.webp":"18204b7b","assets/cowshed/L08.webp":"8e3696ae","assets/cowshed/L09.webp":"9113807b","assets/cowshed/L10.webp":"aaf94161","assets/cowshed/L11.webp":"cb26f7ff","assets/cowshed/L12.webp":"dc1ce424","assets/cowshed/L13.webp":"5484a595","assets/cowshed/L14.webp":"19d13975","assets/cowshed/L15.webp":"70c552d9","assets/cowshed/L16.webp":"117fad88","assets/cowshed/L17.webp":"5094a5c4","assets/cowshed/L18.webp":"5094a5c4","assets/cowshed/L19.webp":"5094a5c4","assets/cowshed/L20.webp":"8ad1f7f7","assets/cowshed/L21.webp":"008cc7d4","assets/cowshed/L26.webp":"643cbd05","assets/cowshed/L27.webp":"f463a894","assets/fence/fence.png":"482a4ab6","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/fishing/basket.webp":"5a5be236","assets/fishing/fish.webp":"6cd51ef6","assets/fishing/leaf.webp":"40087e2c","assets/fishing/stream.webp":"0b29891d","assets/fishing/trap.webp":"f69ba675","assets/fishing/twig.webp":"0322aa1f","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-2.webp":"1c3097dd","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"cfc050fe","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/herbs/chamomile.webp":"7b36b158","assets/herbs/mint.webp":"dd561c3a","assets/herbs/thyme.webp":"f18632dd","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda-lit.webp":"a5cd422b","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/items/bucket.webp":"6d4fcde3","assets/items/egg.webp":"de93fecb","assets/items/horseshoe.webp":"72b71531","assets/items/lamp-off.webp":"53ff8ab6","assets/items/lamp-on.webp":"1f255b87","assets/items/shell.webp":"e7a3004a","assets/menu/title-bg.webp":"b7173c23","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/evening.mp3":"8bdc2ab9","assets/music/menu.mp3":"3d702fda","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/portraits/iro.webp":"7ded4f4e","assets/portraits/nanamin.webp":"8a155b87","assets/portraits/thorfinn.webp":"c13b7576","assets/portraits/thorkel.webp":"aa097fb5","assets/portraits/torgel.webp":"4163fdf9","assets/portraits/zmey.webp":"db00592d","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign.webp":"cfa0cd37","assets/props/statue.webp":"a0c3abaf","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/river-0.webp":"906e734e","assets/river/river-1.webp":"b8b268e1","assets/river/river-paint-L.webp":"6325b65b","assets/river/river-paint-R.webp":"fda3ebb5","assets/river/river-water-L.webp":"1e025299","assets/river/river-water-R.webp":"870c99a6","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"b0ab36be","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/rocks/crag-a1.webp":"5004a480","assets/rocks/crag-a2.webp":"7d3da2f5","assets/rocks/crag-a3.webp":"577b8f93","assets/rocks/crag-a4.webp":"40b6e632","assets/rocks/crag-a5.webp":"a2bf17ec","assets/rocks/crag-a6.webp":"45d61844","assets/rocks/crag-b1.webp":"b0a55520","assets/rocks/crag-b2.webp":"636ed38e","assets/rocks/crag-b3.webp":"6257df6c","assets/rocks/crag-b4.webp":"62122a9c","assets/rocks/crag-b5.webp":"1d5b2d7e","assets/rocks/crag-b6.webp":"369d62bc","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","icons/apple-touch-icon.png":"656106e4","icons/icon-192.png":"717eb487","icons/icon-512.png":"87ee4575","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"2d945479"}; // @@HASHES@@
 const A = p => p + '?h=' + (ASSET_HASH[p] || GAME_VERSION);
 // v355: заставка — фон и руны сразу, до загрузки фермы; мод-меню (временные кнопки для тестов + все локации открыты) — настройка телефона, не сохранения
 document.getElementById('loading').style.backgroundImage = `url(${A('assets/menu/title-bg.webp')})`;
@@ -910,7 +910,7 @@ function updateHud() {
     if (L.on && !L.done && L.water && L.served.length < LUNCH_CUPS.length) chips.push(['Кувшин воды', '#4DA3D9']);
     if (L.on && !L.brew && L.asked) chips.push([`Травы × ${L.herbs.filter(Boolean).length}`, '#7FA85A']);
     if (L.brew && L.served.length < LUNCH_CUPS.length) chips.push([`Кружки отвара × ${LUNCH_CUPS.length - L.served.length}`, '#B07A3A']);
-    if (state.items.net) chips.push(['Старая сеть', '#8C7A5C']);
+    if (state.items.net) chips.push(['Старая верша', '#8C7A5C']);
     if (state.items.fish) chips.push([`Рыба × ${state.items.fish}`, '#6E9FB8']);
     if (state.items.shell) chips.push(['Ракушка из Винланда', '#E8C9B0']);
     if (state.items.lantern) chips.push(['Лампадка', '#F2B34A']);
@@ -1082,7 +1082,7 @@ const ICON_SVG = {
 const INV_LOOK = [   // [начало названия, короткая подпись, значок: картинка или svg]
   ['Ведро', 'Ведро', 'assets/items/bucket.webp'], ['Ящик с инструментами', 'Инструменты'], ['Подкова', 'Подкова', 'assets/items/horseshoe.webp'], ['Хлеб', 'Хлеб'],
   ['Кувшин воды', 'Вода', 'assets/house/icons/water.webp'], ['Травы', 'Травы', 'assets/house/icons/herbs.webp'], ['Кружки отвара', 'Отвар', 'assets/house/icons/stew.webp'],
-  ['Старая сеть', 'Сеть'], ['Рыба', 'Рыба'], ['Ракушка', 'Ракушка', 'assets/items/shell.webp'], ['Лампадка', 'Лампадка', 'lamp'], ['Ключ от амбара', 'Ключ', 'svg:key'], ['Ключ', 'Ключ', 'svg:key'],
+  ['Старая верша', 'Верша'], ['Рыба', 'Рыба'], ['Ракушка', 'Ракушка', 'assets/items/shell.webp'], ['Лампадка', 'Лампадка', 'lamp'], ['Ключ от амбара', 'Ключ', 'svg:key'], ['Ключ', 'Ключ', 'svg:key'],
   ['Коробка с украшениями', 'Украшения'], ['Корзинка черники', 'Черника'], ['Мешок зерна', 'Мешок зерна', 'assets/house/icons/barley.webp'], ['Яйца', 'Яйца', 'assets/house/icons/eggs.webp'],
 ];
 const inv = { sel: 0 };
@@ -1300,8 +1300,7 @@ $('shellBtn').addEventListener('click', () => {   // ВРЕМЕННО: сраз�
 $('ffBtn').addEventListener('click', () => { if (!ui.open) { devMenu(false); startFireflies(() => toast('Готово: светлячки у плошек', 'info')); } });   // ВРЕМЕННО: мини-игра без последствий для сюжета
 $('chopTestBtn').addEventListener('click', () => { if (!ui.open) { devMenu(false); chopGame(true); } });
 $('vlTestBtn').addEventListener('click', () => { if (!ui.open) { devMenu(false); vlOffer(true, () => toast('Тест: гадание пройдено', 'info')); } });   // ВРЕМЕННО: гадание и тест без последствий для сюжета   // ВРЕМЕННО: рубка без последствий для сюжета
-$('fishNetBtn').addEventListener('click', () => { if (!ui.open) { devMenu(false); fishTest('net'); } });
-$('fishTrapBtn').addEventListener('click', () => { if (!ui.open) { devMenu(false); fishTest('trap'); } });
+$('fishTrapBtn').addEventListener('click', () => { if (!ui.open) { devMenu(false); fishTest(); } });
 $('houseBtn').addEventListener('click', () => {
   if (ui.open || barn.active || house.active) return;
   const s = state;
@@ -1598,30 +1597,30 @@ let leifTalks = 0, leifChar = null, leifLabel = null;
 // v310: день 2 — Змей отправляет к Лейфу чинить старую сеть Кетиля (или героиня приходит к Лейфу сама — он замечает сеть)
 function zmeyTornNet() {
   const F = state.day2.fish, met = state.day2.leifMet;
-  if (F.sent) return showDialog([['zmey', 'Лейф — дальше по берегу, вправо, у старого бревна и своей лодки. Без целой сети и рыбачить нечего.']]);
+  if (F.sent) return showDialog([['zmey', 'Лейф — дальше по берегу, вправо, у старого бревна и своей лодки. Без целой верши и рыбачить нечего.']]);
   showDialog([   // ЗАГЛУШКА: реплики — черновик
-    ['zmey', 'А вот и рыбачка! Сеть принесла? Ну-ка, покажи…'],
+    ['zmey', 'А вот и рыбачка! Вершу принесла? Ну-ка, покажи…'],
     ['zmey', 'Ох. Да в неё и сом пролезет — одни дыры. Кетиль ею, похоже, ещё при деде рыбачил.'],
-    ['zmey', met ? 'Сходи к Лейфу — ты ж с ним знакома. Он сети чинит лучше всех: на корабле научился.' : 'Сходи к Лейфу — старый мореход, живёт у своей лодки, дальше по берегу вправо. Он сети чинит лучше всех.'],
+    ['zmey', met ? 'Сходи к Лейфу — ты ж с ним знакома. Он верши чинит лучше всех: на корабле научился.' : 'Сходи к Лейфу — старый мореход, живёт у своей лодки, дальше по берегу вправо. Он верши чинит лучше всех.'],
     ['zmey', 'А я пока тут полежу. Посторожу реку.'],
-  ], () => { F.sent = true; progress(); toast('Новое задание: попроси Лейфа починить сеть', 'info'); });
+  ], () => { F.sent = true; progress(); toast('Новое задание: попроси Лейфа починить вершу', 'info'); });
 }
 function leifMend() {
   const F = state.day2.fish, met = state.day2.leifMet, L = [];   // ЗАГЛУШКА: реплики — черновик
   if (!met) L.push(['kale', 'О, новое лицо на моём берегу! Я Лейф. Когда-то я ходил за край моря, а теперь вот — сижу у реки да чиню лодку.']);
-  if (F.sent) L.push(['hero', met ? 'Лейф, выручай! Змей говорит, вы чините сети лучше всех. Вот, сеть Кетиля — вся в дырах.' : 'Здравствуйте! Змей сказал, вы чините сети лучше всех. Вот, сеть Кетиля — вся в дырах.']);
-  else L.push(['kale', met ? 'А, это снова ты! Что это у тебя — Кетиль отдал свою старую сеть? Покажи…' : 'Что это у тебя? Сеть Кетиля? Покажи-ка…']);
-  L.push(['kale', 'Хо! Да в неё и сом пролезет. Давай сюда — я на корабле все сети латал. Узлы помнят руки.']);
+  if (F.sent) L.push(['hero', met ? 'Лейф, выручай! Змей говорит, вы чините верши лучше всех. Вот, верша Кетиля — вся в дырах.' : 'Здравствуйте! Змей сказал, вы чините верши лучше всех. Вот, верша Кетиля — вся в дырах.']);
+  else L.push(['kale', met ? 'А, это снова ты! Что это у тебя — Кетиль отдал свою старую вершу? Покажи…' : 'Что это у тебя? Верша Кетиля? Покажи-ка…']);
+  L.push(['kale', 'Хо! Да в неё и сом пролезет. Давай сюда — я на корабле и сети латал, и верши плёл. Руки помнят.']);
   showDialog(L, () => {
     const fade = $('fade'), text = $('fadeText'); ui.open = true; stopWalking();
-    text.textContent = 'Лейф ловко латает сеть и рассказывает, как однажды поймал ею рыбу размером с лодку…'; text.style.opacity = ''; fade.classList.add('show');
+    text.textContent = 'Лейф ловко вплетает свежие прутья и рассказывает, как однажды поймал такой вершей рыбу размером с лодку…'; text.style.opacity = ''; fade.classList.add('show');
     setTimeout(() => {
       fade.classList.remove('show'); ui.open = false;
       showDialog([
         ['kale', 'Готово! Теперь ни одна рыбёшка не уйдёт.'],
         ['kale', 'Ну, может, кит уйдёт. Но китов в нашей речке, слава богам, нет. Почти.'],
         ['kale', F.sent ? 'Рыбачить будете со Змеем на мостках? Приду посмотреть — давно не видел хорошей рыбалки.' : 'Ловить-то с кем пойдёшь? Со Змеем? Он на мостках валяется. Иди, а я приду посмотреть.'],
-      ], () => { F.mend = true; F.sent = true; state.day2.leifMet = true; progress(); toast('Сеть как новая! Возвращайся к Змею на мостки'); });
+      ], () => { F.mend = true; F.sent = true; state.day2.leifMet = true; progress(); toast('Верша как новая! Возвращайся к Змею на мостки'); });
     }, 2600);
   });
 }
@@ -1644,10 +1643,10 @@ function talkZmey() {
   const d3 = state.day3.stage;
   if (!d3 && state.time.day === 2 && state.day2.fish.stage === 1 && !state.day2.fish.mend) return zmeyTornNet();   // v310: сеть дырявая — к Лейфу
   if (!d3 && state.time.day === 2 && state.day2.fish.stage === 1) return showDialog([   // ЗАГЛУШКА: реплики — черновик
-    ['zmey', state.day2.fish.sent ? 'Ну-ка, покажи… Как новая! Лейф — мастер. Видишь тени под водой? Это обед на завтра.' : 'А вот и рыбачка! О, сеть уже залатана? Лейф? Ну конечно — кто ж ещё. Видишь тени под водой? Это обед на завтра.'],
-    ['zmey', 'Берём бредень вдвоём: я за один шест, ты за другой. Опускаем — рыба сама заплывает. Поднимаем — улов наш.'],
-    ['zmey', 'Только коряги и щуки смотри — порвут сеть, и вся рыба уйдёт. Видишь такую — поднимай!'],
-  ], startFishing);
+    ['zmey', state.day2.fish.sent ? 'Ну-ка, покажи… Как новая! Лейф — мастер. Видишь тени под водой? Это обед на завтра.' : 'А вот и рыбачка! О, верша уже залатана? Лейф? Ну конечно — кто ж ещё. Видишь тени под водой? Это обед на завтра.'],
+    ['zmey', 'Ставь вершу в ручей горлом навстречу течению и води поперёк — рыба сама заплывёт. Только плавно: она плеска боится.'],
+    ['zmey', 'Набралось — кидай мне, я на том берегу с корзиной. Только не в лицо, ладно? Листья тоже кидай — вытряхну.'],
+  ], startVersha);
   // ЗАГЛУШКИ: реплики Змея в день 3 — черновик
   if (d3 === 1) return showDialog([
     ['zmey', 'О, напарница! Нашла меня. Я тут, у вчерашнего костра, телегу чиню — колесо скрипело, как Торфинн на жнецов.'],
@@ -2530,7 +2529,7 @@ function lunchText() {
   const L = state.day2.lunch;
   if (L.done && state.time.day === 2) {
     const F = state.day2.fish;
-    return F.stage === 1 ? (F.sent && !F.mend ? 'Попроси Лейфа починить сеть — он дальше по берегу, вправо' : F.mend ? 'Сеть как новая! Рыбалка: Змей ждёт на мостках' : 'Рыбалка: Змей ждёт на мостках у реки') : 'Вечереет — пора домой';
+    return F.stage === 1 ? (F.sent && !F.mend ? 'Попроси Лейфа починить вершу — он дальше по берегу, вправо' : F.mend ? 'Верша как новая! Рыбалка: Змей ждёт на мостках' : 'Рыбалка: Змей ждёт на мостках у реки') : 'Вечереет — пора домой';
   }
   if (!L.on || L.done) return '';
   if (!L.brew) return L.asked ? (L.herbs.every(Boolean) ? 'Неси травы Арнхейнд — к пруду' : `Собери травы для Арнхейнд: ${L.herbs.filter(Boolean).length} из 3`) : 'Попроси у Арнхейнд отвара для жнецов — она в саду, у пруда';   // v383: только отвар, без хлеба и воды
@@ -3081,308 +3080,268 @@ function startPolishGame() {
   window.__polishRub = rub;   // для теста
   draw();
 }
-// ===================== День 2: рыбалка со Змеем — «Бредень» (v294, СХЕМАТИЧНО, рисовано кодом) =====================
-// Вид сбоку, в разрезе: героиня и Змей стоят в реке и держат бредень за два шеста. Течение несёт слева направо стайки рыб,
-// коряги, щук и старый сапог. Держишь палец — сеть опущена и ловит; отпускаешь — сеть поднимается, пойманная рыба — в корзину.
-// Коряга или щука в сети рвут её — вся рыба из сети уходит. Цель — FISH_NEED рыб. Проиграть нельзя.
-// ЗАГЛУШКИ: реплики Змея и Лейфа — черновик
-const FISH_NEED = 15;
-const LEIF_FISH_LINES = ['Лейф с берега: «Мелочь! Вот в Винланде рыба была с лодку!»',
-  'Лейф: «Сапог? В Винланде и сапоги ловились — с серебряными пряжками!»',
-  'Лейф: «Неплохо! Почти как у меня в молодости… почти»'];
-function startFishing(onDone) {
-  if (ui.open) return;
-  ui.open = true; stopWalking(); musicUpdate();
-  const root = document.createElement('div'); root.className = 'herbs winnow';
-  root.innerHTML = `<canvas></canvas><div class="win-top"><div class="win-bar"><i id="fishFill"></i><span id="fishN">Улов: 0 из ${FISH_NEED}</span></div></div>
-    <div class="herbs-hint" id="fishHint">Держи палец — опускаем бредень, рыба заплывает в сеть. Отпусти — поднимаем и забираем улов. Коряги и щуки рвут сеть — поднимай раньше!</div><div class="herbs-msg" id="fishMsg"></div>`;
-  app.appendChild(root);
-  const cv = root.querySelector('canvas'), ctx = cv.getContext('2d');
-  let W = 0, H = 0, R = 1;
-  const resize = () => { R = Math.min(window.devicePixelRatio || 1, 2.5); W = root.clientWidth; H = root.clientHeight; cv.width = Math.round(W * R); cv.height = Math.round(H * R); };
-  resize(); window.addEventListener('resize', resize);
-  const F = { t: 0, last: performance.now(), hold: false, d: 0, items: [], total: 0, spawnT: 1.2, torn: 0, done: false, raf: 0, boot: false, leif: 0, waves: 0, pop: [] };
-  window.__fish = F;
-  const msg = (text, good) => { const m = $('fishMsg'); m.textContent = text; m.className = 'herbs-msg show' + (good ? ' good' : ''); clearTimeout(msg.t); msg.t = setTimeout(() => { m.className = 'herbs-msg'; }, 2400); };
-  // геометрия: поверхность воды, дно, края сети
-  const geo = () => { const port = H > W, sY = H * (port ? 0.36 : 0.52), bY = H * (port ? 0.9 : 0.93), x1 = W * (port ? 0.2 : 0.3), x2 = W * (port ? 0.8 : 0.7); return { sY, bY, x1, x2, sc: Math.min(1.5, Math.max(W, H) / 700) }; };
-  const netBox = () => { const g = geo(), top = g.sY + 2 - (1 - F.d) * 14; return { x1: g.x1, x2: g.x2, top, bot: top + 10 + F.d * (g.bY - g.sY - 20) }; };   // поднятая сеть собирается у поверхности
-  function spawn() {
-    const g = geo(), r = Math.random(), sp = Math.max(W, H) / 900;   // скорость — одинаковая стоя и лёжа
-    if (r < 0.6) {   // стайка рыб на одной глубине
-      const n = 2 + Math.floor(Math.random() * 4), y = g.sY + 30 + Math.random() * (g.bY - g.sY - 70), v = (75 + Math.random() * 45) * sp;
-      for (let i = 0; i < n; i++) F.items.push({ k: 'fish', x: -30 - i * 34 * g.sc - Math.random() * 20, y: y + (Math.random() - 0.5) * 34 * g.sc, v, ph: Math.random() * 6, s: 0.8 + Math.random() * 0.4 });
-    } else if (r < 0.7 && !F.boot) {
-      F.items.push({ k: 'boot', x: -40, y: g.bY - 24 * g.sc, v: 45 * sp, ph: 0, s: 1 });
-    } else if (r < 0.84) {   // коряга плывёт у поверхности
-      F.items.push({ k: 'snag', x: -90, y: g.sY + 26 * g.sc + Math.random() * 40, v: 85 * sp, ph: Math.random() * 6, s: 1 });
-    } else {   // щука — быстрая
-      F.items.push({ k: 'pike', x: -70, y: g.sY + 40 + Math.random() * (g.bY - g.sY - 90), v: 160 * sp, ph: 0, s: 1 });
-    }
-  }
-  const drawFish = (x, y, s, col, len) => {
-    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-    ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(0, 0, len, len * 0.36, 0, 0, 6.29); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(-len * 0.85, 0); ctx.lineTo(-len * 1.35, -len * 0.35); ctx.lineTo(-len * 1.35, len * 0.35); ctx.fill();
-    ctx.fillStyle = '#1D2A22'; ctx.beginPath(); ctx.arc(len * 0.6, -len * 0.08, len * 0.08, 0, 6.29); ctx.fill();
-    ctx.restore();
-  };
-  function drawItem(it) {
-    const g = geo(), s = g.sc * it.s;
-    if (it.k === 'fish') drawFish(it.x, it.y + Math.sin(F.t * 3 + it.ph) * 3, s, it.got ? '#C9D6CF' : '#9DB3AA', 16);
-    else if (it.k === 'pike') drawFish(it.x, it.y + Math.sin(F.t * 4) * 2, g.sc, '#5F7A4A', 34);
-    else if (it.k === 'boot') {
-      ctx.save(); ctx.translate(it.x, it.y); ctx.scale(g.sc, g.sc); ctx.fillStyle = '#5A3A22';
-      ctx.fillRect(-10, -26, 18, 26); ctx.beginPath(); ctx.ellipse(6, -4, 18, 8, 0, 0, 6.29); ctx.fill(); ctx.restore();
-    } else if (it.k === 'snag') {
-      ctx.save(); ctx.translate(it.x, it.y + Math.sin(F.t * 1.5 + it.ph) * 4); ctx.rotate(0.15 * Math.sin(F.t + it.ph)); ctx.scale(g.sc, g.sc);
-      ctx.strokeStyle = '#4A3423'; ctx.lineCap = 'round'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(-60, 0); ctx.lineTo(55, 6); ctx.stroke();
-      ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-20, 2); ctx.lineTo(-38, -26); ctx.moveTo(20, 4); ctx.lineTo(34, 32); ctx.moveTo(40, 5); ctx.lineTo(60, -18); ctx.stroke(); ctx.restore();
-    }
-  }
-  function drawPerson(x, y, sc, body, hair, isZmey) {
-    ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
-    ctx.fillStyle = body; ctx.beginPath(); ctx.roundRect(-16, -58, 32, 62, 10); ctx.fill();   // по пояс в воде — видна верхняя часть
-    ctx.fillStyle = isZmey ? '#E9C39A' : '#F2CBA8'; ctx.beginPath(); ctx.arc(0, -76, 17, 0, 6.29); ctx.fill();
-    ctx.fillStyle = hair; ctx.beginPath(); ctx.arc(0, -82, 17, Math.PI, 0); ctx.fill();
-    ctx.restore();
-  }
-  function draw() {
-    const g = geo(), nb = netBox();
-    ctx.setTransform(R, 0, 0, R, 0, 0);
-    const sky = ctx.createLinearGradient(0, 0, 0, g.sY); sky.addColorStop(0, '#BFDCE6'); sky.addColorStop(1, '#EFE6C8'); ctx.fillStyle = sky; ctx.fillRect(0, 0, W, g.sY);
-    ctx.fillStyle = '#8FB466'; ctx.beginPath(); ctx.moveTo(0, g.sY - 50); ctx.quadraticCurveTo(W * 0.12, g.sY - 70, W * 0.2, g.sY); ctx.lineTo(0, g.sY); ctx.fill();   // берег слева
-    ctx.beginPath(); ctx.moveTo(W, g.sY - 40); ctx.quadraticCurveTo(W * 0.86, g.sY - 60, W * 0.8, g.sY); ctx.lineTo(W, g.sY); ctx.fill();   // берег справа
-    // дальний берег, на нём Лейф на камне (смотрит и комментирует)
-    ctx.fillStyle = '#A3C27A'; ctx.fillRect(0, g.sY - 14 * g.sc, W, 14 * g.sc + 1);
-    const lx = W * 0.5, ly = g.sY - 14 * g.sc;
-    ctx.fillStyle = '#8A8478'; ctx.beginPath(); ctx.ellipse(lx, ly, 22 * g.sc, 9 * g.sc, 0, 0, 6.29); ctx.fill();
-    drawPerson(lx, ly - 4 * g.sc, g.sc * 0.55, '#7A5A8A', '#C9C2B5', false);
-    // вода
-    const wat = ctx.createLinearGradient(0, g.sY, 0, g.bY); wat.addColorStop(0, '#7FB2C2'); wat.addColorStop(1, '#3E6E80'); ctx.fillStyle = wat; ctx.fillRect(0, g.sY, W, H - g.sY);
-    ctx.fillStyle = '#8C7A5A'; ctx.beginPath(); ctx.moveTo(0, g.bY + 6); for (let x = 0; x <= W; x += 40) ctx.lineTo(x, g.bY + 4 + Math.sin(x * 0.05) * 5); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill();   // дно
-    ctx.fillStyle = 'rgba(255,255,255,0.12)'; for (let i = 0; i < 6; i++) { const y = g.sY + 18 + i * (g.bY - g.sY) / 6; ctx.fillRect(((F.t * 40 + i * 97) % (W + 120)) - 120, y, 90, 2); }   // струи течения
-    // рыбы и прочее (позади сети)
-    for (const it of F.items) drawItem(it);
-    // сеть: шесты у героини и Змея, ячейки между ними
-    const shake = F.torn > 0 ? Math.sin(F.t * 40) * 3 : 0;
-    ctx.strokeStyle = '#6E4A2C'; ctx.lineWidth = 6 * g.sc; ctx.lineCap = 'round';
-    for (const x of [nb.x1, nb.x2]) { ctx.beginPath(); ctx.moveTo(x + shake, g.sY - 70 * g.sc); ctx.lineTo(x + shake, Math.max(nb.bot, g.sY + 30 * g.sc)); ctx.stroke(); }
-    ctx.strokeStyle = F.torn > 0 ? 'rgba(200,120,90,0.8)' : 'rgba(240,232,210,0.85)'; ctx.lineWidth = 1.5;
-    const step = 16 * g.sc;
-    ctx.beginPath();
-    for (let x = nb.x1; x <= nb.x2 + 0.5; x += step) { ctx.moveTo(x + shake, nb.top); ctx.lineTo(x + shake + Math.sin(F.t * 2 + x) * 2, nb.bot); }
-    for (let y = nb.top; y <= nb.bot + 0.5; y += step) { ctx.moveTo(nb.x1 + shake, y); ctx.lineTo(nb.x2 + shake, y + Math.sin(F.t * 2 + y) * 2); }
-    ctx.stroke();
-    ctx.strokeStyle = '#D9C9A0'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(nb.x1, nb.top); ctx.lineTo(nb.x2, nb.top); ctx.moveTo(nb.x1, nb.bot); ctx.lineTo(nb.x2, nb.bot); ctx.stroke();   // верёвки по краю
-    // героиня (слева) и Змей (справа) держат шесты — стоят по пояс в воде
-    drawPerson(nb.x1 - 26 * g.sc, g.sY + 6, g.sc, '#4FA3D9', '#B5523B', false);
-    drawPerson(nb.x2 + 30 * g.sc, g.sY + 6, g.sc * 1.15, '#5E8A4A', '#3A2A1E', true);
-    ctx.fillStyle = 'rgba(46,36,24,0.75)'; ctx.font = `700 ${Math.round(Math.min(16, W * 0.04))}px Nunito, sans-serif`; ctx.textAlign = 'center';
-    ctx.fillText('Змей', nb.x2 + 30 * g.sc + (g.sY - 112 * g.sc * 1.15 < 66 ? 54 * g.sc : 0), Math.max(66, g.sY - 112 * g.sc * 1.15));   // лёжа — сбоку от головы, не под полоской улова ctx.fillText('Лейф', W * 0.5, g.sY - 70 * g.sc);
-    // поверхность воды поверх людей (по пояс)
-    ctx.fillStyle = 'rgba(127,178,194,0.55)'; ctx.fillRect(0, g.sY, W, 6);
-    // всплывающие «+N»
-    for (const p of F.pop) { ctx.globalAlpha = p.a; ctx.fillStyle = p.c; ctx.font = `800 ${Math.round(22 * g.sc + 8)}px Nunito, sans-serif`; ctx.fillText(p.t, p.x, p.y); }
-    ctx.globalAlpha = 1;
-  }
-  function inNet(it, nb) { return it.x > nb.x1 + 6 && it.x < nb.x2 - 6 && it.y > nb.top && it.y < nb.bot; }
-  function tear(what) {
-    const freed = F.items.filter(i => i.got && i.k === 'fish');
-    freed.forEach(i => { i.got = false; i.v = 140 * W / 600; });
-    F.torn = 1.6;
-    msg((what === 'pike' ? 'Щука прогрызла сеть!' : 'Коряга порвала сеть!') + (freed.length ? ` Ушло рыб: ${freed.length}. ` : ' ') + 'Змей: «Чиню-чиню! Секунду!»');
-  }
-  function bank() {   // сеть поднялась — забираем улов
-    const got = F.items.filter(i => i.got);
-    const fish = got.filter(i => i.k === 'fish').length, boot = got.some(i => i.k === 'boot');
-    if (!got.length) return;
-    F.items = F.items.filter(i => !i.got);
-    if (fish) { F.total += fish; F.pop.push({ t: '+' + fish, x: W / 2, y: geo().sY - 30, a: 1, c: '#2E6B2A' }); }
-    if (boot) { F.boot = true; msg('…и старый сапог! Змей: «Это мой! Год его искал»'); }
-    else if (fish >= 4) msg(`+${fish}! Змей: «Вот это заход! Лейф, видал?»`, true);
-    else if (fish && F.leif < LEIF_FISH_LINES.length && F.total >= (F.leif + 1) * 4) msg(LEIF_FISH_LINES[F.leif++], true);
-    $('fishFill').style.width = Math.min(100, Math.round(F.total / FISH_NEED * 100)) + '%'; $('fishN').textContent = `Улов: ${Math.min(F.total, FISH_NEED)} из ${FISH_NEED}`;
-    if (F.total >= FISH_NEED) {
-      F.done = true; msg(`Полная корзина — ${F.total} рыб!`, true);
-      setTimeout(() => { cancelAnimationFrame(F.raf); window.removeEventListener('resize', resize); root.remove(); ui.open = false; musicUpdate(); (onDone || afterFishing)(F.total); }, 1500);
-    }
-  }
-  function tick(now) {
-    if (F.done) { draw(); return; }
-    const dt = Math.min(50, now - F.last) / 1000; F.last = now; F.t += dt;
-    F.torn = Math.max(0, F.torn - dt);
-    const want = F.hold && F.torn <= 0 ? 1 : 0, was = F.d;
-    F.d += (want - F.d) * Math.min(1, dt * (want ? 5 : 4));
-    if (was > 0.3 && F.d <= 0.3) bank();
-    if ((F.spawnT -= dt) <= 0) { spawn(); F.spawnT = 1.1 + Math.random() * 1.2; }
-    const nb = netBox();
-    for (const it of F.items) {
-      if (it.got) {   // в сети: плавает внутри и поднимается вместе с ней
-        it.ox = it.ox ?? it.x; it.x += Math.sin(F.t * 2 + it.ph) * 20 * dt; it.x = Math.max(nb.x1 + 14, Math.min(nb.x2 - 14, it.x));
-        it.y = nb.top + it.ry * (nb.bot - nb.top);
-        continue;
-      }
-      it.x += it.v * dt;
-      if (F.d > 0.85 && F.torn <= 0 && inNet(it, nb)) {
-        if (it.k === 'snag' || it.k === 'pike') { tear(it.k); it.v *= 1.4; continue; }
-        it.got = true; it.ry = (it.y - nb.top) / (nb.bot - nb.top);
-      }
-    }
-    F.items = F.items.filter(i => i.got || i.x < W + 120);
-    for (const p of F.pop) { p.y -= dt * 40; p.a -= dt * 0.8; } F.pop = F.pop.filter(p => p.a > 0);
-    draw(); F.raf = requestAnimationFrame(tick);
-  }
-  cv.addEventListener('pointerdown', e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (_) {} $('fishHint').classList.add('hide'); F.hold = true; });
-  ['pointerup', 'pointercancel'].forEach(t => cv.addEventListener(t, () => { F.hold = false; }));
-  F.raf = requestAnimationFrame(tick);
-}
-// ===================== Рыбалка, вариант «Верша» (v295, СХЕМАТИЧНО, рисовано кодом; пока — только из меню «Тест») =====================
+// ===================== День 2: рыбалка со Змеем — «Верша» (v388, СХЕМАТИЧНО, рисовано кодом) =====================
 // Вид сверху: ручей течёт сверху вниз. Плетёная верша стоит в воде горлом против течения; ведёшь её пальцем поперёк ручья.
 // Рыба пугается плеска: если двигать вершу резко, ближние рыбы разбегаются — подводить надо спокойно и заранее.
-// В вершу влезает VERSHA_CAP рыб; листья и ветки её забивают (2 — и забита). Короткий тап — вытащить: рыба в корзину, верша чистая.
-// Цель — FISH_NEED рыб. Проиграть нельзя. ЗАГЛУШКИ: реплики — черновик
+// В вершу влезает VERSHA_CAP рыб; листья и ветки её забивают (2 — и забита). Резкий взмах пальцем вверх — верша летит Змею на другой берег:
+// слабо — плюхается в воду, половина рыбы уплывает; в меру — Змей ловит; слишком сильно — прилетает Змею в лицо (одна рыба выскакивает).
+// Пока верша в полёте — рыба не ловится. Цель — FISH_NEED рыб. Проиграть нельзя. ЗАГЛУШКИ: реплики Змея и Лейфа — черновик
+const FISH_NEED = 15;
 const VERSHA_CAP = 5;
+const LEIF_FISH_LINES = ['Лейф с берега: «Мелочь! Вот в Винланде рыба была с лодку!»',
+  'Лейф: «Неплохо! Почти как у меня в молодости… почти»',
+  'Лейф: «В Винланде мы вершей кита поймали. Маленького»'];
 function startVersha(onDone) {
   if (ui.open) return;
   ui.open = true; stopWalking(); musicUpdate();
   const root = document.createElement('div'); root.className = 'herbs winnow';
   root.innerHTML = `<canvas></canvas><div class="win-top"><div class="win-bar"><i id="vFill"></i><span id="vN">Улов: 0 из ${FISH_NEED}</span></div></div>
-    <div class="herbs-hint" id="vHint">Веди вершу пальцем поперёк ручья — горлом навстречу рыбе. Двигай плавно: рыба пугается плеска. Полная или забитая верша — коротко тапни по ней, чтобы вытащить</div><div class="herbs-msg" id="vMsg"></div>`;
+    <div class="herbs-hint" id="vHint">Веди вершу пальцем поперёк ручья — горлом навстречу рыбе, плавно: рыба пугается плеска. Набралась рыба — резко махни пальцем вверх, и верша полетит к Змею. Слабо — плюхнется в воду, слишком сильно — прилетит Змею в лицо!</div><div class="herbs-msg" id="vMsg"></div>`;
   app.appendChild(root);
   const cv = root.querySelector('canvas'), ctx = cv.getContext('2d');
   let W = 0, H = 0, R = 1;
   const resize = () => { R = Math.min(window.devicePixelRatio || 1, 2.5); W = root.clientWidth; H = root.clientHeight; cv.width = Math.round(W * R); cv.height = Math.round(H * R); };
   resize(); window.addEventListener('resize', resize);
-  const V = { t: 0, last: performance.now(), x: 0.5, aim: 0.5, vx: 0, fish: [], junk: [], inTrap: 0, clog: 0, total: 0, spawnT: 0.6, junkT: 3, lift: 0, done: false, raf: 0, spooked: 0, pop: [], tip: 0 };
+  const V = { t: 0, last: performance.now(), x: 0.5, aim: 0.5, vx: 0, fish: [], junk: [], inTrap: 0, clog: 0, total: 0, spawnT: 0.6, junkT: 3, done: false, raf: 0, spooked: 0, pop: [], fly: null, zAnim: null, leif: 0, throws: 0 };
   window.__versha = V;
-  const msg = (text, good) => { const m = $('vMsg'); m.textContent = text; m.className = 'herbs-msg show' + (good ? ' good' : ''); clearTimeout(msg.t); msg.t = setTimeout(() => { m.className = 'herbs-msg'; }, 2400); };
-  const geo = () => { const port = H > W, bank = W * (port ? 0.15 : 0.22), sc = Math.min(1.5, Math.max(W, H) / 700); return { L: bank, Rr: W - bank, ty: H * (port ? 0.72 : 0.7), sc, mouth: 34 * sc }; };
+  const msg = (text, good) => { const m = $('vMsg'); m.textContent = text; m.className = 'herbs-msg show' + (good ? ' good' : ''); clearTimeout(msg.t); msg.t = setTimeout(() => { m.className = 'herbs-msg'; }, 2600); };
+  // --- картинки (v388): фон-ручей, верша, корзина, рыба, лист, ветка; Змей — портрет из игры, героиня — снимок прямо из игры
+  const IMG = {};
+  ['stream', 'trap', 'basket', 'fish', 'leaf', 'twig'].forEach(k => { IMG[k] = new Image(); IMG[k].src = A('assets/fishing/' + k + '.webp'); });
+  IMG.zmey = new Image(); IMG.zmey.src = A('assets/portraits/zmey.webp');
+  try {   // героиня — снимок её фигурки из игры (после редизайна обновится сама)
+    const p = player, sx = p.scaleX, sy = p.scaleY, bw = 240, bh = 330, by = p.bodyG ? p.bodyG.y : 0;
+    if (p.bodyG) p.bodyG.y = 0; p.setScale(3);
+    const rt = scene.make.renderTexture({ width: bw, height: bh }, false); rt.draw(p, bw / 2, bh - 14);
+    p.setScale(sx, sy); if (p.bodyG) p.bodyG.y = by;
+    rt.snapshot(img => {   // обрезаем пустое поле вокруг фигурки
+      rt.destroy();
+      const c = document.createElement('canvas'); c.width = bw; c.height = bh; const cx = c.getContext('2d'); cx.drawImage(img, 0, 0);
+      const d = cx.getImageData(0, 0, bw, bh).data; let x0 = bw, y0 = bh, x1 = 0, y1 = 0;
+      for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) if (d[(y * bw + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      if (x1 <= x0) return;
+      const o = document.createElement('canvas'); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1; o.getContext('2d').drawImage(c, -x0, -y0); IMG.hero = o;
+    });
+  } catch (_) {}
+  const ok = im => im && im.complete && im.naturalWidth;
+  const BG = { w: 1152, h: 2048, wl: 0.30, wr: 0.645 };   // где на фоне вода (доли ширины картинки)
+  const bgBox = () => { const k = H / BG.h, dw = BG.w * k; return { k, dw, ox: (W - dw) / 2 }; };
+  const geo = () => { const B = bgBox(), sc = H / 700; return { L: B.ox + BG.wl * B.dw, Rr: B.ox + BG.wr * B.dw, ty: H * 0.66, sc, mouth: 26 * sc }; };
   const trapX = () => { const g = geo(); return g.L + 30 * g.sc + V.x * (g.Rr - g.L - 60 * g.sc); };
+  const zmeyAt = () => { const B = bgBox(); return { x: B.ox + 0.79 * B.dw, y: H * 0.72 }; };   // ноги Змея — на песке правого берега
+  const heroAt = () => { const B = bgBox(); return { x: B.ox + 0.17 * B.dw, y: H * 0.70 }; };
+  // где сейчас верша: на месте или в полёте (дуга с подъёмом)
+  const trapPos = () => {
+    const g = geo(), F = V.fly;
+    if (!F) return { x: trapX(), y: g.ty, h: 0, m: 1 };
+    const k = Math.min(1, F.t / F.dur), e = F.k === 'back' ? k : 1 - (1 - k) * (1 - k);
+    const x1 = F.k === 'back' ? trapX() : F.x1, toZ = F.res === 'good' || F.res === 'face';   // у Змея в руках верша поменьше (вид сверху — над головой)
+    const m = F.k === 'hold' ? 0.6 : F.k === 'back' ? (F.res === 'weak' ? 1 : 0.6 + 0.4 * k) : toZ ? 1 - 0.4 * e : 1;
+    return { x: F.x0 + (x1 - F.x0) * e, y: F.y0 + (F.y1 - F.y0) * e, h: Math.sin(Math.PI * k) * F.hgt, m };
+  };
   function spawnFish() {
     const g = geo(), n = 1 + Math.floor(Math.random() * 3), cx = g.L + 40 + Math.random() * (g.Rr - g.L - 80);
-    for (let i = 0; i < n; i++) V.fish.push({ x: cx + (Math.random() - 0.5) * 50 * g.sc, y: -30 - i * 40 * g.sc, vy: (55 + Math.random() * 35) * g.sc, ph: Math.random() * 6, wob: 0.6 + Math.random() * 0.8, flee: 0, fx: 0 });
+    for (let i = 0; i < n; i++) V.fish.push({ x: cx + (Math.random() - 0.5) * 50 * g.sc, y: -30 - i * 40 * g.sc, vy: (55 + Math.random() * 35) * g.sc, ph: Math.random() * 6, wob: 0.6 + Math.random() * 0.8, flee: 0, fx: 0, sz: 0.85 + Math.random() * 0.3 });
   }
   function spawnJunk() { const g = geo(); V.junk.push({ x: g.L + 30 + Math.random() * (g.Rr - g.L - 60), y: -30, k: Math.random() < 0.6 ? 'leaf' : 'stick', r: Math.random() * 6, vy: 70 * g.sc }); }
-  function draw() {
-    const g = geo(), tx = trapX(), ty = g.ty, s = g.sc, lifted = V.lift > 0;
-    ctx.setTransform(R, 0, 0, R, 0, 0);
-    ctx.fillStyle = '#86AE5E'; ctx.fillRect(0, 0, W, H);   // берега
-    ctx.fillStyle = '#C9B48A'; ctx.fillRect(g.L - 10 * s, 0, 10 * s, H); ctx.fillRect(g.Rr, 0, 10 * s, H);   // песок у кромки
-    const wat = ctx.createLinearGradient(g.L, 0, g.Rr, 0); wat.addColorStop(0, '#5E93A8'); wat.addColorStop(0.5, '#6FA6B8'); wat.addColorStop(1, '#5E93A8');
-    ctx.fillStyle = wat; ctx.fillRect(g.L, 0, g.Rr - g.L, H);
-    ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 2;   // струи течения
-    for (let i = 0; i < 9; i++) { const x = g.L + (i + 0.5) * (g.Rr - g.L) / 9, y = ((V.t * 90 * s + i * 137) % (H + 80)) - 80; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 46 * s); ctx.stroke(); }
-    // Змей на правом берегу с корзиной, героиня — на левом (верша в её руках на верёвке)
-    ctx.fillStyle = '#5E8A4A'; ctx.beginPath(); ctx.arc(g.Rr + (W - g.Rr) / 2, H * 0.86, 18 * s, 0, 6.29); ctx.fill();
-    ctx.fillStyle = '#3A2A1E'; ctx.beginPath(); ctx.arc(g.Rr + (W - g.Rr) / 2, H * 0.86 - 4 * s, 11 * s, 0, 6.29); ctx.fill();
-    ctx.fillStyle = '#9A6B3E'; ctx.beginPath(); ctx.ellipse(g.Rr + (W - g.Rr) / 2, H * 0.94, 20 * s, 12 * s, 0, 0, 6.29); ctx.fill();   // корзина
-    ctx.fillStyle = '#4FA3D9'; ctx.beginPath(); ctx.arc(g.L / 2, ty + 70 * s, 16 * s, 0, 6.29); ctx.fill();
-    ctx.fillStyle = '#B5523B'; ctx.beginPath(); ctx.arc(g.L / 2, ty + 66 * s, 10 * s, 0, 6.29); ctx.fill();
-    ctx.strokeStyle = 'rgba(230,220,190,0.9)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(g.L / 2 + 10 * s, ty + 66 * s); ctx.quadraticCurveTo((g.L / 2 + tx) / 2, ty + 90 * s, tx, ty + 46 * s); ctx.stroke();   // верёвка
-    ctx.fillStyle = 'rgba(46,36,24,0.7)'; ctx.font = `700 ${Math.round(13 * s + 2)}px Nunito, sans-serif`; ctx.textAlign = 'center';
-    ctx.fillText('Змей', g.Rr + (W - g.Rr) / 2, H * 0.86 - 26 * s);
-    // мусор и рыбы
-    for (const j of V.junk) {
-      ctx.save(); ctx.translate(j.x, j.y); ctx.rotate(j.r);
-      if (j.k === 'leaf') { ctx.fillStyle = '#D98A3A'; ctx.beginPath(); ctx.ellipse(0, 0, 9 * s, 5 * s, 0, 0, 6.29); ctx.fill(); }
-      else { ctx.strokeStyle = '#6E4A2C'; ctx.lineWidth = 4 * s; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-16 * s, 0); ctx.lineTo(16 * s, 0); ctx.moveTo(4 * s, 0); ctx.lineTo(12 * s, -8 * s); ctx.stroke(); }
-      ctx.restore();
-    }
-    for (const f of V.fish) {
-      const ang = Math.atan2(f.vy, f.fx + Math.cos(V.t * 3 + f.ph) * 20 * f.wob);
-      ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(ang); ctx.scale(s, s);
-      ctx.fillStyle = f.flee > 0 ? 'rgba(30,50,60,0.35)' : 'rgba(30,50,60,0.55)';   // тень рыбы под водой
-      ctx.beginPath(); ctx.ellipse(0, 0, 15, 5.5, 0, 0, 6.29); ctx.fill(); ctx.beginPath(); ctx.moveTo(-12, 0); ctx.lineTo(-21, -6); ctx.lineTo(-21, 6); ctx.fill();
-      ctx.restore();
-    }
-    // верша: плетёный конус, горло смотрит вверх (против течения)
-    ctx.save(); ctx.translate(tx, ty - (lifted ? 10 * s : 0)); if (lifted) ctx.scale(1.08, 1.08);
-    if (Math.abs(V.vx) > 0.5) { ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 2; for (let k = 1; k <= 2; k++) { ctx.beginPath(); ctx.arc(0, 10 * s, (24 + k * 12 + (V.t * 60) % 12) * s, 0, 6.29); ctx.stroke(); } }   // плеск
-    ctx.fillStyle = V.clog >= 2 ? '#8E7A55' : '#B8925A'; ctx.strokeStyle = '#6E4A2C'; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.moveTo(-g.mouth, -14 * s); ctx.quadraticCurveTo(-g.mouth * 0.9, 40 * s, 0, 62 * s); ctx.quadraticCurveTo(g.mouth * 0.9, 40 * s, g.mouth, -14 * s); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = 'rgba(110,74,44,0.6)'; ctx.lineWidth = 1.5;
-    for (let k = -2; k <= 2; k++) { ctx.beginPath(); ctx.moveTo(k * g.mouth / 2.6, -12 * s); ctx.lineTo(k * 2 * s, 58 * s); ctx.stroke(); }
-    for (let k = 1; k <= 3; k++) { ctx.beginPath(); ctx.ellipse(0, -14 * s + k * 17 * s, g.mouth * (1 - k * 0.22), 5 * s, 0, 0, Math.PI); ctx.stroke(); }
-    ctx.fillStyle = '#3E6E80'; ctx.beginPath(); ctx.ellipse(0, -14 * s, g.mouth, 9 * s, 0, 0, 6.29); ctx.fill(); ctx.strokeStyle = '#6E4A2C'; ctx.lineWidth = 3; ctx.stroke();   // горло
-    for (let k = 0; k < Math.min(V.inTrap, VERSHA_CAP); k++) { ctx.fillStyle = '#9DB3AA'; ctx.beginPath(); ctx.ellipse((k % 2 ? 6 : -6) * s, (8 + k * 9) * s, 9 * s, 3.5 * s, 0, 0, 6.29); ctx.fill(); }   // рыба внутри
-    if (V.clog) { ctx.fillStyle = '#D98A3A'; for (let k = 0; k < V.clog; k++) { ctx.beginPath(); ctx.ellipse((k ? 8 : -8) * s, -10 * s, 8 * s, 4 * s, k, 0, 6.29); ctx.fill(); } }
+  function drawTrap(p, s, g) {   // верша: горло сверху (против течения), точка (p.x, p.y) — середина горла
+    const tw = 66 * s * p.m * (1 + p.h / (140 * s) * 0.35), th = tw * 560 / 315;
+    ctx.save(); ctx.translate(p.x, p.y - p.h);
+    if (p.h > 2) ctx.rotate(Math.sin(V.t * 14) * 0.12);
+    else if (Math.abs(V.vx) > 0.5) { ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 2; for (let k = 1; k <= 2; k++) { ctx.beginPath(); ctx.ellipse(0, th * 0.35, (tw * 0.6 + k * 12 + (V.t * 60) % 12) * 1, (th * 0.5 + k * 10), 0, 0, 6.29); ctx.stroke(); } }   // плеск
+    if (p.h < 2) { ctx.fillStyle = 'rgba(20,60,70,0.22)'; ctx.beginPath(); ctx.ellipse(4 * s, th * 0.42, tw * 0.42, th * 0.42, 0, 0, 6.29); ctx.fill(); }   // тень в воде
+    // рыба внутри — сквозь прутья
+    const fishIn = alpha => { if (ok(IMG.fish)) for (let k = 0; k < Math.min(V.inTrap, VERSHA_CAP); k++) {
+      const fl = tw * 0.62 * (1 - k * 0.06), fy = th * (0.22 + k * 0.1), fx = (k % 2 ? 1 : -1) * tw * 0.07;
+      ctx.save(); ctx.globalAlpha = alpha; ctx.translate(fx, fy); ctx.rotate((k % 2 ? 0.35 : -0.35) + Math.sin(V.t * 6 + k) * 0.1);
+      ctx.drawImage(IMG.fish, -fl * 0.22, -fl / 2, fl * 0.44, fl); ctx.restore();
+    } ctx.globalAlpha = 1; };
+    fishIn(1);   // рыба внутри — сквозь прутья (и чуть проступает поверх, чтобы читалась)
+    if (ok(IMG.trap)) { if (V.clog >= 2) ctx.filter = 'brightness(0.85) saturate(0.8)'; ctx.drawImage(IMG.trap, -tw / 2, -th * 0.13, tw, th); ctx.filter = 'none'; }
+    fishIn(0.35);
+    if (V.clog && ok(IMG.leaf)) for (let k = 0; k < V.clog; k++) { const lw = 22 * s * p.m; ctx.save(); ctx.translate((k ? 9 : -9) * s * p.m, 2 * s); ctx.rotate(k ? 0.7 : -0.5); ctx.drawImage(IMG.leaf, -lw / 2, -lw / 2, lw, lw); ctx.restore(); }   // листья в горле
     ctx.restore();
-    // счётчик на верше
-    ctx.fillStyle = V.inTrap >= VERSHA_CAP || V.clog >= 2 ? '#C9472F' : 'rgba(255,253,244,0.92)';
-    ctx.beginPath(); ctx.roundRect(tx - 30 * s, ty + 68 * s, 60 * s, 22 * s, 11 * s); ctx.fill();
-    ctx.fillStyle = V.inTrap >= VERSHA_CAP || V.clog >= 2 ? '#fff' : '#3a2c1c'; ctx.font = `800 ${Math.round(13 * s)}px Nunito, sans-serif`;
-    ctx.fillText(V.clog >= 2 ? 'забита!' : `${V.inTrap} / ${VERSHA_CAP}`, tx, ty + 84 * s);
-    for (const p of V.pop) { ctx.globalAlpha = p.a; ctx.fillStyle = '#2E6B2A'; ctx.font = `800 ${Math.round(22 * s + 6)}px Nunito, sans-serif`; ctx.fillText(p.t, p.x, p.y); }
+    return th;
+  }
+  function drawZmey(s) {
+    const z = zmeyAt(), A = V.zAnim, k = A ? A.t / A.dur : 1, zh = 96 * s, zw = zh * 165 / 286;
+    let dy = 0, rot = 0, sq = 1;
+    if (A && A.k === 'catch') { dy = -Math.sin(Math.min(1, k) * Math.PI) * 10 * s; sq = 1 + Math.sin(Math.min(1, k) * Math.PI) * 0.05; }
+    if (A && A.k === 'face') { rot = Math.sin(V.t * 26) * 0.14 * (1 - k); sq = 1 - 0.06 * (1 - k); }
+    ctx.fillStyle = 'rgba(40,30,10,0.25)'; ctx.beginPath(); ctx.ellipse(z.x, z.y - 2 * s, zw * 0.42, 7 * s, 0, 0, 6.29); ctx.fill();
+    if (ok(IMG.zmey)) { ctx.save(); ctx.translate(z.x, z.y + dy); ctx.rotate(rot); ctx.scale(2 - sq, sq); ctx.drawImage(IMG.zmey, -zw / 2, -zh, zw, zh); ctx.restore(); }
+    if (A && A.k === 'face' && k < 1) {   // звёздочки вокруг головы и «Ай!»
+      ctx.fillStyle = '#F7D774'; ctx.strokeStyle = 'rgba(120,80,20,0.6)'; ctx.lineWidth = 1;
+      for (let i = 0; i < 3; i++) { const a = V.t * 5 + i * 2.1, sx = z.x + Math.cos(a) * 22 * s, sy = z.y - zh * 0.95 + Math.sin(a) * 6 * s; star(sx, sy, 5 * s); }
+      ctx.fillStyle = '#C9472F'; ctx.font = `800 ${Math.round(16 * s + 2)}px Nunito, sans-serif`; ctx.textAlign = 'center'; ctx.fillText('Ай!', z.x - 34 * s, z.y - zh - 4 * s);
+    }
+  }
+  function star(x, y, r) { ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  function draw() {
+    const g = geo(), s = g.sc, p = trapPos(), B = bgBox();
+    ctx.setTransform(R, 0, 0, R, 0, 0); ctx.textAlign = 'center';
+    ctx.fillStyle = '#7C9A4E'; ctx.fillRect(0, 0, W, H);
+    if (ok(IMG.stream)) {
+      ctx.drawImage(IMG.stream, B.ox, 0, B.dw, H);
+      if (B.ox > 0) {   // широкий экран — берега продолжаются зеркально
+        ctx.save(); ctx.scale(-1, 1); ctx.drawImage(IMG.stream, -B.ox, 0, B.dw, H); ctx.drawImage(IMG.stream, -(B.ox + B.dw) - B.dw, 0, B.dw, H); ctx.restore();
+      }
+    }
+    ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 2;   // бег воды поверх картинки
+    for (let i = 0; i < 7; i++) { const x = g.L + (i + 0.5) * (g.Rr - g.L) / 7, y = ((V.t * 70 * s + i * 157) % (H + 80)) - 80; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.sin(i) * 3, y + 34 * s); ctx.stroke(); }
+    for (const sp of V.splash || []) { ctx.strokeStyle = `rgba(255,255,255,${sp.a})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(sp.x, sp.y, sp.r, sp.r * 0.6, 0, 0, 6.29); ctx.stroke(); }
+    // рыбы — под водой: полупрозрачные, с тенью на дне
+    if (ok(IMG.fish)) for (const f of V.fish) {
+      const dx = f.flee > 0 ? f.fx : Math.cos(V.t * 3 + f.ph) * 20 * f.wob, dy = f.flee > 0 && !f.esc ? -30 * s : f.vy, ang = Math.atan2(dy, dx) + Math.PI / 2;
+      const fl = 40 * s * f.sz, fw = fl * 53 / 120;
+      ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(ang + Math.sin(V.t * 8 + f.ph) * 0.08);
+      ctx.globalAlpha = 0.22; ctx.fillStyle = '#123'; ctx.beginPath(); ctx.ellipse(5 * s, 7 * s, fw * 0.4, fl * 0.42, 0, 0, 6.29); ctx.fill();
+      ctx.globalAlpha = f.flee > 0 ? 0.55 : 0.78; ctx.drawImage(IMG.fish, -fw / 2, -fl / 2, fw, fl); ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+    for (const j of V.junk) {   // листья и ветки плывут по поверхности
+      const im = j.k === 'leaf' ? IMG.leaf : IMG.twig, sz = (j.k === 'leaf' ? 24 : 34) * s;
+      if (!ok(im)) continue;
+      ctx.save(); ctx.translate(j.x, j.y); ctx.rotate(j.r); ctx.globalAlpha = 0.2; ctx.fillStyle = '#123'; ctx.beginPath(); ctx.ellipse(3 * s, 4 * s, sz * 0.4, sz * 0.3, 0, 0, 6.29); ctx.fill();
+      ctx.globalAlpha = 1; ctx.drawImage(im, -sz / 2, -sz / 2, sz, sz); ctx.restore();
+    }
+    // корзина Змея и сам Змей — на правом берегу; героиня — на левом, держит верёвку
+    const z = zmeyAt(), bk = 46 * s;
+    if (ok(IMG.basket)) ctx.drawImage(IMG.basket, z.x + 16 * s, z.y - bk * 0.75, bk, bk * 230 / 240);
+    if (V.basket) for (let i = 0; i < Math.min(V.basket, 6); i++) { /* улов в корзине — видно сверху несколько хвостов */ if (!ok(IMG.fish)) break; const fl = 18 * s; ctx.save(); ctx.translate(z.x + 16 * s + bk / 2 + Math.cos(i * 2.4) * bk * 0.18, z.y - bk * 0.28 + Math.sin(i * 2.4) * bk * 0.12); ctx.rotate(i * 1.3); ctx.drawImage(IMG.fish, -fl * 0.22, -fl / 2, fl * 0.44, fl); ctx.restore(); }
+    drawZmey(s);
+    const hx = heroAt().x, hy = heroAt().y, hh = 80 * s;
+    ctx.fillStyle = 'rgba(40,30,10,0.25)'; ctx.beginPath(); ctx.ellipse(hx, hy - 2 * s, 18 * s, 6 * s, 0, 0, 6.29); ctx.fill();
+    if (IMG.hero && IMG.hero.width) { const iw = IMG.hero.width, ih = IMG.hero.height; ctx.drawImage(IMG.hero, hx - hh * iw / ih / 2, hy - hh + 4 * s, hh * iw / ih, hh); }
+    if (p.h > 1) { ctx.fillStyle = 'rgba(20,40,50,0.22)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 40 * s, 26 * s * p.m, 12 * s * p.m, 0, 0, 6.29); ctx.fill(); }   // тень летящей верши
+    ctx.strokeStyle = 'rgba(214,196,150,0.95)'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(hx + 12 * s, hy - hh * 0.42);   // верёвка от рук героини к горлу верши
+    ctx.quadraticCurveTo((hx + p.x) / 2, Math.max(hy - hh * 0.3, p.y - p.h) + 24 * s, p.x - 18 * s * p.m, p.y - p.h + 4 * s); ctx.stroke();
+    const th = drawTrap(p, s, g);
+    if (!V.fly) {
+      if (V.inTrap && !V.done) { const a = 0.5 + Math.sin(V.t * 5) * 0.3, ay = g.ty - 26 * s - (V.t * 30 % 14) * s; ctx.strokeStyle = `rgba(255,253,244,${a})`; ctx.lineWidth = 4 * s; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath(); ctx.moveTo(p.x - 11 * s, ay + 8 * s); ctx.lineTo(p.x, ay - 3 * s); ctx.lineTo(p.x + 11 * s, ay + 8 * s); ctx.stroke(); }   // стрелка: можно бросать
+      const warn = V.inTrap >= VERSHA_CAP || V.clog >= 2, py = g.ty + th * 0.87 + 6 * s;   // счётчик под вершей
+      ctx.fillStyle = warn ? '#C9472F' : 'rgba(255,253,244,0.92)';
+      ctx.beginPath(); ctx.roundRect(p.x - 30 * s, py, 60 * s, 22 * s, 11 * s); ctx.fill();
+      ctx.fillStyle = warn ? '#fff' : '#3a2c1c'; ctx.font = `800 ${Math.round(13 * s)}px Nunito, sans-serif`;
+      ctx.fillText(V.clog >= 2 ? 'забита!' : `${V.inTrap} / ${VERSHA_CAP}`, p.x, py + 16 * s);
+    }
+    for (const q of V.pop) { ctx.globalAlpha = q.a; ctx.fillStyle = q.c || '#2E6B2A'; ctx.strokeStyle = 'rgba(255,253,244,0.9)'; ctx.lineWidth = 4; ctx.font = `800 ${Math.round(22 * s + 6)}px Nunito, sans-serif`; ctx.strokeText(q.t, q.x, q.y); ctx.fillText(q.t, q.x, q.y); }
     ctx.globalAlpha = 1;
   }
-  function liftTrap() {   // вытащить вершу: рыба — Змею в корзину, мусор — прочь
-    if (V.lift > 0 || V.done) return;
-    V.lift = 0.6;
-    const n = V.inTrap, g = geo();
-    if (n) { V.total += n; V.pop.push({ t: '+' + n, x: trapX(), y: g.ty - 40 * g.sc, a: 1 }); }
-    if (!n && !V.clog) msg('Пусто… Змей: «Рано тянешь! Пусть рыба зайдёт»');
-    else if (V.clog >= 2 && !n) msg('Вычистила листья. Змей: «Чистая верша — полная верша!»');
-    else if (n >= VERSHA_CAP) msg(`Полная верша! +${n}. Змей: «Вот это заход!»`, true);
-    else if (n) msg(`+${n}`, true);
-    V.inTrap = 0; V.clog = 0;
-    $('vFill').style.width = Math.min(100, Math.round(V.total / FISH_NEED * 100)) + '%'; $('vN').textContent = `Улов: ${Math.min(V.total, FISH_NEED)} из ${FISH_NEED}`;
-    if (V.total >= FISH_NEED) {
-      V.done = true; setTimeout(() => msg(`Полная корзина — ${V.total} рыб!`, true), 300);
-      setTimeout(() => { cancelAnimationFrame(V.raf); window.removeEventListener('resize', resize); root.remove(); ui.open = false; musicUpdate(); (onDone || afterFishing)(V.total); }, 1600);
+  const updateBar = () => { $('vFill').style.width = Math.min(100, Math.round(V.total / FISH_NEED * 100)) + '%'; $('vN').textContent = `Улов: ${Math.min(V.total, FISH_NEED)} из ${FISH_NEED}`; };
+  const finishIfDone = () => {
+    if (V.total < FISH_NEED || V.done) return;
+    V.done = true; setTimeout(() => msg(`Полная корзина — ${V.total} рыб! Змей: «Ужин на всю деревню!»`, true), 900);
+    setTimeout(() => { cancelAnimationFrame(V.raf); window.removeEventListener('resize', resize); root.remove(); ui.open = false; musicUpdate(); (onDone || afterFishing)(V.total); }, 2600);
+  };
+  // бросок: v — скорость взмаха вверх (высот экрана в секунду); нужная сила зависит от того, как далеко верша от Змея
+  function throwTrap(v) {
+    if (V.fly || V.done) return;
+    const g = geo(), s = g.sc, z = zmeyAt(), x0 = trapX();
+    const dist = Math.hypot(z.x - x0, z.y - g.ty) / W, need = 1.3 + 1.0 * dist, r = v / need;
+    const res = r < 0.7 ? 'weak' : r > 1.8 ? 'face' : 'good';
+    V.throws++;
+    if (res === 'weak') {   // недолёт — плюх в воду посреди ручья
+      const f = Math.max(0.25, Math.min(0.75, r / 0.7 * 0.7)), x1 = Math.min(g.Rr - 30 * s, x0 + (z.x - x0) * f);
+      V.fly = { k: 'out', res, t: 0, dur: 0.45, x0, y0: g.ty, x1, y1: g.ty + (z.y - g.ty) * f * 0.6, hgt: 60 * s * f };
+    } else {
+      V.fly = { k: 'out', res, t: 0, dur: res === 'face' ? 0.38 : 0.6, x0, y0: g.ty, x1: z.x, y1: z.y - (res === 'face' ? 88 : 62) * s, hgt: (res === 'face' ? 60 : 110) * s };
     }
+  }
+  function landTrap() {   // верша долетела
+    const F = V.fly, g = geo(), s = g.sc, n = V.inTrap, clog = V.clog;
+    if (F.res === 'weak') {
+      const lost = Math.ceil(n / 2);
+      V.inTrap -= lost;
+      for (let i = 0; i < lost; i++) V.fish.push({ x: F.x1 + (Math.random() - 0.5) * 30 * s, y: F.y1 + 24 * s, vy: (70 + Math.random() * 30) * s, ph: Math.random() * 6, wob: 1, sz: 1, flee: 0.8, fx: (Math.random() < 0.5 ? -1 : 1) * (140 + Math.random() * 60) * s, esc: true });
+      V.splash = [{ x: F.x1, y: F.y1 + 20 * s, r: 10 * s, a: 0.9 }, { x: F.x1, y: F.y1 + 20 * s, r: 4 * s, a: 0.9 }];
+      if (lost) { V.pop.push({ t: '−' + lost, x: F.x1, y: F.y1 - 20 * s, a: 1, c: '#B0402C' }); msg(`Слабовато — плюх! ${lost === 1 ? 'Рыба уплыла' : 'Уплыли ' + lost}. Змей: «Сильнее махни, не жалей!»`); }
+      else msg('Плюх! Змей: «Сильнее махни — я ж на другом берегу!»');
+      V.fly = { k: 'back', res: 'weak', t: 0, dur: 0.55, x0: F.x1, y0: F.y1, y1: g.ty, hgt: 14 * s };   // героиня подтягивает вершу верёвкой
+      return;
+    }
+    // долетела до Змея
+    const lost = F.res === 'face' && n > 1 ? 1 : 0, got = n - lost;
+    V.total += got; V.basket = V.total; V.inTrap = 0; V.clog = 0;
+    V.zAnim = { k: F.res === 'face' ? 'face' : 'catch', t: 0, dur: F.res === 'face' ? 1.6 : 0.7 };
+    if (got) V.pop.push({ t: '+' + got, x: F.x1, y: F.y1 - 40 * s, a: 1 });
+    if (F.res === 'face') msg(got ? `Перебор! Прямо Змею в лицо. «Тьфу! Рыба за шиворотом… засчитано!» +${got}` : 'Перебор! Прямо Змею в лицо. «Ай! Хоть бы рыба была…»');
+    else if (!n && clog) msg('Змей вытряхнул листья: «Чистая верша — полная верша!»', true);
+    else if (!n) msg('Змей поймал… пустую. «Рано кидаешь! Пусть рыба зайдёт»');
+    else if (n >= VERSHA_CAP) msg(`Полная верша! +${n}. Змей: «Поймал! Вот это заход!»`, true);
+    else if (V.leif < LEIF_FISH_LINES.length && V.total >= (V.leif + 1) * 5) msg(`+${got}. ` + LEIF_FISH_LINES[V.leif++], true);
+    else msg(`+${got} — Змей поймал!`, true);
+    updateBar();
+    const x0 = F.x1, y0 = F.y1;
+    V.fly = { k: 'hold', res: F.res, t: 0, dur: 0.5, x0, y0, x1: x0, y1: y0, hgt: 0 };   // Змей держит вершу и бросает обратно
+    finishIfDone();
   }
   function tick(now) {
     const dt = Math.min(50, now - V.last) / 1000; V.last = now; V.t += dt;
     const g = geo(), s = g.sc;
-    V.lift = Math.max(0, V.lift - dt); V.spooked = Math.max(0, V.spooked - dt);
-    // верша плывёт к пальцу, но не быстрее предела; скорость — для «плеска»
+    V.spooked = Math.max(0, V.spooked - dt);
+    if (V.zAnim && (V.zAnim.t += dt) > V.zAnim.dur) V.zAnim = null;
+    for (const sp of V.splash || []) { sp.r += dt * 60 * s; sp.a -= dt * 1.2; } if (V.splash) V.splash = V.splash.filter(sp => sp.a > 0);
+    if (V.fly && (V.fly.t += dt) >= V.fly.dur) {
+      const F = V.fly;
+      if (F.k === 'out') landTrap();
+      else if (F.k === 'hold') V.fly = V.done ? { ...F, dur: 99 } : { k: 'back', res: F.res, t: 0, dur: 0.6, x0: F.x0, y0: F.y0, y1: g.ty, hgt: 90 * s };
+      else V.fly = null;
+    }
+    // верша плывёт к пальцу (в полёте — стоит на месте), скорость — для «плеска»
     const prev = V.x, maxV = 1.6;
-    V.x += Math.max(-maxV * dt, Math.min(maxV * dt, (V.aim - V.x) * Math.min(1, dt * 10)));
+    if (!V.fly) V.x += Math.max(-maxV * dt, Math.min(maxV * dt, (V.aim - V.x) * Math.min(1, dt * 10)));
     V.vx = V.vx * 0.8 + ((V.x - prev) / Math.max(dt, 0.001)) * 0.2;
     if (!V.done) {
       if ((V.spawnT -= dt) <= 0) { spawnFish(); V.spawnT = 1.1 + Math.random() * 1.1; }
       if ((V.junkT -= dt) <= 0) { spawnJunk(); V.junkT = 3 + Math.random() * 3; }
     }
-    const tx = trapX(), ty = g.ty, full = V.inTrap >= VERSHA_CAP || V.clog >= 2, splash = Math.abs(V.vx) > 0.5;
+    const tx = trapX(), ty = g.ty, full = V.inTrap >= VERSHA_CAP || V.clog >= 2, splash = Math.abs(V.vx) > 0.5, open = !V.fly;
     for (const f of V.fish) {
-      // плеск рядом — рыба шарахается в сторону и ненадолго против течения
-      if (splash && !f.flee && Math.hypot(f.x - tx, f.y - ty) < 150 * s && f.y < ty) {
+      if (splash && !f.flee && Math.hypot(f.x - tx, f.y - ty) < 150 * s && f.y < ty) {   // плеск рядом — рыба шарахается
         f.flee = 1.1; f.fx = (f.x < tx ? -1 : 1) * (120 + Math.random() * 60) * s;
         if (!V.spooked) { V.spooked = 3; msg('Тише! Рыба пугается плеска — веди вершу плавно'); }
       }
-      if (f.flee > 0) { f.flee -= dt; f.y -= 30 * s * dt; f.x += f.fx * dt; f.fx *= 1 - dt * 1.5; }
+      if (f.flee > 0) { f.flee -= dt; f.y += (f.esc ? f.vy : -30 * s) * dt; f.x += f.fx * dt; f.fx *= 1 - dt * 1.5; }
       else { f.y += f.vy * dt; f.x += Math.cos(V.t * 3 + f.ph) * 20 * f.wob * dt; }
       f.x = Math.max(g.L + 12, Math.min(g.Rr - 12, f.x));
-      // вход в горло верши (сверху)
-      if (!full && V.lift <= 0 && f.y > ty - 16 * s && f.y < ty + 6 * s && Math.abs(f.x - tx) < g.mouth * 0.85) { f.caught = true; V.inTrap++; if (V.inTrap === VERSHA_CAP) msg('Верша полная — тапни по ней, вытащим!'); }
+      if (open && !full && !f.esc && f.y > ty - 16 * s && f.y < ty + 6 * s && Math.abs(f.x - tx) < g.mouth * 0.85) { f.caught = true; V.inTrap++; if (V.inTrap === VERSHA_CAP) msg('Верша полная — махни пальцем вверх, бросай Змею!'); }
     }
     for (const j of V.junk) {
       j.y += j.vy * dt; j.r += dt;
-      if (V.lift <= 0 && j.y > ty - 16 * s && j.y < ty + 6 * s && Math.abs(j.x - tx) < g.mouth * 0.85 && V.clog < 2) { j.gone = true; V.clog++; if (V.clog >= 2) msg('Верша забилась листьями! Тапни — вытащим и почистим'); }
+      if (open && j.y > ty - 16 * s && j.y < ty + 6 * s && Math.abs(j.x - tx) < g.mouth * 0.85 && V.clog < 2) { j.gone = true; V.clog++; if (V.clog >= 2) msg('Верша забилась листьями! Брось её Змею — он вытряхнет'); }
     }
     V.fish = V.fish.filter(f => !f.caught && f.y < H + 40); V.junk = V.junk.filter(j => !j.gone && j.y < H + 40);
     for (const p of V.pop) { p.y -= dt * 40; p.a -= dt * 0.8; } V.pop = V.pop.filter(p => p.a > 0);
     draw();
     V.raf = requestAnimationFrame(tick);
   }
+  // палец: вбок — вести вершу; резкий взмах вверх — бросок Змею; короткий тап — подвести вершу туда
   const aim = e => { const r = cv.getBoundingClientRect(), g = geo(); V.aim = Math.max(0, Math.min(1, (e.clientX - r.left - g.L - 30 * g.sc) / (g.Rr - g.L - 60 * g.sc))); };
   let down = null;
-  cv.addEventListener('pointerdown', e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (_) {} $('vHint').classList.add('hide'); down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
-  cv.addEventListener('pointermove', e => { if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 10) { down.moved = true; aim(e); } });
-  ['pointerup', 'pointercancel'].forEach(t => cv.addEventListener(t, e => {
-    if (down && !down.moved && performance.now() - down.t < 350) {   // короткий тап: по верше — вытащить, мимо — подвести туда
-      const r = cv.getBoundingClientRect(), g = geo(), px = e.clientX - r.left, py = e.clientY - r.top;
-      if (Math.abs(px - trapX()) < 60 * g.sc && Math.abs(py - (g.ty + 30 * g.sc)) < 80 * g.sc) liftTrap(); else aim(e);
-    }
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (_) {} $('vHint').classList.add('hide'); const t = performance.now(); down = { x: e.clientX, y: e.clientY, t, pts: [{ x: e.clientX, y: e.clientY, t }] }; });
+  cv.addEventListener('pointermove', e => {
+    if (!down) return;
+    const t = performance.now(); down.pts.push({ x: e.clientX, y: e.clientY, t }); if (down.pts.length > 30) down.pts.shift();
+    const dx = e.clientX - down.x, dy = e.clientY - down.y;
+    if (!down.mode && Math.hypot(dx, dy) > 12) down.mode = Math.abs(dx) >= Math.abs(dy) * 0.8 ? 'aim' : 'flick';
+    if (down.mode === 'aim') aim(e);
+  });
+  ['pointerup', 'pointercancel'].forEach(type => cv.addEventListener(type, e => {
+    if (!down) return;
+    const t = performance.now();
+    if (down.mode === 'flick') {
+      const p0 = down.pts.find(p => t - p.t <= 140) || down.pts[0], up = p0.y - e.clientY, ms = Math.max(16, t - p0.t);
+      if (up > 20 && down.y - e.clientY > 30) throwTrap(up / ms * 1000 / H);
+    } else if (!down.mode && t - down.t < 350 && type === 'pointerup') aim(e);
     down = null;
   }));
-  window.__vLift = liftTrap;   // для теста
+  window.__vThrow = throwTrap;   // для теста
   V.raf = requestAnimationFrame(tick);
 }
-function fishTest(kind) {   // ВРЕМЕННО: из меню «Тест» — сравнить два варианта рыбалки (без последствий для сюжета)
-  const done = n => showDialog([['zmey', `${n} рыбин! Неплохо для пробы. Какой способ тебе больше по душе?`]]);
-  if (kind === 'trap') startVersha(done); else startFishing(done);
+function fishTest() {   // ВРЕМЕННО: из меню «Тест» — рыбалка без последствий для сюжета
+  startVersha(n => showDialog([['zmey', `${n} рыбин! Неплохо для пробы.`]]));
 }
 function afterFishing(n) {
   const F = state.day2.fish;
@@ -10432,9 +10391,9 @@ function talkKetil() {
     if (!L.on) return startLunch();
     if (!L.done && L.served.length >= LUNCH_CUPS.length) return showDialog([   // ЗАГЛУШКА: реплики — черновик
       ['ketil', 'Все сыты, все довольны — даже Арне не ворчит! Спасибо тебе.'],
-      ['ketil', 'Держи, это моя старая сеть. Мне она уже ни к чему, а тебе на реке пригодится — рыбу ловить.'],
+      ['ketil', 'Держи, это моя старая верша — плетёная корзина для рыбы. Мне она уже ни к чему, а тебе на реке пригодится.'],
       ['hero', 'Ой, спасибо! Обязательно попробую.'],
-      ['ketil', 'Кстати, Змей собирался на реку. Сходи с ним — заодно сеть опробуешь.'],
+      ['ketil', 'Кстати, Змей собирался на реку. Сходи с ним — заодно вершу опробуешь.'],
     ], () => { L.done = true; state.items.net = true; d2.fish.stage = 1; placeZmey(false); progress(); toast('Новое задание: рыбалка со Змеем'); });
     if (!L.done) return showDialog([['ketil', !L.brew ? 'Отвар — у Арнхейнд в саду, у пруда.' : 'Раздай кружки ребятам — каждому свою, они у нас разборчивые.']]);
   }
