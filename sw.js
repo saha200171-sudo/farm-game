@@ -5,7 +5,7 @@
 //  • v293: «умное обновление». У каждого файла — отпечаток содержимого (ASSET_HASH, его пишет tools/update_hashes.py).
 //    Файл хранится в кэше под адресом с отпечатком (…?h=abcd1234). Новая версия игры докачивает ТОЛЬКО файлы,
 //    у которых отпечаток поменялся, а не все 8 МБ, как раньше при каждой версии.
-const CACHE = 'farm-v412';   // номер версии игры (для истории); сам кэш файлов — FILES, он не сбрасывается между версиями
+const CACHE = 'farm-v413';   // номер версии игры (для истории); сам кэш файлов — FILES, он не сбрасывается между версиями
 const FILES = 'farm-files';
 const CORE = [
   './',
@@ -65,6 +65,9 @@ const CORE = [
   './assets/winnow/basket.webp',
   './assets/winnow/sack-empty.webp',
   './assets/winnow/sack-full.webp',
+  './assets/foxclues/feather.webp',
+  './assets/foxclues/tracks.webp',
+  './assets/foxclues/hole.webp',
   './assets/winnow/post.webp',
   './assets/winnow/grain.webp',
   './assets/winnow/chaff.webp',
