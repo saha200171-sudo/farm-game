@@ -5,7 +5,7 @@
 //  • v293: «умное обновление». У каждого файла — отпечаток содержимого (ASSET_HASH, его пишет tools/update_hashes.py).
 //    Файл хранится в кэше под адресом с отпечатком (…?h=abcd1234). Новая версия игры докачивает ТОЛЬКО файлы,
 //    у которых отпечаток поменялся, а не все 8 МБ, как раньше при каждой версии.
-const CACHE = 'farm-v394';   // номер версии игры (для истории); сам кэш файлов — FILES, он не сбрасывается между версиями
+const CACHE = 'farm-v395';   // номер версии игры (для истории); сам кэш файлов — FILES, он не сбрасывается между версиями
 const FILES = 'farm-files';
 const CORE = [
   './',
@@ -61,7 +61,6 @@ const CORE = [
   './assets/items/lamp-off.webp',
   './assets/items/lamp-on.webp',
   './assets/items/shell.webp',
-  './assets/houses/dom-deda-lit.webp',
   './assets/herbs/mint.webp', './assets/herbs/chamomile.webp', './assets/herbs/thyme.webp',
   ...['zmey', 'torgel', 'thorfinn', 'nanamin', 'thorkel', 'iro'].map(k => `./assets/portraits/${k}.webp`),
   ...['stream', 'trap', 'basket', 'fish', 'leaf', 'twig'].map(k => `./assets/fishing/${k}.webp`),   // v388: рыбалка «Верша»
