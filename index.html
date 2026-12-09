@@ -559,7 +559,7 @@ body.mod #devMenu:not([hidden]){display:flex!important}
         <div class="dev-title">Перейти к дню</div>
         <div class="dev-days"><button class="ghost-btn" type="button" data-day="1">День 1</button><button class="ghost-btn" type="button" data-day="2">День 2</button><button class="ghost-btn" type="button" data-day="3">День 3</button><button class="ghost-btn" type="button" data-day="4">День 4</button><button class="ghost-btn" type="button" data-day="5">День 5</button><button class="ghost-btn" type="button" data-day="6">День 6</button></div>
         <div class="dev-title">Быстрые тесты</div>
-        <button class="ghost-btn" id="skipBtn" type="button" hidden>Пропустить квест Эйнара</button><button class="ghost-btn" id="barnBtn" type="button">Перейти к амбару</button><button class="ghost-btn" id="timeBtn" type="button">Вечер</button><button class="ghost-btn" id="houseBtn" type="button">Готовка в доме</button><button class="ghost-btn" id="chopTestBtn" type="button">Рубка дров</button><button class="ghost-btn" id="vlTestBtn" type="button">Гадание Арнхейнд</button><button class="ghost-btn" id="herbsBtn" type="button">Травы Арнхейнд</button><button class="ghost-btn" id="foxBtn" type="button">День 3: лиса (у телеги)</button><button class="ghost-btn" id="shellBtn" type="button">День 5: праздник</button><button class="ghost-btn" id="ffBtn" type="button">День 5: светлячки</button><button class="ghost-btn" id="fishTrapBtn" type="button">Рыбалка: верша</button><button class="ghost-btn" id="voiceBtn" type="button">Голоса: вкл</button><button class="ghost-btn" type="button" data-day="2.5">Обед для жнецов</button><button class="ghost-btn" type="button" data-day="2.7">Рыбалка</button><button class="ghost-btn" type="button" data-day="4.3">Раз-два — взяли! (у скал)</button><button class="ghost-btn" type="button" data-day="4.6">Статуя у калитки сада</button><button class="ghost-btn" type="button" data-day="4.5">Статуя</button><button class="ghost-btn" type="button" data-day="5.5">Черника</button><button class="ghost-btn" type="button" data-day="5.8">Конец праздника (ракушка)</button>
+        <button class="ghost-btn" id="skipBtn" type="button" hidden>Пропустить квест Эйнара</button><button class="ghost-btn" id="barnBtn" type="button">Перейти к амбару</button><button class="ghost-btn" id="timeBtn" type="button">Вечер</button><button class="ghost-btn" id="houseBtn" type="button">Готовка в доме</button><button class="ghost-btn" id="chopTestBtn" type="button">Рубка дров</button><button class="ghost-btn" id="vlTestBtn" type="button">Гадание Арнхейнд</button><button class="ghost-btn" id="herbsBtn" type="button">Травы Арнхейнд</button><button class="ghost-btn" id="foxBtn" type="button">День 3: лиса (у телеги)</button><button class="ghost-btn" id="shellBtn" type="button">День 5: праздник</button><button class="ghost-btn" id="ffBtn" type="button">День 5: светлячки</button><button class="ghost-btn" id="fishTrapBtn" type="button">Рыбалка: верша</button><button class="ghost-btn" id="errLogBtn" type="button">Ошибки игры</button><button class="ghost-btn" id="voiceBtn" type="button">Голоса: вкл</button><button class="ghost-btn" type="button" data-day="2.5">Обед для жнецов</button><button class="ghost-btn" type="button" data-day="2.7">Рыбалка</button><button class="ghost-btn" type="button" data-day="4.3">Раз-два — взяли! (у скал)</button><button class="ghost-btn" type="button" data-day="4.6">Статуя у калитки сада</button><button class="ghost-btn" type="button" data-day="4.5">Статуя</button><button class="ghost-btn" type="button" data-day="5.5">Черника</button><button class="ghost-btn" type="button" data-day="5.8">Конец праздника (ракушка)</button>
       </div><div class="bag" id="bag" hidden></div></div>
   </div>
   <div class="recipe" id="recipe" hidden></div>
@@ -597,10 +597,10 @@ body.mod #devMenu:not([hidden]){display:flex!important}
 <script src="lib/phaser.min.js"></script>
 <script>
 // ===================== Общие настройки =====================
-const DPR = Math.min(window.devicePixelRatio || 1, 3);
-const GAME_VERSION = 466;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
+const DPR = Math.min(window.devicePixelRatio || 1, 2.5);   // v467: было 3 — телефону не хватало видеопамяти (подвисания при скриншоте, зелёный фон)
+const GAME_VERSION = 467;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
 // v293: отпечатки файлов (tools/update_hashes.py) — картинки просим с ?h=отпечаток: новая версия докачивает только изменённые
-const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/campfire/base.webp":"e9c320d4","assets/campfire/flameC.webp":"853d605f","assets/campfire/flameL.webp":"4413f041","assets/campfire/flameR.webp":"095f5c33","assets/campfire/flameS.webp":"2621f97d","assets/cart/bed.webp":"b173e0df","assets/cart/wheel.webp":"a91b9705","assets/chars/arnheid.webp":"1939ca75","assets/chars/einar.webp":"e0205748","assets/chars/foxcat.webp":"cf8a28b2","assets/chars/goose.webp":"c6cdc3bd","assets/chars/hero.webp":"0ac19c61","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/ketil.webp":"80a5ab57","assets/chars/leif.webp":"d82df9e4","assets/chars/olmar.webp":"fb8c500b","assets/chars/reapers.webp":"04b665c1","assets/chars/sverkel.webp":"ae108ea0","assets/chars/thorfinn.webp":"2fdb3673","assets/chars/thorkel.webp":"d98381f6","assets/chars/torgel.webp":"e174d70f","assets/chars/zmey.webp":"32cff47a","assets/chop/axe.webp":"6f5512fa","assets/chop/bg.webp":"aa5a252e","assets/chop/chip1.webp":"a980689b","assets/chop/chip2.webp":"aa5b0229","assets/chop/chip3.webp":"26128efd","assets/chop/chip4.webp":"b0f7a6d2","assets/chop/chip5.webp":"f70c90d4","assets/chop/halves.webp":"015c02e1","assets/chop/log-crack.webp":"d6d431e2","assets/chop/log-knot.webp":"85e5a219","assets/chop/log.webp":"4f8c3d72","assets/coop-ladder.webp":"2f29d75d","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/cowshed/L00.webp":"d77b1191","assets/cowshed/L01.webp":"3ca15287","assets/cowshed/L02.webp":"732e6024","assets/cowshed/L03.webp":"c7aba583","assets/cowshed/L04.webp":"462edff6","assets/cowshed/L05.webp":"1757df9f","assets/cowshed/L06.webp":"1757df9f","assets/cowshed/L07.webp":"18204b7b","assets/cowshed/L08.webp":"8e3696ae","assets/cowshed/L09.webp":"9113807b","assets/cowshed/L10.webp":"aaf94161","assets/cowshed/L11.webp":"cb26f7ff","assets/cowshed/L12.webp":"dc1ce424","assets/cowshed/L13.webp":"5484a595","assets/cowshed/L14.webp":"19d13975","assets/cowshed/L15.webp":"70c552d9","assets/cowshed/L16.webp":"117fad88","assets/cowshed/L17.webp":"5094a5c4","assets/cowshed/L18.webp":"5094a5c4","assets/cowshed/L19.webp":"5094a5c4","assets/cowshed/L20.webp":"8ad1f7f7","assets/cowshed/L21.webp":"008cc7d4","assets/cowshed/L26.webp":"643cbd05","assets/cowshed/L27.webp":"f463a894","assets/fence/fence.png":"482a4ab6","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/fishing/basket.webp":"5a5be236","assets/fishing/fish.webp":"6cd51ef6","assets/fishing/leaf.webp":"40087e2c","assets/fishing/stream.webp":"0b29891d","assets/fishing/trap.webp":"f69ba675","assets/fishing/twig.webp":"0322aa1f","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-2.webp":"1c3097dd","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/foxclues/feather.webp":"6eb39842","assets/foxclues/hole.webp":"917efa78","assets/foxclues/tracks.webp":"9bd8fe07","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"cfc050fe","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/herbs/chamomile.webp":"7b36b158","assets/herbs/mint.webp":"dd561c3a","assets/herbs/thyme.webp":"f18632dd","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda-lit.webp":"a5cd422b","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/items/bucket.webp":"6d4fcde3","assets/items/egg.webp":"de93fecb","assets/items/horseshoe.webp":"72b71531","assets/items/lamp-off.webp":"53ff8ab6","assets/items/lamp-on.webp":"1f255b87","assets/items/shell.webp":"e7a3004a","assets/menu/title-bg.webp":"b7173c23","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/epilogue.mp3":"0e8dec3b","assets/music/evening.mp3":"8bdc2ab9","assets/music/menu.mp3":"3d702fda","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/pond/lily.webp":"3a130338","assets/pond/pond.webp":"fdc45fe3","assets/portraits/iro.webp":"7ded4f4e","assets/portraits/nanamin.webp":"8a155b87","assets/portraits/thorfinn.webp":"c13b7576","assets/portraits/thorkel.webp":"aa097fb5","assets/portraits/torgel.webp":"4163fdf9","assets/portraits/zmey.webp":"db00592d","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign.webp":"cfa0cd37","assets/props/statue.webp":"a0c3abaf","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/jetty.webp":"0ac3d76b","assets/river/river-0.webp":"906e734e","assets/river/river-1.webp":"b8b268e1","assets/river/river-paint-L.webp":"6325b65b","assets/river/river-paint-R.webp":"fda3ebb5","assets/river/river-water-L.webp":"1e025299","assets/river/river-water-R.webp":"870c99a6","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"3dc9e993","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/rocks/crag-a1.webp":"aa4c441e","assets/rocks/crag-a2.webp":"72fea653","assets/rocks/crag-a3.webp":"d83beba4","assets/rocks/crag-a4.webp":"3ad7ac41","assets/rocks/crag-a5.webp":"dbc01536","assets/rocks/crag-a6.webp":"764a2caf","assets/rocks/crag-b1.webp":"bafadf37","assets/rocks/crag-b2.webp":"9ed7058b","assets/rocks/crag-b3.webp":"c7a8a72d","assets/rocks/crag-b4.webp":"5383a83f","assets/rocks/crag-b5.webp":"d0f77727","assets/rocks/crag-b6.webp":"cc8fc9b3","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","assets/winnow/basket.webp":"69d12c77","assets/winnow/bg.webp":"9fe6e228","assets/winnow/chaff.webp":"ad70cbda","assets/winnow/grain.webp":"15ec33f4","assets/winnow/post.webp":"6a47e3d8","assets/winnow/sack-empty.webp":"aefe9ec3","assets/winnow/sack-full.webp":"e5e4373b","icons/apple-touch-icon.png":"656106e4","icons/icon-192.png":"717eb487","icons/icon-512.png":"87ee4575","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"2d945479"}; // @@HASHES@@
+const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/campfire/base.webp":"e9c320d4","assets/campfire/flameC.webp":"853d605f","assets/campfire/flameL.webp":"4413f041","assets/campfire/flameR.webp":"095f5c33","assets/campfire/flameS.webp":"2621f97d","assets/cart/bed.webp":"b173e0df","assets/cart/wheel.webp":"a91b9705","assets/chars/arnheid.webp":"1939ca75","assets/chars/einar.webp":"e0205748","assets/chars/foxcat.webp":"cf8a28b2","assets/chars/goose.webp":"c6cdc3bd","assets/chars/hero.webp":"0ac19c61","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/ketil.webp":"80a5ab57","assets/chars/leif.webp":"d82df9e4","assets/chars/olmar.webp":"fb8c500b","assets/chars/reapers.webp":"04b665c1","assets/chars/sverkel.webp":"1b590b62","assets/chars/thorfinn.webp":"2fdb3673","assets/chars/thorkel.webp":"d98381f6","assets/chars/torgel.webp":"e174d70f","assets/chars/zmey.webp":"32cff47a","assets/chop/axe.webp":"6f5512fa","assets/chop/bg.webp":"aa5a252e","assets/chop/chip1.webp":"a980689b","assets/chop/chip2.webp":"aa5b0229","assets/chop/chip3.webp":"26128efd","assets/chop/chip4.webp":"b0f7a6d2","assets/chop/chip5.webp":"f70c90d4","assets/chop/halves.webp":"015c02e1","assets/chop/log-crack.webp":"d6d431e2","assets/chop/log-knot.webp":"85e5a219","assets/chop/log.webp":"4f8c3d72","assets/coop-ladder.webp":"2f29d75d","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/cowshed/L00.webp":"d77b1191","assets/cowshed/L01.webp":"3ca15287","assets/cowshed/L02.webp":"732e6024","assets/cowshed/L03.webp":"c7aba583","assets/cowshed/L04.webp":"462edff6","assets/cowshed/L05.webp":"1757df9f","assets/cowshed/L06.webp":"1757df9f","assets/cowshed/L07.webp":"18204b7b","assets/cowshed/L08.webp":"8e3696ae","assets/cowshed/L09.webp":"9113807b","assets/cowshed/L10.webp":"aaf94161","assets/cowshed/L11.webp":"cb26f7ff","assets/cowshed/L12.webp":"dc1ce424","assets/cowshed/L13.webp":"5484a595","assets/cowshed/L14.webp":"19d13975","assets/cowshed/L15.webp":"70c552d9","assets/cowshed/L16.webp":"117fad88","assets/cowshed/L17.webp":"5094a5c4","assets/cowshed/L18.webp":"5094a5c4","assets/cowshed/L19.webp":"5094a5c4","assets/cowshed/L20.webp":"8ad1f7f7","assets/cowshed/L21.webp":"008cc7d4","assets/cowshed/L26.webp":"643cbd05","assets/cowshed/L27.webp":"f463a894","assets/fence/fence.png":"482a4ab6","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/fishing/basket.webp":"5a5be236","assets/fishing/fish.webp":"6cd51ef6","assets/fishing/leaf.webp":"40087e2c","assets/fishing/stream.webp":"0b29891d","assets/fishing/trap.webp":"f69ba675","assets/fishing/twig.webp":"0322aa1f","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-2.webp":"1c3097dd","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/foxclues/feather.webp":"6eb39842","assets/foxclues/hole.webp":"917efa78","assets/foxclues/tracks.webp":"9bd8fe07","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"cfc050fe","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/herbs/chamomile.webp":"7b36b158","assets/herbs/mint.webp":"dd561c3a","assets/herbs/thyme.webp":"f18632dd","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda-lit.webp":"a5cd422b","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/items/bucket.webp":"6d4fcde3","assets/items/egg.webp":"de93fecb","assets/items/horseshoe.webp":"72b71531","assets/items/lamp-off.webp":"53ff8ab6","assets/items/lamp-on.webp":"1f255b87","assets/items/shell.webp":"e7a3004a","assets/menu/title-bg.webp":"b7173c23","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/epilogue.mp3":"0e8dec3b","assets/music/evening.mp3":"8bdc2ab9","assets/music/menu.mp3":"3d702fda","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/pond/lily.webp":"3a130338","assets/pond/pond.webp":"fdc45fe3","assets/portraits/iro.webp":"7ded4f4e","assets/portraits/nanamin.webp":"8a155b87","assets/portraits/thorfinn.webp":"c13b7576","assets/portraits/thorkel.webp":"aa097fb5","assets/portraits/torgel.webp":"4163fdf9","assets/portraits/zmey.webp":"db00592d","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign.webp":"cfa0cd37","assets/props/statue.webp":"a0c3abaf","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/jetty.webp":"0ac3d76b","assets/river/river-0.webp":"906e734e","assets/river/river-1.webp":"b8b268e1","assets/river/river-paint-L.webp":"6325b65b","assets/river/river-paint-R.webp":"fda3ebb5","assets/river/river-water-L.webp":"1e025299","assets/river/river-water-R.webp":"870c99a6","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"3dc9e993","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/rocks/crag-a1.webp":"aa4c441e","assets/rocks/crag-a2.webp":"72fea653","assets/rocks/crag-a3.webp":"d83beba4","assets/rocks/crag-a4.webp":"3ad7ac41","assets/rocks/crag-a5.webp":"dbc01536","assets/rocks/crag-a6.webp":"764a2caf","assets/rocks/crag-b1.webp":"bafadf37","assets/rocks/crag-b2.webp":"9ed7058b","assets/rocks/crag-b3.webp":"c7a8a72d","assets/rocks/crag-b4.webp":"5383a83f","assets/rocks/crag-b5.webp":"d0f77727","assets/rocks/crag-b6.webp":"cc8fc9b3","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","assets/winnow/basket.webp":"69d12c77","assets/winnow/bg.webp":"9fe6e228","assets/winnow/chaff.webp":"ad70cbda","assets/winnow/grain.webp":"15ec33f4","assets/winnow/post.webp":"6a47e3d8","assets/winnow/sack-empty.webp":"aefe9ec3","assets/winnow/sack-full.webp":"e5e4373b","icons/apple-touch-icon.png":"656106e4","icons/icon-192.png":"717eb487","icons/icon-512.png":"87ee4575","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"2d945479"}; // @@HASHES@@
 const A = p => p + '?h=' + (ASSET_HASH[p] || GAME_VERSION);
 // v355: заставка — фон и руны сразу, до загрузки фермы; мод-меню (временные кнопки для тестов + все локации открыты) — настройка телефона, не сохранения
 document.getElementById('loading').style.backgroundImage = `url(${A('assets/menu/title-bg.webp')})`;
@@ -633,6 +633,18 @@ const FARM_W = 2800;       // правый край фермы и пастбищ
 const OZERO_X = 2000;     // локация «Скалы» (раньше «Озеро»): правая часть фермы между полем и пастбищем, отделена забором
 const SAVE_KEY = 'farm-prototype-v1';
 // v228: если запуск сломался — пишем ошибку прямо на экране загрузки (чтобы прислать скриншот)
+// v467: журнал ошибок — последние ошибки хранятся в телефоне; посмотреть: «Тест ▾ → Ошибки игры» (чтобы прислать скриншот)
+const ERR_KEY = 'farmErrors', ERR_SEEN = {};
+function logErr(where, e) {
+  const msg = String((e && (e.message || e.reason && e.reason.message || e.reason)) || e).slice(0, 200), k = where + '|' + msg;
+  if (ERR_SEEN[k]) return; ERR_SEEN[k] = 1;   // одну и ту же ошибку пишем один раз
+  const st = String(e && e.stack || '').split('\n').slice(1, 3).map(x => x.trim().replace(/https?:\/\/[^ )]*\//g, '')).join(' ← ');
+  try { const L = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); L.unshift({ t: new Date().toLocaleString('ru'), v: typeof GAME_VERSION !== 'undefined' ? GAME_VERSION : '?', where, msg, st }); localStorage.setItem(ERR_KEY, JSON.stringify(L.slice(0, 12))); } catch (x) {}
+}
+window.addEventListener('error', e => logErr('page', e.error || e.message));
+window.addEventListener('unhandledrejection', e => logErr('promise', e.reason));
+function henTick(dt) { chickens.forEach(c => { if (herd.active) herdHen(c, dt); else updateHen(c, dt); c.setDepth(c.depthFix || c.y); }); }   // v467: для G()
+function G(f, a, b) { try { f(a, b); } catch (e) { logErr(f.name || 'update', e); } }   // v467: одна часть игры упала — остальные продолжают работать (иначе замирали трава, дорожки и коровы)
 window.addEventListener('error', e => { const l = document.getElementById('loading'), m = document.getElementById('loadErr'); if (l && !l.hidden && m) m.textContent = 'Ошибка: ' + (e.message || e) + (e.lineno ? ' (строка ' + e.lineno + ')' : ''); });
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = id => document.getElementById(id);
@@ -1345,6 +1357,10 @@ $('ffBtn').addEventListener('click', () => { if (!ui.open) { devMenu(false); sta
 $('chopTestBtn').addEventListener('click', () => { if (!ui.open) { devMenu(false); chopGame(true); } });
 $('vlTestBtn').addEventListener('click', () => { if (!ui.open) { devMenu(false); vlOffer(true, () => toast('Тест: гадание пройдено', 'info')); } });   // ВРЕМЕННО: гадание и тест без последствий для сюжета   // ВРЕМЕННО: рубка без последствий для сюжета
 $('fishTrapBtn').addEventListener('click', () => { if (!ui.open) { devMenu(false); fishTest(); } });
+$('errLogBtn').addEventListener('click', () => {   // ВРЕМЕННО (v467): показать журнал ошибок, чтобы прислать скриншот
+  devMenu(false); let L = []; try { L = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); } catch (e) {}
+  alert(L.length ? L.map(x => `${x.t} · v${x.v} · ${x.where}\n${x.msg}\n${x.st}`).join('\n\n') : 'Ошибок не было');
+});
 $('houseBtn').addEventListener('click', () => {
   if (ui.open || barn.active || house.active) return;
   const s = state;
@@ -2997,8 +3013,8 @@ function serveStew() {   // похлёбка на столе → ужин втр
   stirFxAt(bx, HY + 300);
   scene.time.delayedCall(900, () => {
     const g = makeChar(GRANDPA_LOOK), z = makeChar(ZMEY_LOOK);
-    [[g, HX + 760, HY + 430], [z, HX + 1020, HY + 432]].forEach(([c, x, y]) => { c.setPosition(x, y).setScale(1.35).setDepth(y).setAlpha(0); scene.tweens.add({ targets: c, alpha: 1, duration: 500 }); house.guests.push(c); });
-    z.bodyG.scaleX = -1; if (g.setPose) g.setPose('sit');   // v323: Сверкель садится за стол
+    [[g, HX + 820, HY + 430], [z, HX + 1020, HY + 432]].forEach(([c, x, y]) => { c.setPosition(x, y).setScale(1.35).setDepth(y).setAlpha(0); scene.tweens.add({ targets: c, alpha: 1, duration: 500 }); house.guests.push(c); });
+    z.bodyG.scaleX = -1; if (g.setPose) g.setPose('sit');   // v323: Сверкель садится за стол; v467: на край скамьи, не за столбом
     scene.time.delayedCall(700, () => showDialog([
       ['grandpa', 'Ох, какой дух! Я с порога почуял.'],
       ['zmey', 'Я тоже. Пришлось бросить очень важное дело. Спал.'],
@@ -6252,107 +6268,60 @@ function tUpdate(c, sec, now) {
   if (p.mouth) p.mouth.setVisible(mouth);
 }
 const TS = 0.5;   // масштаб атласов Арнхейнд и Торфинна (раньше объявлялся у старого Торгеля)
-// ===================== Сверкель — рисованный (v323, Magnific + нарезка, PSD для правки: art/sverkel/sverkel-layers.psd) =====================
-// Обычно стоит вполоборота, руки за спиной (q); в разговоре поворачивается к героине лицом (qfront) и открывает рот (v324: смеха нет — не в его характере).
-// Ходьба в 4 стороны (руки — отдельные части), сидит на табуретке (ужин, праздник), моргает и дышит.
-// Атлас assets/chars/sverkel.webp: части в 0.5 от исходных поз (art/sverkel/pack.py → SF/SA/SHEM/SP).
-const SF = {"side-body":[0,0,242,460,14,14],"front-body":[244,0,326,456,12,14],"back-body":[572,0,329,456,16,15],"q-body":[903,0,248,418,16,15],"sit-body":[1153,0,281,410,12,15],"qfront-body":[1436,0,272,406,12,16],"side-arm":[1710,0,106,149,206,455],"back-armL":[1818,0,72,128,16,452],"back-armR":[1892,0,72,128,530,452],"front-armL":[1966,0,72,126,16,452],"front-armR":[0,462,72,126,520,452],"back-legR":[74,462,86,113,348,701],"side-leg":[162,462,94,105,172,721],"front-legR":[258,462,72,104,367,718],"front-legL":[332,462,72,102,170,721],"back-legL":[406,462,86,102,170,724],"back-fill":[494,462,186,86,160,710],"side-fill":[682,462,112,80,146,730],"front-fill":[796,462,180,71,160,727],"sit-blink":[978,462,83,23,129,249],"q-blink":[1063,462,82,20,44,249],"front-blink":[1147,462,118,16,219,253],"front-mouth":[1267,462,29,16,323,376],"qfront-blink":[1298,462,104,16,160,253],"q-mouth":[1404,462,27,15,113,380],"qfront-mouth":[1433,462,29,15,248,361],"side-blink":[1464,462,20,12,95,259],"side-mouth":[1486,462,15,12,67,365]};
-const SA = {"front":[341,926],"back":[346,926],"side":[250,930],"q":[296,849],"qfront":[280,826],"sit":[324,835]}, SHEM = {"front":918,"back":920,"side":920,"q":849,"qfront":826,"sit":835};
-const SP = {"front":{"armL":[128,500],"armR":[552,500],"hand":[[62,650],[618,650]]},"back":{"armL":[126,505],"armR":[564,505],"hand":[[60,660],[630,660]]},"side":{"arm":[300,500],"leg":[250,800],"hand":[252,700]}};
-const SK = 0.092;   // мир на исходный пиксель: рост ≈ 85 — старик пониже Торгеля
-const SV_WHOLE = { q: 1, qfront: 1, sit: 1 };
-function sPart(view, name, piv) {
-  const tex = scene.textures.get('sverkelAtlas'), key = view + '-' + name, f = SF[key];
+// ===================== Сверкель — рисованный (v467: art/sverkel/v2 — bighead.py, posehead.py, poses.py, poses2.py, blink.py, mouth.py, pack.py; лист Magnific 79q9XZNJAL, позы O656uxzynm) =====================
+// Старик: лысый, без бровей, тяжёлый взгляд из-под надбровий, борода с усами одним куском. Не ходит: стоит у дома, сидит за столом (ужин, праздник).
+// Обычно вполоборота (q), в разговоре поворачивается к героине, моргает, дышит, говорит; поучает — поднимает палец (talk), шутит — смеётся (laugh).
+const SVF = {"laugh-body":[0,0,340,601,24,24],"q-body":[342,0,254,591,24,24],"talk-body":[598,0,383,591,24,24],"side-body":[983,0,266,589,24,24],"front-body":[1251,0,291,587,24,24],"back-body":[1544,0,268,584,24,24],"sit-body":[0,603,313,565,24,24],"front-blink":[315,603,129,16,153,252],"q-blink":[446,603,88,14,43,252],"sit-blink":[536,603,109,14,98,300],"talk-blink":[647,603,93,14,164,249],"front-mouth":[742,603,24,13,238,367],"side-blink":[768,603,27,13,100,252],"q-mouth":[797,603,19,12,107,387],"sit-mouth":[818,603,22,12,172,423],"side-mouth":[842,603,13,10,86,373]};
+const SVA = {"front":[263,998],"q":[249,1003],"side":[253,1001],"back":[248,993],"sit":[209,960],"talk":[476,1004],"laugh":[302,1020]};
+const SVK = 0.088, SVS = 0.6;   // мир на исходный пиксель (рост ≈ 86 — чуть ниже Лейфа), масштаб атласа
+const SV_LAUGH = /^(Ха!|О, а вот и ты|Ого, целая|Вот это я понимаю)/;
+const SV_TALK = /(Просыпайся|Ну-ка|Наколи-ка|Сходи|сходи представься|Начнём с|Бей по центру|сначала помоги|Только сперва|Попроси у него|Собирай только|Первым делом|Неси Арнхейнд|Неси коробку|Иди\. Лейф|Уговор есть уговор|с тебя ужин)/;
+const SV_LEFT = { q: 1, side: 1, sit: 1, talk: 1, laugh: 1 };   // картинка смотрит влево
+function svPart(view, name) {
+  const tex = scene.textures.get('sverkelAtlas'), key = view + '-' + name, f = SVF[key];
   if (!tex.has(key)) tex.add(key, 0, f[0], f[1], f[2], f[3]);
-  const [ax, ay] = SA[view], im = scene.add.image(0, 0, 'sverkelAtlas', key).setScale(1 / TS);
-  if (piv) { im.setOrigin((piv[0] - f[4]) / (f[2] / TS), (piv[1] - f[5]) / (f[3] / TS)); im.setPosition(piv[0] - ax, piv[1] - ay); }
-  else { im.setOrigin(0, 0); im.setPosition(f[4] - ax, f[5] - ay); }
-  im.bx = im.x; im.by = im.y; return im;
-}
-function sUpper(view, items) {   // верх тела — тянется от подола (дыхание)
-  const hem = SHEM[view] - SA[view][1], g = scene.add.container(0, hem);
-  for (const im of items) { im.y -= hem; im.by = im.y; g.add(im); }
-  g.by = hem; return g;
+  const [ax, ay] = SVA[view];
+  return scene.add.image(f[4] - ax, f[5] - ay, 'sverkelAtlas', key).setOrigin(0, 0).setScale(1 / SVS);
 }
 function makeSverkel() {
   const c = scene.add.container(0, 0);
   if (!scene.textures.exists('chShadow')) { const g = scene.make.graphics({ add: false }); g.fillStyle(0x1d2a12, 0.22).fillEllipse(18 * CH_R, 6 * CH_R, 36 * CH_R, 12 * CH_R); g.generateTexture('chShadow', 36 * CH_R, 12 * CH_R); g.destroy(); }
-  const shadow = scene.add.image(0, 0, 'chShadow').setScale(1.15 / CH_R);
-  const rig = scene.add.container(0, 0).setScale(SK), P = {}, G = {};
-  P.fillF = sPart('front', 'fill'); P.lLF = sPart('front', 'legL'); P.lRF = sPart('front', 'legR');
-  P.aLF = sPart('front', 'armL', SP.front.armL); P.aRF = sPart('front', 'armR', SP.front.armR);
-  P.blinkF = sPart('front', 'blink'); P.mouthF = sPart('front', 'mouth');
-  P.upF = sUpper('front', [P.aLF, P.aRF, sPart('front', 'body'), P.blinkF, P.mouthF]);
-  G.front = scene.add.container(0, 0, [P.fillF, P.lLF, P.lRF, P.upF]);
-  P.fillB = sPart('back', 'fill'); P.lLB = sPart('back', 'legL'); P.lRB = sPart('back', 'legR');
-  P.aLB = sPart('back', 'armL', SP.back.armL); P.aRB = sPart('back', 'armR', SP.back.armR);
-  P.upB = sUpper('back', [P.aLB, P.aRB, sPart('back', 'body')]);
-  G.back = scene.add.container(0, 0, [P.fillB, P.lLB, P.lRB, P.upB]);
-  // сбоку и вполоборота картинки смотрят влево — разворачиваем вправо, как у остальных (bodyG.scaleX = 1 → смотрит вправо)
-  P.fillS = sPart('side', 'fill'); P.legB = sPart('side', 'leg', SP.side.leg).setTint(0xA8A4AC); P.legF = sPart('side', 'leg', SP.side.leg);
-  P.blinkS = sPart('side', 'blink'); P.mouthS = sPart('side', 'mouth'); P.armS = sPart('side', 'arm', SP.side.arm);
-  P.upS = sUpper('side', [sPart('side', 'body'), P.blinkS, P.mouthS, P.armS]);
-  G.side = scene.add.container(0, 0, [P.legB, P.fillS, P.legF, P.upS]).setScale(-1, 1);
-  P.blink = {}; P.mouth = {};
-  for (const v in SV_WHOLE) {
-    const items = [sPart(v, 'body')];
-    if (SF[v + '-blink']) items.push(P.blink[v] = sPart(v, 'blink'));
-    if (SF[v + '-mouth']) items.push(P.mouth[v] = sPart(v, 'mouth'));
-    G[v] = scene.add.container(0, 0, items).setScale(-1, 1);
+  const shadow = scene.add.image(0, 0, 'chShadow').setScale(1.2 / CH_R);
+  const rig = scene.add.container(0, 0).setScale(SVK), P = {}, G = {};
+  for (const v of ['front', 'q', 'side', 'back', 'sit', 'talk', 'laugh']) {
+    const p = P[v] = { body: svPart(v, 'body') }, up = [p.body];
+    if (SVF[v + '-blink']) up.push(p.blink = svPart(v, 'blink'));
+    if (SVF[v + '-mouth']) up.push(p.mouth = svPart(v, 'mouth'));
+    p.up = scene.add.container(0, 0, up);
+    G[v] = scene.add.container(0, 0, [p.up]);
+    if (SV_LEFT[v]) G[v].setScale(-1, 1);
+    rig.add(G[v]); G[v].setVisible(v === 'q');
   }
-  for (const k in G) rig.add(G[k]);
   const body = scene.add.container(0, 0, [rig]);
   c.add([shadow, body]); c.bodyG = body; c.painted = true;
-  c.zp = { kind: 'sverkel', who: 'grandpa', P, G, rig, pose: 'stand', view: 'q', lx: null, ly: null, moveT: 0, mdx: 0, mdy: 0, spd: 0, ph: 0, t: Math.random() * 5, blinkAt: 0, blinkEnd: 0, armsUp: 0 };
-  c.setPose = p => { Object.assign(c.zp, { pose: p, lx: null, ly: null, moveT: 0 }); zShow(c); return c; };
-  c.setArmsUp = on => { c.zp.armsWant = on ? 1 : 0; return c; };
-  zShow(c); PAINTED.push(c);
+  c.zp = { kind: 'sverkel', who: 'grandpa', P, G, rig, pose: 'stand', view: 'q', shown: 'q', t: Math.random() * 5, blinkAt: 0, blinkEnd: 0 };
+  c.setPose = p => { c.zp.pose = p; return c; };   // 'sit' — сидит за столом (ужин, праздник)
+  c.setArmsUp = () => c;   // не ходит и рук не поднимает
+  PAINTED.push(c);
   return c;
 }
 function sUpdate(c, sec, now) {
   const z = c.zp, P = z.P, R = REDUCED ? 0 : 1;
-  const dx = z.lx === null ? 0 : c.x - z.lx, dy = z.ly === null ? 0 : c.y - z.ly, d = Math.hypot(dx, dy); z.lx = c.x; z.ly = c.y;
-  if (d > 0.05 && d < 60) { z.moveT = 0.14; z.mdx = dx; z.mdy = dy; } else z.moveT -= sec;
-  const walking = !c.parentContainer && z.moveT > 0;
-  if (walking && z.pose !== 'stand') z.pose = 'stand';   // пошёл — значит, встал
-  if (now > z.blinkAt) { z.blinkEnd = now + 110; z.blinkAt = now + (Math.random() < 0.25 ? 280 : 2600 + Math.random() * 3500); }
+  if (now > z.blinkAt) { z.blinkEnd = now + 120; z.blinkAt = now + (Math.random() < 0.25 ? 300 : 2800 + Math.random() * 3500); }
   const blink = now < z.blinkEnd, open = !$('sheet').hidden, line = open && dlg.lines && dlg.lines[dlg.i];
   const talk = !!line && line[0] === 'grandpa' && !dlg.choice;
-  const convo = open && player && player.visible !== false && Math.hypot(player.x - c.x, player.y - c.y) < 420 &&
-    (dlg.choice ? dlg.who === 'grandpa' : (dlg.lines || []).some(l => l[0] === 'grandpa'));
-  let view;
-  if (z.pose === 'sit') view = 'sit';
-  else if (walking) view = Math.abs(z.mdy) > Math.abs(z.mdx) * 1.3 ? (z.mdy > 0 ? 'front' : 'back') : 'side';
-  else view = convo ? 'qfront' : 'q';
-  if (walking && view === 'side' && Math.abs(z.mdx) > 0.05) c.bodyG.scaleX = z.mdx > 0 ? 1 : -1;
-  if (!walking && convo && z.pose !== 'sit') c.bodyG.scaleX = player.x > c.x ? 1 : -1;   // в разговоре — к героине
+  const near = player && player.visible !== false && Math.hypot(player.x - c.x, player.y - c.y) < 420;
+  const convo = open && near && !c.parentContainer && (dlg.choice ? dlg.who === 'grandpa' : (dlg.lines || []).some(l => l[0] === 'grandpa'));
+  if (convo && player) c.bodyG.scaleX = player.x > c.x ? 1 : -1;   // смотрит на героиню
+  let view = z.pose === 'sit' ? 'sit' : 'q';
+  if (talk && view === 'q') { const s = String(line[1] || ''); view = SV_LAUGH.test(s) ? 'laugh' : SV_TALK.test(s) ? 'talk' : 'q'; }   // шутит — смеётся, поучает — палец вверх
   if (z.shown !== view) { z.view = view; z.shown = view; for (const k in z.G) z.G[k].setVisible(k === view); }
-  const mouth = talk && Math.sin(z.t * 15) > -0.2;
-  if (SV_WHOLE[view]) {   // позы целиком: дыхание, моргание, рот
-    const g = z.G[view];
-    g.scaleY = 1 + 0.014 * Math.sin(z.t * 2 * Math.PI / 2.8) * R; 
-    if (P.blink[view]) P.blink[view].setVisible(blink && !(mouth && P.mouth[view]));
-    if (P.mouth[view]) P.mouth[view].setVisible(mouth);
-    return;
-  }
-  const amp = 0.85;   // стариковский шаг: короче и медленнее
-  if (walking) z.ph += sec * 2 * Math.PI / 0.85; else z.ph = 0;
-  const s = Math.sin(z.ph), cs = Math.cos(z.ph), bob = walking ? -Math.abs(s) * 10 * R : 0;
-  z.armsUp += ((z.armsWant || 0) - z.armsUp) * Math.min(1, sec * 4);
-  if (view === 'side') {
-    P.legF.setPosition(P.legF.bx - 18 * s * amp, P.legF.by - 12 * amp * Math.max(0, cs)); P.legF.angle = 7 * s * amp;
-    P.legB.setPosition(P.legB.bx - 10 + 18 * s * amp, P.legB.by - 12 * amp * Math.max(0, -cs)); P.legB.angle = -7 * s * amp;
-    P.fillS.y = P.fillS.by + bob; P.upS.y = P.upS.by + bob;
-    P.armS.angle = -18 * s * amp; P.blinkS.setVisible(blink && !mouth); P.mouthS.setVisible(mouth);
-  } else {
-    const F = view === 'front', up = F ? P.upF : P.upB, lL = F ? P.lLF : P.lLB, lR = F ? P.lRF : P.lRB, fl = F ? P.fillF : P.fillB;
-    lL.y = lL.by - Math.max(0, s) * 26 * amp; lR.y = lR.by - Math.max(0, -s) * 26 * amp;
-    fl.y = fl.by + bob; up.y = up.by + bob;
-    const sw = (F ? 12 : -12) * s * amp, up62 = 62 * z.armsUp;
-    (F ? P.aLF : P.aLB).angle = sw - up62; (F ? P.aRF : P.aRB).angle = sw + up62;
-    z.G[view].angle = walking ? 1.4 * s : 0;
-    if (F) { P.blinkF.setVisible(blink && !mouth); P.mouthF.setVisible(mouth); }
-  }
+  const p = P[view], mouth = talk && Math.sin(z.t * 12) > -0.2;
+  p.up.scaleY = 1 + 0.012 * Math.sin(z.t * 2 * Math.PI / 2.8) * R;   // дышит
+  z.G[view].angle = view === 'laugh' ? 1.6 * Math.sin(z.t * 14) * R : talk ? 0.8 * Math.sin(z.t * 2.6) * R : 0;   // смеётся — трясётся, говорит — чуть покачивается
+  z.G[view].y = view === 'laugh' ? -Math.abs(Math.sin(z.t * 7)) * 18 * R : 0;   // смех — плечами
+  if (p.blink) p.blink.setVisible(blink && !mouth);
+  if (p.mouth) p.mouth.setVisible(mouth);
 }
 // ===================== Торфинн — рисованный (v325, Magnific + нарезка, PSD для правки: art/thorfinn/thorfinn-layers.psd) =====================
 // Обычно стоит вполоборота, лицо спокойное (q); героиня у поля — руки на поясе, следит (hips); в разговоре — к героине, рот открывается.
@@ -11873,9 +11842,10 @@ class FarmScene extends Phaser.Scene {
     if (state.step === 0 && !intro.title && intro.shown && $('loading').hidden) this.time.delayedCall(700, () => toast('Коснись экрана и веди пальцем, чтобы идти', 'info'));
   }
 
-  update(time, dt) {
-    if (streamFx.g && !house.active && !barn.active) streamTick(dt);
-    if (riverFx.g && !house.active && !barn.active) riverTick(dt);   // v343: вода реки   // v278: вода у моста
+  update(time, dt) { try { this.gameTick(time, dt); } catch (e) { logErr('update', e); } }   // v467: ошибка в такте не должна останавливать остальное (postupdate: трава за камерой)
+  gameTick(time, dt) {
+    if (streamFx.g && !house.active && !barn.active) G(streamTick, dt);
+    if (riverFx.g && !house.active && !barn.active) G(riverTick, dt);   // v343: вода реки   // v278: вода у моста
     if (!(Math.hypot(move.x, move.y) > 0.05 || keys.size)) stepCarry.x = stepCarry.y = 0;
     let moving = house.active ? houseMove(dt) : false;
     const v = ui.open || house.active || cs.active || reap.active || thresh.active ? { x: 0, y: 0 } : inputVector();
@@ -11905,31 +11875,31 @@ class FarmScene extends Phaser.Scene {
     player.bodyG.scaleX = facing;
     if (!player.painted) player.bodyG.y = moving && !REDUCED ? -Math.abs(Math.sin(time / 85)) * 3 : 0;   // рисованная подпрыгивает сама (hrUpdate)
     this.npcs.forEach((n, i) => { if (!n.painted) n.bodyG.y = REDUCED ? 0 : Math.sin(time / 500 + i) * 1.2; });
-    updatePainted(dt);
-    if ((this.musT = (this.musT || 0) + dt) > 250) { this.musT = 0; musicUpdate(); }   // v221: смена музыки по ходу игры (амбар, прятки)
-    henVisits(dt);
-    chickens.forEach(c => { if (herd.active) herdHen(c, dt); else updateHen(c, dt); c.setDepth(c.depthFix || c.y); });
-    updateHerd(dt); updateEggs();
-    updateCull(dt);
-    updatePasture(dt);
-    updateField();
-    updateThorfinn(dt);
-    updateReapers(dt);
-    updateReap(dt);
-    updateRide(dt);
-    if (parkedCart) parkedCart.horse.tick(dt, 0);   // v245: лошадь у стоящей телеги тоже живая
-    updateDay4(dt);
-    updateThresh(dt);
-    updateCartRide(dt); d3Tick(dt); foxTick(dt); csTick(dt);
-    updateThorkelFollow(dt); updateThorkelChase(dt); updateTkGoose(dt); epiTick(dt); epiSailTick(dt);
-    updateNight(time);
-    updateFireflies(time);
-    updateHunt(dt);
-    updateTorgelNight();   // v253
-    updateNightCast(dt);   // v398
+    G(updatePainted, dt);
+    if ((this.musT = (this.musT || 0) + dt) > 250) { this.musT = 0; G(musicUpdate); }   // v221: смена музыки по ходу игры (амбар, прятки)
+    G(henVisits, dt);
+    G(henTick, dt);
+    G(updateHerd, dt); G(updateEggs);
+    G(updateCull, dt);
+    G(updatePasture, dt);
+    G(updateField);
+    G(updateThorfinn, dt);
+    G(updateReapers, dt);
+    G(updateReap, dt);
+    G(updateRide, dt);
+    if (parkedCart) G(dt0 => parkedCart.horse.tick(dt0, 0), dt);   // v245: лошадь у стоящей телеги тоже живая
+    G(updateDay4, dt);
+    G(updateThresh, dt);
+    G(updateCartRide, dt); G(d3Tick, dt); G(foxTick, dt); G(csTick, dt);
+    G(updateThorkelFollow, dt); G(updateThorkelChase, dt); G(updateTkGoose, dt); G(epiTick, dt); G(epiSailTick, dt);
+    G(updateNight, time);
+    G(updateFireflies, time);
+    G(updateHunt, dt);
+    G(updateTorgelNight);   // v253
+    G(updateNightCast, dt);   // v398
     { const h = !(state.time.night && state.items.lantern && player.visible && !ui.open && !house.active), el = $('lampBtn'); if (el.hidden !== h) el.hidden = h; }   // DOM — только при изменении
-    if (barn.active) updateBarn(dt, time);
-    if (house.active) updateHouse(dt);
+    if (barn.active) G(updateBarn, dt, time);
+    if (house.active) G(updateHouse, dt);
 
     const id = questTarget();
     if (id && id !== nearId && !d3Alarm.on) { // когда над целью облачко, «!» прячем; v409: и в сцене тревоги
@@ -11937,8 +11907,8 @@ class FarmScene extends Phaser.Scene {
       marker.setVisible(true).setPosition(a.x, a.y + a.mark + (REDUCED ? 0 : Math.sin(time / 220) * 5));
     } else marker.setVisible(false);
 
-    updateGuide();
-    updateControls();
+    G(updateGuide);
+    G(updateControls);
     saveMs += dt;
     if (saveMs > 2000) { saveMs = 0; save(); }
   }
