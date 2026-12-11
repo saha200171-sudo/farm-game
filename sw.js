@@ -5,7 +5,7 @@
 //  • v293: «умное обновление». У каждого файла — отпечаток содержимого (ASSET_HASH, его пишет tools/update_hashes.py).
 //    Файл хранится в кэше под адресом с отпечатком (…?h=abcd1234). Новая версия игры докачивает ТОЛЬКО файлы,
 //    у которых отпечаток поменялся, а не все 8 МБ, как раньше при каждой версии.
-const CACHE = 'farm-v522';   // номер версии игры (для истории); сам кэш файлов — FILES, он не сбрасывается между версиями
+const CACHE = 'farm-v523';   // номер версии игры (для истории); сам кэш файлов — FILES, он не сбрасывается между версиями
 const FILES = 'farm-files';
 const CORE = [
   './',
@@ -42,7 +42,7 @@ const CORE = [
   ...['strand', 'braid', 'ring', 'cornflowers', 'cornflower', 'rowan', 'rowan2', 'poppy', 'bud', 'bowR', 'bowB'].map(k => `./assets/wreath/${k}.webp`),   // v499: венки
   './assets/fest/table.webp',   // v500: праздничный стол
   './assets/river/boat-stern.webp',   // v502: лодка с кормы
-  './assets/river/boat-diag.webp', './assets/river/boat-side.webp', './assets/river/boat-profile.webp', './assets/river/boat-profile-front.webp', './assets/clouds/cloud.webp',   // v504: лодка наискосок
+  './assets/river/boat-diag.webp', './assets/river/boat-side.webp', './assets/river/boat-profile.webp', './assets/river/boat-profile-front.webp',   // v504: лодка наискосок
   './assets/chars/horse.webp',
   './assets/props/stone-boulder.webp', './assets/props/statue.webp',
   ...['a1','a2','a3','a4','a5','a6','b1','b2','b3','b4','b5','b6'].map(k => `./assets/rocks/crag-${k}.webp`),
