@@ -209,7 +209,7 @@ body.in-house .hud{z-index:4}   /* v285: «Задание» поверх сте�
 .cs-grain{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;font-size:18px;padding:10px 20px}
 .house-exit{position:absolute;right:10px;z-index:4;font-size:14px;padding:6px 12px}
 body:has(#modal:not([hidden])) #houseExit{visibility:hidden}   /* v468: открыто окно (скир, готовка) — кнопку прячем */
-body:has(#modal:not([hidden])) :is(#drUI,#pushUI,#thrUI,#shUI,#skUI,#wvUI,#epUI){visibility:hidden}   /* v471: окна тренировки (правила, итог) — панель свайпа не перехватывает нажатия */
+body:has(#modal:not([hidden])) :is(#drUI,#pushUI,#thrUI,#shUI,#skUI,#wvUI,#epUI,#dnUI){visibility:hidden}   /* v471: окна тренировки (правила, итог) — панель свайпа не перехватывает нажатия */
 #houseExit{position:absolute;left:50%;right:auto;transform:translateX(-50%);margin:0;pointer-events:auto;white-space:nowrap;z-index:5}   /* v360: по центру, сразу под стеной с листками рецепта (top — в updateHouse) */
 body.in-house .stick-zone .stick{display:none}
 body.reaping .side .ghost-btn, body.reaping .stick-zone .stick, body.reaping .bubble, body.reaping .guide{display:none!important}
@@ -601,7 +601,7 @@ body.mod #devMenu:not([hidden]){display:flex!important}
 <script>
 // ===================== Общие настройки =====================
 const DPR = Math.min(window.devicePixelRatio || 1, 2.5);   // v467: было 3 — телефону не хватало видеопамяти (подвисания при скриншоте, зелёный фон)
-const GAME_VERSION = 559;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
+const GAME_VERSION = 560;   // совпадает с номером в sw.js (farm-vN); видно в окне «Заново»
 // v293: отпечатки файлов (tools/update_hashes.py) — картинки просим с ?h=отпечаток: новая версия докачивает только изменённые
 const ASSET_HASH = {"assets/animals/hens.webp":"d1403020","assets/barn/barn-floor.webp":"6fd5b561","assets/barn/barn-wall.webp":"31c3a3fc","assets/barn/barn.webp":"20f6d492","assets/campfire/base.webp":"7f60a7f6","assets/campfire/flameC.webp":"853d605f","assets/campfire/flameL.webp":"4413f041","assets/campfire/flameR.webp":"095f5c33","assets/campfire/flameS.webp":"2621f97d","assets/cart/bed.webp":"b173e0df","assets/cart/wheel.webp":"a91b9705","assets/chars/arnheid.webp":"feb322cb","assets/chars/bear.webp":"cdbafa33","assets/chars/drill.webp":"62537692","assets/chars/einar.webp":"e0205748","assets/chars/foxcat.webp":"cf8a28b2","assets/chars/goose.webp":"c6cdc3bd","assets/chars/hero.webp":"55d40e9a","assets/chars/horse.webp":"91f01a2c","assets/chars/iro.png":"b1f0ce32","assets/chars/kale.png":"ef9a4ca0","assets/chars/ketil.webp":"80a5ab57","assets/chars/leif.webp":"d82df9e4","assets/chars/olmar.webp":"fb8c500b","assets/chars/reapers.webp":"04b665c1","assets/chars/sverkel.webp":"1b590b62","assets/chars/thorfinn.webp":"2fdb3673","assets/chars/thorkel.webp":"b7e88295","assets/chars/torgel.webp":"e174d70f","assets/chars/zmey.webp":"32cff47a","assets/chop/axe.webp":"6f5512fa","assets/chop/bg.webp":"aa5a252e","assets/chop/chip1.webp":"a980689b","assets/chop/chip2.webp":"aa5b0229","assets/chop/chip3.webp":"26128efd","assets/chop/chip4.webp":"b0f7a6d2","assets/chop/chip5.webp":"f70c90d4","assets/chop/halves.webp":"015c02e1","assets/chop/log-crack.webp":"d6d431e2","assets/chop/log-knot.webp":"85e5a219","assets/chop/log.webp":"4f8c3d72","assets/clouds/cloud.webp":"d6dc396b","assets/coop-ladder.webp":"2f29d75d","assets/cows/cow-brown.png":"f1eba949","assets/cows/cow-palevaya.png":"90d3e633","assets/cows/cow-pyatna.png":"8f1f7408","assets/cows/cow-ryzhaya.png":"9a8bd2f2","assets/cows/cow-seraya.png":"cbd6be76","assets/cows/cow-shokolad.png":"9052c7d1","assets/cows/cow-white.png":"4208e067","assets/cowshed/L00.webp":"55f43863","assets/cowshed/L01.webp":"3ca15287","assets/cowshed/L02.webp":"732e6024","assets/cowshed/L03.webp":"c7aba583","assets/cowshed/L04.webp":"462edff6","assets/cowshed/L05.webp":"1757df9f","assets/cowshed/L06.webp":"1757df9f","assets/cowshed/L07.webp":"18204b7b","assets/cowshed/L08.webp":"8e3696ae","assets/cowshed/L09.webp":"9113807b","assets/cowshed/L10.webp":"aaf94161","assets/cowshed/L11.webp":"cb26f7ff","assets/cowshed/L12.webp":"dc1ce424","assets/cowshed/L13.webp":"5484a595","assets/cowshed/L14.webp":"19d13975","assets/cowshed/L15.webp":"70c552d9","assets/cowshed/L16.webp":"117fad88","assets/cowshed/L17.webp":"5094a5c4","assets/cowshed/L18.webp":"5094a5c4","assets/cowshed/L19.webp":"5094a5c4","assets/cowshed/L20.webp":"8ad1f7f7","assets/cowshed/L21.webp":"008cc7d4","assets/cowshed/L26.webp":"643cbd05","assets/cowshed/L27.webp":"f463a894","assets/fence/fence.png":"482a4ab6","assets/fest/table.webp":"e072995a","assets/fields/beds.webp":"622810f6","assets/fields/mouse.webp":"e2f278f2","assets/fields/sheaf.webp":"d9eba813","assets/fields/sickle.webp":"dd51aaa7","assets/fields/stook.webp":"f4ea512e","assets/fields/wheat-plot.webp":"220f0382","assets/fields/wheat-stubble.webp":"155b9e7c","assets/fishing/basket.webp":"5a5be236","assets/fishing/fish.webp":"6cd51ef6","assets/fishing/leaf.webp":"40087e2c","assets/fishing/stream.webp":"0b29891d","assets/fishing/trap.webp":"f69ba675","assets/fishing/twig.webp":"0322aa1f","assets/forest/1a_el-2.webp":"d0ecdd15","assets/forest/1b_el-1.webp":"4e8bd44c","assets/forest/1b_el-2.webp":"47ecccb5","assets/forest/2a_young-3.webp":"af767986","assets/forest/2a_young-5.webp":"e64f7f10","assets/forest/2b_young-2.webp":"915665fd","assets/forest/2b_young-4.webp":"a5b2aeae","assets/forest/3a_pine-1.webp":"7aa783b1","assets/forest/3a_pine-2.webp":"66f8295b","assets/forest/3b_pine-1.webp":"28f66833","assets/forest/3b_pine-2.webp":"fc64cec4","assets/forest/4a_larch-1.webp":"99bbe8a8","assets/forest/4a_larch-2.webp":"c173e450","assets/forest/4b_larch-1.webp":"7ab49f46","assets/forest/4b_larch-2.webp":"0c2fa1ea","assets/forest/5a_stump-2.webp":"552998c5","assets/forest/5a_stump-4.webp":"0a228307","assets/forest/5b_stump-1.webp":"87e81281","assets/forest/5b_stump-3.webp":"52d17c8d","assets/forest/6a_boulder-1.webp":"383fdd62","assets/forest/6a_boulder-2.webp":"2138d7b3","assets/forest/6a_boulder-3.webp":"e9760c17","assets/forest/6b_boulder-1.webp":"3c617116","assets/forest/6b_boulder-3.webp":"a23ba857","assets/forest/6b_boulder-4.webp":"c05e9fd4","assets/forest/6b_boulder-5.webp":"389fcccb","assets/forest/8a_bank-2.webp":"3f9003b1","assets/forest/8a_bank-3.webp":"def287bc","assets/forest/8a_bank-4.webp":"2d568018","assets/forest/8a_bank-6.webp":"ffb7dacd","assets/forest/8b_bank-1.webp":"439ad00c","assets/forest/8b_bank-2.webp":"1c3097dd","assets/forest/8b_bank-3.webp":"a1a2db18","assets/forest/8b_bank-4.webp":"ca47d279","assets/forest/8b_bank-6.webp":"9e1c2535","assets/foxclues/feather.webp":"6eb39842","assets/foxclues/hole.webp":"917efa78","assets/foxclues/tracks.webp":"9bd8fe07","assets/garden/bush-poppy.webp":"0ef74e18","assets/garden/iro.webp":"e1261a96","assets/garden/pebbles-a.webp":"08ff8f1b","assets/garden/pebbles-b.webp":"9c7c14cf","assets/garden/pond.webp":"2a1389cb","assets/garden/rock-flat-daisies.webp":"5a6e43a1","assets/garden/rock-leaning-a.webp":"adacabd0","assets/garden/rock-leaning-b.webp":"c6f4c1b8","assets/garden/rock-long.webp":"9c92e329","assets/garden/rock-moss-flowers.webp":"77c3d3ad","assets/garden/rock-poppies-a.webp":"3475267f","assets/garden/rock-poppies-b.webp":"5e1bafcf","assets/garden/rock-twin.webp":"a77540e3","assets/garden/tuft-clover.webp":"921fdc04","assets/garden/tuft-cornflower.webp":"b972d6ed","assets/garden/tuft-poppy.webp":"4d04d819","assets/ground/grass.jpg":"88377ad5","assets/herbs/chamomile.webp":"7b36b158","assets/herbs/mint.webp":"dd561c3a","assets/herbs/thyme.webp":"f18632dd","assets/house/house.webp":"c7c71063","assets/house/icons/barley-ghost.webp":"ddebd556","assets/house/icons/barley.webp":"01377581","assets/house/icons/cabbage-ghost.webp":"05444949","assets/house/icons/cabbage.webp":"2c2b9225","assets/house/icons/eggs-ghost.webp":"efc9ccd4","assets/house/icons/eggs.webp":"e78fa32b","assets/house/icons/herbs-ghost.webp":"88379733","assets/house/icons/herbs.webp":"c2464622","assets/house/icons/leek-ghost.webp":"a25fb9e3","assets/house/icons/leek.webp":"d88385e9","assets/house/icons/stew-ghost.webp":"29d97203","assets/house/icons/stew.webp":"7339acd0","assets/house/icons/water-ghost.webp":"3f4611a4","assets/house/icons/water.webp":"5c39a0e4","assets/house/recipe-wall.webp":"a9b15ead","assets/house/room.webp":"0fede3c8","assets/house/shelf-empty.webp":"7dff13eb","assets/house/shelf-plank.webp":"11b6366e","assets/house/steps/s0.webp":"e770567f","assets/house/steps/s1.webp":"a88c77f0","assets/house/steps/s2.webp":"752361ce","assets/house/steps/s3.webp":"642e3028","assets/house/steps/s4.webp":"a079ebb0","assets/house/steps/s5.webp":"76bf9d3c","assets/house/steps/s6.webp":"cf53069c","assets/houses/ambar.webp":"bc4a99ac","assets/houses/dlinnyj-dom.webp":"1ba7ca59","assets/houses/dom-deda-lit.webp":"a5cd422b","assets/houses/dom-deda.webp":"7555c710","assets/houses/domik.webp":"e6aba167","assets/houses/drovnik.webp":"fc7e89c9","assets/houses/ketil-dom.webp":"f3974bdf","assets/houses/korovnik.webp":"38120a36","assets/houses/kuryatnik.webp":"5596437a","assets/items/berries.webp":"36a2de12","assets/items/bread.webp":"1ac88294","assets/items/bucket.webp":"6d4fcde3","assets/items/decor-box.webp":"486f660e","assets/items/egg.webp":"de93fecb","assets/items/horseshoe.webp":"72b71531","assets/items/key.webp":"507b9d4d","assets/items/lamp-off.webp":"53ff8ab6","assets/items/lamp-on.webp":"1f255b87","assets/items/shell.webp":"e7a3004a","assets/items/toolbox.webp":"1d585e76","assets/menu/title-bg.webp":"b7173c23","assets/music/chase2.mp3":"da7267dd","assets/music/day.mp3":"8686af77","assets/music/epilogue.mp3":"0e8dec3b","assets/music/evening.mp3":"8bdc2ab9","assets/music/menu.mp3":"3d702fda","assets/music/minigame.mp3":"dfd239c1","assets/paths/dirt.jpg":"fc18d3b2","assets/paths/path-mask.png":"04b3af03","assets/paths/path-rim.png":"5f045027","assets/pond/lily.webp":"3a130338","assets/pond/pond.webp":"fdc45fe3","assets/portraits/iro.webp":"7ded4f4e","assets/portraits/nanamin.webp":"8a155b87","assets/portraits/thorfinn.webp":"c13b7576","assets/portraits/thorkel.webp":"aa097fb5","assets/portraits/torgel.webp":"4163fdf9","assets/portraits/zmey.webp":"db00592d","assets/props/beam-bottom.png":"ceb1ce4c","assets/props/beam-top.png":"10aa1b55","assets/props/bridge-front.webp":"113e6c03","assets/props/bridge.webp":"a651c058","assets/props/chop-block.webp":"482be41e","assets/props/crossing.webp":"7e3e9aa1","assets/props/field-sign-pop.webp":"b400be33","assets/props/field-sign.webp":"cfa0cd37","assets/props/statue.webp":"a0c3abaf","assets/props/stone-boulder.webp":"359b9d5e","assets/props/well.webp":"f97f8974","assets/river/boat-diag.webp":"2e8dc3e9","assets/river/boat-profile-front.webp":"b5583a71","assets/river/boat-profile.webp":"454b8d87","assets/river/boat-side.webp":"6b284a43","assets/river/boat-stern.webp":"7830da73","assets/river/jetty.webp":"0ac3d76b","assets/river/river-0.webp":"872acc7f","assets/river/river-1.webp":"b8b268e1","assets/river/river-paint-L.webp":"6325b65b","assets/river/river-paint-R.webp":"fda3ebb5","assets/river/river-water-L.webp":"1e025299","assets/river/river-water-R.webp":"870c99a6","assets/river/stream-paint-bot.webp":"92fc5d78","assets/river/stream-paint-mid.webp":"3dc9e993","assets/river/stream-paint-top.webp":"391170eb","assets/river/stream-water-bot.webp":"20c53774","assets/river/stream-water-mid.webp":"5b4ecfa1","assets/river/stream-water-top.webp":"0b1755c8","assets/rocks/crag-a1.webp":"aa4c441e","assets/rocks/crag-a2.webp":"72fea653","assets/rocks/crag-a3.webp":"d83beba4","assets/rocks/crag-a4.webp":"3ad7ac41","assets/rocks/crag-a5.webp":"dbc01536","assets/rocks/crag-a6.webp":"764a2caf","assets/rocks/crag-b1.webp":"bafadf37","assets/rocks/crag-b2.webp":"9ed7058b","assets/rocks/crag-b3.webp":"c7a8a72d","assets/rocks/crag-b4.webp":"5383a83f","assets/rocks/crag-b5.webp":"d0f77727","assets/rocks/crag-b6.webp":"cc8fc9b3","assets/rocks/ledge.webp":"d462d212","assets/shields/brush.webp":"3518ce69","assets/shields/pot-b.webp":"7b63aaf5","assets/shields/pot-r.webp":"e5432236","assets/shields/pot-w.webp":"1b38c562","assets/shields/pot-y.webp":"32197861","assets/shields/shield-iron.webp":"faf5bc59","assets/shields/shield.webp":"7cc68b28","assets/skir/berry.webp":"ed8b830b","assets/skir/bowl.webp":"2c7abe79","assets/skir/honey.webp":"78634051","assets/skir/mortar.webp":"f0a1ffdf","assets/skir/pestle.webp":"8c5b4e92","assets/skir/spoon.webp":"fd7f2c21","assets/skir/table.webp":"e41f8acd","assets/trees/bush-1.webp":"dbbf4a0b","assets/trees/bush-2.webp":"3443ea88","assets/trees/bush-3.webp":"49dc7e10","assets/trees/bush-4.webp":"70682cd4","assets/trees/poplar-1.webp":"9f9daf91","assets/trees/poplar-2.webp":"f15ae701","assets/trees/s1-grove-1.webp":"41988a4a","assets/trees/s1-grove-2.webp":"ad1826e8","assets/trees/s1-oak-1.webp":"ceadc004","assets/trees/s1-oak-2.webp":"ac601b33","assets/trees/s2-branchy-2.webp":"3567035d","assets/trees/s2-branchy-3.webp":"bd30274d","assets/trees/s2-grove-1.webp":"0f287691","assets/trees/s2-grove-2.webp":"b7538bd3","assets/trees/s2-oak-1.webp":"88219ab3","assets/trees/s2-oak-2.webp":"45123d53","assets/trees/tree-1.webp":"761ba995","assets/trees/tree-2.webp":"2ef5ab2c","assets/trees/tree-3.webp":"f56c379c","assets/trees/tree-4.webp":"0f76ffd2","assets/winnow/basket.webp":"69d12c77","assets/winnow/bg.webp":"9fe6e228","assets/winnow/chaff.webp":"ad70cbda","assets/winnow/grain.webp":"15ec33f4","assets/winnow/post.webp":"6a47e3d8","assets/winnow/sack-empty.webp":"aefe9ec3","assets/winnow/sack-full.webp":"e5e4373b","assets/wreath/bowB.webp":"f5a2d3ee","assets/wreath/bowR.webp":"6497655f","assets/wreath/braid.webp":"b4a5dabf","assets/wreath/bud.webp":"56701bf2","assets/wreath/cornflower.webp":"74623897","assets/wreath/cornflowers.webp":"e597c76f","assets/wreath/poppy.webp":"8a94c6fd","assets/wreath/ring.webp":"feb00ffd","assets/wreath/rowan.webp":"abb09fd8","assets/wreath/rowan2.webp":"f3a6d498","assets/wreath/strand.webp":"dc856f4f","icons/apple-touch-icon.png":"656106e4","icons/icon-192.png":"717eb487","icons/icon-512.png":"87ee4575","lib/phaser.min.js":"73d8b3a7","manifest.webmanifest":"2d945479"}; // @@HASHES@@
 const A = p => p + '?h=' + (ASSET_HASH[p] || GAME_VERSION);
@@ -11045,78 +11045,82 @@ function festTalk(id) {
   if (id.startsWith('reaper')) { const r = REAPERS[+id.slice(6)]; r.talking = true; r.c.bodyG.scaleX = player.x < r.c.x ? -1 : 1; }   // v468: жнец поворачивается к героине
   if (FEST_LINES[id]) return showDialog(FEST_LINES[id]);
 }
-// --- v509: хоровод-змейка. Героиня ведёт цепочку джойстиком: подбегает к гостю — он берётся за руку и идёт следом. Костёр, столы и своя цепочка —
-// препятствия: врезалась — последний в цепочке со смехом отцепляется (подобрать снова). Собрала всех — круг вокруг костра. Проиграть нельзя.
-const DANCE_SPOTS = [[1800, -1240], [1850, -1370], [2040, -1235], [2070, -1380], [2120, -1290], [2260, -1250], [2350, -1280], [2440, -1250], [2330, -1392], [1760, -1320]];   // где гости ждут на поляне
-const DANCE_JOIN = ['Ну, держись!', 'Я с тобой!', 'Хоп!', 'Веди!', 'Эх, была не была!', 'Только не быстро!', 'Ха-ха!', 'Иду-иду!', 'Раз-два!', 'Поехали!'];   // ЗАГЛУШКА: реплики — черновик
-const DANCE_OOPS = ['Ой!', 'Ха-ха!', 'Упс!', 'Держи крепче!'];
-const DANCE_SP = 34;   // шаг между танцующими в цепочке
+// --- v560: хоровод-карусель. Все встают в круг у костра; игрок ведёт пальцем по кругу — хоровод кружится за пальцем.
+// Шкала темпа: в зелёной зоне круги засчитываются; слишком быстро — кто-то спотыкается и смеётся (проиграть нельзя). Пять кругов пальцем — финал.
+const DANCE_OOPS = ['Ой!', 'Ха-ха!', 'Упс!', 'Держи крепче!', 'Не так быстро!'];   // ЗАГЛУШКА: реплики — черновик
+const DANCE_R = { x: 180, y: 100 }, DANCE_LAPS = 5, DANCE_K = 0.4;   // круг у костра; сколько кругов провести пальцем; хоровод идёт медленнее пальца
+const DANCE_OK = [2.2, 9], DANCE_MAX = 13;   // темп пальца (оборотов·2π в секунду): зелёная зона; быстрее MAX — спотыкаются
 const dance = { active: false };
 function startDance(onDone) {
   const ch = festChars(), ids = Object.keys(FEST_POS).filter(id => ch[id] && ch[id][0]);
-  Object.assign(dance, { active: true, onDone, chain: [], trail: [{ x: player.x, y: player.y }], bumpT: 0, fin: 0, ang: 0,
-    guests: ids.map((id, i) => ({ id, c: ch[id][0], lab: ch[id][1], spot: DANCE_SPOTS[i % DANCE_SPOTS.length], joined: false, back: 0 })) });
-  window.__dn = dance;
+  const D = Object.assign(dance, { active: true, onDone, who: [player, ...ids.map(id => ch[id][0])], labs: ids.map(id => ch[id][1]), ang: Math.PI / 2, fw: 0, prog: 0, t: 0, trip: 0, tripCd: 0, fin: 0, ft: 0, pa: 0, pt: 0, down: false, play: false });
+  window.__dn = D;
   Object.assign(ANCHORS.festfire, { x: -99999, y: -99999 });
-  dance.guests.forEach(g => { if (g.lab) g.lab.setVisible(false); scene.tweens.killTweensOf(g.c);
-    scene.tweens.add({ targets: g.c, x: g.spot[0], y: g.spot[1], duration: 900 + Math.random() * 500, ease: 'Sine.easeInOut', onUpdate: () => g.c.setDepth(g.c.y) }); });
-  const u = document.createElement('div'); u.id = 'dnUI';
-  u.style.cssText = 'position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translateX(-50%);z-index:30;pointer-events:none;background:#FFFDF4;border:3px solid var(--wood);border-radius:16px;padding:7px 14px;font:800 15px Nunito,sans-serif;color:#2E2418;box-shadow:0 4px 12px rgba(0,0,0,.25);white-space:nowrap';
-  app.appendChild(u); $('questBox').style.visibility = 'hidden'; danceHud();
-  showThought('Хоровод! Подбегу к каждому — пусть берутся за руки. Только бы в костёр не влететь…', () => toast('Веди хоровод: подходи к гостям, обходи костёр и столы', 'info', 3500));
+  ui.open = true; stopWalking(); $('questBox').style.visibility = 'hidden';
+  D.labs.forEach(l => l && l.setVisible(false));
+  D.who.forEach(c => { scene.tweens.killTweensOf(c); if (c !== player && c.setArmsUp) c.setArmsUp(true); });   // взялись за руки
+  const F = FEST.fire, cam = scene.cameras.main; cam.stopFollow(); cam.pan(F.x, F.y - 10, 900, 'Sine.easeInOut');
+  showThought('Хоровод! Все взялись за руки. Поведу пальцем по кругу — только не слишком быстро, а то кто-нибудь споткнётся.', danceUI);
 }
-function danceHud() { const n = dance.chain.length, all = dance.guests.length; const u = $('dnUI'); if (u) u.textContent = n >= all ? 'Все в хороводе!' : `Хоровод: ${n} из ${all}`; }
-function danceAt(d) {   // точка на следе героини на расстоянии d позади неё
-  const T = dance.trail; let acc = 0;
-  for (let i = 1; i < T.length; i++) { const l = Math.hypot(T[i].x - T[i - 1].x, T[i].y - T[i - 1].y); if (acc + l >= d) { const f = (d - acc) / (l || 1); return [T[i - 1].x + (T[i].x - T[i - 1].x) * f, T[i - 1].y + (T[i].y - T[i - 1].y) * f]; } acc += l; }
-  const L = T[T.length - 1]; return [L.x, L.y];
+function danceUI() {
+  const D = dance, F = FEST.fire, u = document.createElement('div'); u.id = 'dnUI';
+  u.style.cssText = 'position:absolute;inset:0;z-index:40;touch-action:none';
+  u.innerHTML = `<div style="position:absolute;left:14px;right:14px;bottom:22px;background:#FFFDF4;border:3px solid var(--wood);border-radius:20px;padding:12px 14px 10px;font-family:Nunito,sans-serif;color:#2E2418;box-shadow:0 6px 18px rgba(0,0,0,.25);pointer-events:none">
+    <div style="font-weight:700;font-size:13px;opacity:.75;margin-bottom:4px">Темп</div>
+    <div class="fish-bar" style="height:16px"><span style="position:absolute;top:0;bottom:0;left:${(DANCE_OK[0] / (DANCE_MAX * 1.15) * 100).toFixed(1)}%;width:${((DANCE_OK[1] - DANCE_OK[0]) / (DANCE_MAX * 1.15) * 100).toFixed(1)}%;background:#86C46F"></span><span style="position:absolute;top:0;bottom:0;left:${(DANCE_MAX / (DANCE_MAX * 1.15) * 100).toFixed(1)}%;right:0;background:#E9A08E"></span><b id="dnMark" style="position:absolute;top:-1px;bottom:-1px;left:0;width:6px;margin-left:-3px;border-radius:3px;background:#2E2418"></b></div>
+    <div id="dnMsg" style="font-weight:800;font-size:16px;text-align:center;margin:8px 0 6px">Веди пальцем по кругу — хоровод закружится</div>
+    <div class="fish-bar"><i id="dnProg"></i></div>
+    <div id="dnN" style="font-weight:700;font-size:14px;opacity:.8;text-align:center;margin-top:5px">Круг 0 из ${DANCE_LAPS}</div></div>`;
+  app.appendChild(u); D.play = true;
+  const ang = e => {   // угол пальца вокруг костра (круг сплюснут, как и хоровод)
+    const cam = scene.cameras.main, r = game.canvas.getBoundingClientRect(), k = r.width / game.canvas.width;
+    const sx = r.left + (F.x - cam.worldView.x) * cam.zoom * k, sy = r.top + (F.y + 6 - cam.worldView.y) * cam.zoom * k;
+    return Math.atan2((e.clientY - sy) * DANCE_R.x / DANCE_R.y, e.clientX - sx);
+  };
+  u.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (D.fin) return; D.down = true; D.pa = ang(e); D.pt = performance.now(); try { u.setPointerCapture(e.pointerId); } catch (_) {} });
+  u.addEventListener('pointermove', e => {
+    if (!D.down || D.fin) return;
+    const a = ang(e), now = performance.now(); let da = a - D.pa; if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI;
+    const dt = Math.max(8, now - D.pt) / 1000; D.pa = a; D.pt = now;
+    if (D.trip > 0) return;   // споткнулись — пока поднимаются, круг стоит
+    D.fw = D.fw * 0.75 + Phaser.Math.Clamp(da / dt, -30, 30) * 0.25;
+    D.ang += da * DANCE_K;
+    const sp = Math.abs(D.fw);
+    if (sp <= DANCE_MAX) D.prog += Math.abs(da) * (sp >= DANCE_OK[0] && sp <= DANCE_OK[1] ? 1 : 0.5);   // в зелёной зоне — полностью, медленно или быстровато — вполовину
+  });
+  const up = () => { D.down = false; };
+  u.addEventListener('pointerup', up); u.addEventListener('pointercancel', up);
 }
-function danceBump(ox, oy, self) {   // врезалась: отскок, последний в цепочке отцепляется
-  const D = dance; if (D.bumpT > 0) return; D.bumpT = 1.1; D.bumps = (D.bumps || 0) + 1; D.lastBump = self ? 'tail' : [ox | 0, oy | 0];
-  const dx = player.x - ox, dy = player.y - oy, d = Math.hypot(dx, dy) || 1; player.setPosition(player.x + dx / d * 26, player.y + dy / d * 26);
-  if (player.crouch) player.crouch(400);
-  const g = D.chain.pop();
-  if (g) { g.joined = false; g.back = 0.9; floatText(g.c.x, g.c.y - 90, DANCE_OOPS[Math.floor(Math.random() * DANCE_OOPS.length)]); danceHud(); }
-  else floatText(player.x, player.y - 90, 'Ой!');
+function danceTrip() {   // слишком быстро: кто-то спотыкается и смеётся, круг на миг замирает
+  const D = dance, g = D.who.slice(1); D.trip = 0.9; D.tripCd = 1.6; D.fw = 0; D.trips = (D.trips || 0) + 1;
+  const c = g[Math.floor(Math.random() * g.length)]; if (!c) return;
+  floatText(c.x, c.y - 90, DANCE_OOPS[Math.floor(Math.random() * DANCE_OOPS.length)]);
+  if (c.bodyG) scene.tweens.add({ targets: c.bodyG, angle: { from: 0, to: c.bodyG.scaleX < 0 ? -16 : 16 }, duration: 180, yoyo: true, repeat: 1, onComplete: () => { c.bodyG.angle = 0; } });
 }
 function danceTick(dt) {
   const D = dance; if (!D.active) return;
-  const sec = Math.min(dt, 100) / 1000; D.bumpT -= sec;
-  if (D.fin) return danceFinale(sec);
-  const T = D.trail, P = T[0];
-  if (Math.hypot(player.x - P.x, player.y - P.y) > 3) { T.unshift({ x: player.x, y: player.y }); if (T.length > 400) T.pop(); }
-  D.chain.forEach((g, k) => {   // каждый идёт к своему месту на следе
-    const [tx, ty] = danceAt((k + 1) * DANCE_SP), dx = tx - g.c.x, dy = ty - g.c.y, d = Math.hypot(dx, dy), st = Math.min(d, 320 * sec);
-    if (d > 0.5) g.c.setPosition(g.c.x + dx / d * st, g.c.y + dy / d * st);
-    if (g.c.bodyG && Math.abs(dx) > 1) g.c.bodyG.scaleX = dx > 0 ? 1 : -1;
-    g.c.setDepth(g.c.y);
-  });
-  for (const g of D.guests) {
-    if (g.joined) continue; g.back -= sec;
-    if (g.back <= 0 && Math.hypot(player.x - g.c.x, player.y - g.c.y) < 48) {
-      g.joined = true; scene.tweens.killTweensOf(g.c); D.chain.push(g); danceHud();
-      floatText(g.c.x, g.c.y - 90, DANCE_JOIN[D.chain.length % DANCE_JOIN.length]);
-      if (D.chain.length >= D.guests.length) { D.fin = 1; D.ft = 0; ui.open = true; stopWalking(); }
-    }
-  }
-  if (D.bumpT > 0) return;
-  const F = FEST.fire; if (Math.hypot(player.x - F.x, player.y - (F.y + 10)) < 58) return danceBump(F.x, F.y + 10);
-  for (const t of FEST.tables) if (Math.abs(player.x - t.x) < FEST.tw / 2 + 6 && player.y > t.y - 96 && player.y < t.y + 14) return danceBump(t.x, t.y - 40);
-  for (let k = 4; k < D.chain.length; k++) { const c = D.chain[k].c; if (Math.hypot(player.x - c.x, player.y - c.y) < 18) return danceBump(c.x, c.y, 1); }   // свой хвост — только дальние, близкие соседи не мешают развернуться
-}
-function danceFinale(sec) {   // все встают в круг вокруг костра и кружатся
-  const D = dance, F = FEST.fire, who = [player, ...D.chain.map(g => g.c)], n = who.length; D.ft += sec;
-  if (D.ft < 0.05) { const cam = scene.cameras.main; cam.stopFollow(); cam.pan(F.x, F.y - 10, 900, 'Sine.easeInOut'); $('dnUI') && ($('dnUI').textContent = 'Все в хороводе!'); }
-  const spin = D.ft > 1.3 ? (D.ft - 1.3) * 0.7 : 0, k = Math.min(1, D.ft / 1.3);
-  who.forEach((c, i) => {
-    const a = spin + i * 2 * Math.PI / n, tx = F.x + Math.cos(a) * 150, ty = F.y + 6 + Math.sin(a) * 86;
-    const x = c.x + (tx - c.x) * (k < 1 ? Math.min(1, sec * 5) : 1), y = c.y + (ty - c.y) * (k < 1 ? Math.min(1, sec * 5) : 1);
-    if (c.bodyG && Math.abs(x - c.x) > 0.3) c.bodyG.scaleX = x > c.x ? 1 : -1;
+  const sec = Math.min(dt, 100) / 1000, F = FEST.fire, n = D.who.length; D.t += sec; D.trip -= sec; D.tripCd -= sec;
+  if (!D.down || performance.now() - D.pt > 90) { D.fw *= Math.exp(-(D.down ? 6 : 2.2) * sec); if (!D.down) D.ang += D.fw * DANCE_K * sec; }   // палец отпустили — хоровод докатывается и замедляется
+  if (D.fin) { D.ft += sec; D.ang += Math.max(0.5, 2.4 - D.ft * 0.5) * DANCE_K * sec; }
+  else if (D.play && Math.abs(D.fw) > DANCE_MAX && D.tripCd <= 0) danceTrip();
+  const k = Math.min(1, D.t / 1.3);
+  D.who.forEach((c, i) => {
+    const a = D.ang + i * 2 * Math.PI / n, tx = F.x + Math.cos(a) * DANCE_R.x, ty = F.y + 6 + Math.sin(a) * DANCE_R.y;
+    const f = k < 1 ? Math.min(1, sec * 5) : 1, x = c.x + (tx - c.x) * f, y = c.y + (ty - c.y) * f;
+    if (c.bodyG && Math.abs(x - c.x) > 0.3 && !(D.trip > 0 && c.bodyG.angle)) c.bodyG.scaleX = x > c.x ? 1 : -1;
     c.setPosition(x, y).setDepth(y);
   });
-  if (D.ft > 6.5) {
-    D.active = false; D.fin = 0; const u = $('dnUI'); if (u) u.remove(); $('questBox').style.visibility = '';
-    floatText(F.x, F.y - 110, 'Ура-а-а!');
+  if (D.play && !D.fin) {
+    const sp = Math.abs(D.fw), laps = Math.min(DANCE_LAPS, Math.floor(D.prog / (2 * Math.PI))), m = $('dnMark'), pr = $('dnProg'), msg = $('dnMsg'), nn = $('dnN');
+    if (m) m.style.left = Math.min(100, sp / (DANCE_MAX * 1.15) * 100).toFixed(1) + '%';
+    if (pr) pr.style.width = Math.min(100, D.prog / (DANCE_LAPS * 2 * Math.PI) * 100).toFixed(1) + '%';
+    if (nn) nn.textContent = `Круг ${laps} из ${DANCE_LAPS}`;
+    if (msg) msg.textContent = D.trip > 0 ? 'Ой! Слишком быстро — помедленнее' : !D.down && sp < DANCE_OK[0] ? 'Веди пальцем по кругу — хоровод закружится' : sp > DANCE_OK[1] ? 'Быстровато!' : sp < DANCE_OK[0] ? 'Чуть быстрее!' : 'В самый раз!';
+    if (D.prog >= DANCE_LAPS * 2 * Math.PI) { D.fin = 1; D.ft = 0; D.down = false; const u = $('dnUI'); if (u) u.remove(); floatText(F.x, F.y - 110, 'Ура-а-а!'); }
+  }
+  if (D.fin && D.ft > 3.2) {
+    D.active = false; D.fin = 0; D.play = false; $('questBox').style.visibility = '';
+    D.who.forEach(c => { if (c !== player && c.setArmsUp) c.setArmsUp(false); if (c.bodyG) c.bodyG.angle = 0; });
     const fade = $('fade'); $('fadeText').textContent = ''; fade.classList.add('show');
     setTimeout(() => { festPlace(); player.setPosition(FEST.hero.x, FEST.hero.y); fade.classList.remove('show'); D.onDone && D.onDone(); }, 700);
   }
